@@ -26,7 +26,7 @@ const printerArt = (p) => `
 
 const html = (p, story) => {
   const img = fs.existsSync(path.join(__dirname, 'product.png'))
-    ? `<img src="data:image/png;base64,${fs.readFileSync(path.join(__dirname, 'product.png')).toString('base64')}" style="max-width:100%;max-height:100%;object-fit:contain">`
+    ? `<img src="data:image/png;base64,${fs.readFileSync(path.join(__dirname, 'product.png')).toString('base64')}" style="max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 24px 30px rgba(0,0,0,.35))">`
     : printerArt(p);
   const accent = p.a[0], onAccent = p.bg === '#FF7B3D' ? '#FFFFFF' : '#FFFFFF';
   const pill = p.bg === '#FF7B3D' ? `background:${p.ink};color:#fff` : `background:${accent};color:#fff`;
@@ -36,7 +36,7 @@ const html = (p, story) => {
    .pill{${pill};font-size:${42 * k}px;font-weight:700;padding:${14 * k}px ${46 * k}px;border-radius:999px}
    .nm{direction:ltr;text-align:center;font-family:'DejaVu Sans',sans-serif;font-weight:800;line-height:1.05}
    .nm b{display:block;font-size:${88 * k}px;letter-spacing:1px}.nm i{display:block;font-style:normal;font-size:${48 * k}px;font-weight:600;color:${p.bg === '#FF7B3D' ? p.ink : accent};margin-top:10px;letter-spacing:6px;text-transform:uppercase}
-   .art svg{height:100%;width:auto;max-width:100%}.o>.art{flex:1 1 0;min-height:0;display:flex;align-items:center;justify-content:center;margin:0}
+   .art svg{height:100%;width:auto;max-width:100%}.o>.art{width:100%;flex:1 1 0;min-height:0;display:flex;align-items:center;justify-content:center;margin:0}
    .pr{display:flex;align-items:center;gap:${40 * k}px;direction:rtl}
    .old{font-size:${54 * k}px;opacity:.65;text-decoration:line-through;text-decoration-thickness:4px;font-weight:600}
    .now{display:flex;align-items:baseline;gap:14px;font-weight:800}.now .n{font-size:${170 * k}px;line-height:1;color:${p.bg === '#FF7B3D' ? p.ink : accent}}
