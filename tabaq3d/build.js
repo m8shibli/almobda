@@ -51,14 +51,14 @@ function page(palKey, sizeKey, text) {
   const hy = H - (story ? 230 : 70); // handle bottom edge
   const avoid = [[lx - 30, ly - 30, lx + lw + 30, ly + lh + 30], [W / 2 - 230, hy - 110, W / 2 + 230, hy + 40]];
   const zTop = ly + lh + 50, zBot = hy - 90;
-  const txt = text ? `<div class="txt" style="top:${zTop}px;height:${zBot - zTop}px">${text.title ? `<h1>${text.title}</h1>` : ''}${text.body ? `<p>${text.body}</p>` : ''}</div>` : '';
+  const txt = text && text.html ? `<div class="txt" style="top:${zTop}px;height:${zBot - zTop}px">${text.html}</div>` : text ? `<div class="txt" style="top:${zTop}px;height:${zBot - zTop}px">${text.title ? `<h1>${text.title}</h1>` : ''}${text.body ? `<p>${text.body}</p>` : ''}</div>` : '';
   return `<!doctype html><html><head><meta charset="utf-8"><style>
   *{margin:0;box-sizing:border-box}body{width:${W}px;height:${H}px;overflow:hidden;background:${p.bg};position:relative}
   svg.bg{position:absolute;inset:0}
   .ig{position:absolute;left:0;right:0;top:${hy - 38}px;display:flex;justify-content:center;align-items:center;gap:12px;color:${p.ink};opacity:.9;
     font:700 30px/1 'Poppins','Montserrat','DejaVu Sans',sans-serif;letter-spacing:.5px}
   .txt{position:absolute;left:90px;right:90px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;direction:rtl;
-    font-family:'Cairo','Noto Sans Arabic','DejaVu Sans',sans-serif;color:${p.ink}}
+    font-family:'Cairo','Noto Kufi Arabic','Noto Sans Arabic','DejaVu Sans',sans-serif;color:${p.ink}}
   h1{font-size:84px;line-height:1.25;font-weight:800;margin-bottom:28px}p{font-size:44px;line-height:1.6;opacity:.85}
   </style></head><body>
   <svg class="bg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
@@ -70,7 +70,8 @@ function page(palKey, sizeKey, text) {
     <span>tabaq3d</span></div>${txt}</body></html>`;
 }
 
-(async () => {
+module.exports = { page, PAL, SIZES };
+if (require.main === module) (async () => {
   const texts = process.argv[2] ? JSON.parse(fs.readFileSync(process.argv[2], 'utf8')) : [];
   const b = await chromium.launch(), pg = await (await b.newContext()).newPage();
   for (const size of Object.keys(SIZES)) {
