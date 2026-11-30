@@ -32,19 +32,19 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transpa
 /* ---------- product name ---------- */
 #name{position:absolute;left:0;right:0;top:0;height:1920px;display:none}
 #nameDim{position:absolute;left:50%;top:50%;width:1500px;height:900px;margin:-450px 0 0 -750px;background:radial-gradient(ellipse at center,rgba(0,0,0,.62),rgba(0,0,0,.35) 45%,rgba(0,0,0,0) 72%);opacity:0}
-#nameBox{position:absolute;left:0;right:0;top:760px;display:flex;flex-direction:column;align-items:center;direction:ltr}
+#nameBox{position:absolute;left:0;right:0;top:850px;display:flex;flex-direction:column;align-items:center;direction:ltr}
 .l1,.l2{display:flex;justify-content:center;white-space:nowrap}
-.l1{font-size:250px;line-height:1;letter-spacing:14px}
-.l2{font-size:92px;line-height:1.1;letter-spacing:7px;margin-top:6px}
+.l1{font-size:150px;line-height:1;letter-spacing:10px}
+.l2{font-size:62px;line-height:1.1;letter-spacing:6px;margin-top:4px}
 .ch{display:inline-block;background:linear-gradient(100deg,#fff 0%,#fff 38%,#ffe2c4 50%,#fff 62%,#fff 100%);background-size:320% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 8px 24px rgba(0,0,0,.6)) drop-shadow(0 0 3px rgba(0,0,0,.5));will-change:transform,opacity}
 .sp{display:inline-block;width:.28em}
-#nline{height:7px;border-radius:7px;background:linear-gradient(90deg,rgba(255,106,19,0),var(--or) 20%,var(--gold) 50%,var(--or) 80%,rgba(255,106,19,0));width:0;margin:26px 0 22px;box-shadow:0 0 22px rgba(255,106,19,.9)}
+#nline{height:7px;border-radius:7px;background:linear-gradient(90deg,rgba(255,106,19,0),var(--or) 20%,var(--gold) 50%,var(--or) 80%,rgba(255,106,19,0));width:0;margin:20px 0 14px;box-shadow:0 0 22px rgba(255,106,19,.9)}
 #nameAr{font-size:78px;direction:rtl;color:#fff;-webkit-text-stroke:8px rgba(0,0,0,.5);paint-order:stroke fill;text-shadow:0 6px 24px rgba(0,0,0,.6);display:flex;gap:18px}
 #nflash{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.75),rgba(255,160,90,.25) 40%,rgba(0,0,0,0) 70%);mix-blend-mode:screen;opacity:0}
 
 /* ---------- English translation: small, black, no background ---------- */
-#sub{position:absolute;left:90px;right:90px;top:1705px;height:130px;display:none;align-items:flex-start;justify-content:center;text-align:center;direction:ltr;
+#sub{position:absolute;left:90px;right:90px;top:1625px;height:130px;display:none;align-items:flex-start;justify-content:center;text-align:center;direction:ltr;
   font-family:"Lat";font-size:40px;line-height:1.28;color:#000;
   -webkit-text-stroke:5px rgba(255,255,255,.85);paint-order:stroke fill;text-shadow:0 0 10px rgba(255,255,255,.9)}
 </style>
@@ -55,7 +55,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transpa
 </defs></svg>
 <div id="stage">
   <div id="name"><div id="nameDim"></div><div id="nflash"></div>
-    <div id="nameBox"><div class="l1" id="l1"></div><div id="nline"></div><div class="l2" id="l2"></div><div id="nameAr"></div></div>
+    <div id="nameBox"><div class="l1" id="l1"></div><div id="nline"></div><div class="l2" id="l2"></div></div>
   </div>
   <div id="evs"></div>
   <div id="sub"></div>
@@ -153,10 +153,10 @@ EVENTS.forEach((e, i) => {
   e.numEl = el.querySelector('.num'); e.unitEl = el.querySelector('.unit'); e.bar = el.querySelector('.bar');
   e.shapes.forEach(s => { s.style.strokeDasharray = 1; });
 });
-const l1 = document.getElementById('l1'), l2 = document.getElementById('l2'), nameAr = document.getElementById('nameAr');
+const l1 = document.getElementById('l1'), l2 = document.getElementById('l2');
 const mk = (host, str) => str.split('').map(c => { const s = document.createElement('span'); if (c === ' ') { s.className = 'sp'; } else { s.className = 'ch'; s.textContent = c; } host.appendChild(s); return s; });
 const chars1 = mk(l1, 'REDMI'), chars2 = mk(l2, 'NOTE 17 PRO MAX');
-const arWords = 'ريدمي نوت 17 برو ماكس'.split(' ').map(w => { const s = document.createElement('span'); s.className = 'w'; s.textContent = w; nameAr.appendChild(s); return s; });
+const arWords = [];
 const nameEl = document.getElementById('name'), nameDim = document.getElementById('nameDim'), nline = document.getElementById('nline'), nflash = document.getElementById('nflash');
 const subEl = document.getElementById('sub');
 
@@ -197,7 +197,7 @@ function renderName(n, t) {
     c.style.filter = `blur(${(1 - eOut(p)) * 18}px) drop-shadow(0 8px 24px rgba(0,0,0,.6)) drop-shadow(0 0 3px rgba(0,0,0,.5))`;
     c.style.backgroundPosition = `${100 - clamp((u - 0.5) / 1.4) * 100}% 0`;
   });
-  nline.style.width = (eOut(clamp((u - 0.45) / 0.55)) * 760) + 'px';
+  nline.style.width = (eOut(clamp((u - 0.45) / 0.55)) * 560) + 'px';
   nline.style.opacity = 1 - outP;
   chars2.forEach((c, i) => {
     const p = clamp((u - 0.55 - i * 0.035) / 0.45);

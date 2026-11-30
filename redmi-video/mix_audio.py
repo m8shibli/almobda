@@ -1,8 +1,8 @@
-"""Voice (cleaned) + SFX cues + nature bed (10s -> 26s).  Usage: mix_audio.py voice.wav cues.json out.wav"""
+"""Voice (cleaned) + SFX cues + calm music bed (10s -> 26s).  Usage: mix_audio.py voice.wav cues.json out.wav"""
 import json, sys, wave
 import numpy as np
 from scipy import signal
-import sfx, nature
+import sfx, calm_music
 SR = sfx.SR
 MUSIC_START, MUSIC_END = 10.0, 26.0
 
@@ -20,7 +20,7 @@ def main(voice_p, cue_p, out_p):
         c = dict(c); kind = c.pop('type'); t0 = c.pop('t')
         y = getattr(sfx, kind)(**c); s = max(0, int(t0 * SR)); fx[s:s + len(y)] += y[:len(fx) - s]
     fx = fx[:n]
-    bed = nature.bed(n / SR, MUSIC_START, MUSIC_END, fade_in=1.5, fade_out=1.8)[:n]
+    bed = calm_music.bed(n / SR, MUSIC_START, MUSIC_END, fade_in=1.5, fade_out=1.8)[:n]
     mix = voice * 1.0 + fx * 0.38 + bed * 0.32
     mix = np.tanh(mix * 1.1) / np.tanh(1.1)
     mix = mix / (np.max(np.abs(mix)) + 1e-9) * 0.93
