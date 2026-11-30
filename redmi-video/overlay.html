@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Redmi Note 17 Pro Max Overlay</title>
+<style>
+@font-face{font-family:"Lat";src:url("assets/Inter-Bold.otf") format("opentype");unicode-range:U+0020-007E}
+@font-face{font-family:"Mada";src:url("assets/sf-mada-bold.ttf") format("truetype")}
+:root{--or:#ff6a13;--gold:#ffc46b}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transparent}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"Lat","Mada",sans-serif;color:#fff;direction:rtl}
+
+/* ---------- icon + text lockup (no background) ---------- */
+.ev{position:absolute;left:0;right:0;top:215px;height:190px;display:none;justify-content:center;align-items:center;gap:30px;direction:rtl}
+.ico{position:relative;width:150px;height:150px;flex:none}
+.ico svg.main{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 4px 10px rgba(0,0,0,.65)) drop-shadow(0 0 16px rgba(255,106,19,.55))}
+.ico path,.ico circle,.ico rect,.ico line{fill:none;stroke:url(#gI);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ring{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;border:4px solid var(--or);opacity:0;box-shadow:0 0 24px rgba(255,106,19,.7)}
+.ray{position:absolute;left:50%;top:50%;width:6px;height:26px;margin:-13px 0 0 -3px;border-radius:4px;background:linear-gradient(#fff,var(--or));opacity:0}
+.txt{display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.ttl{display:flex;gap:16px;font-size:60px;line-height:1.15;white-space:nowrap}
+.ttl.big{font-size:80px}
+.w{display:inline-block;will-change:transform,opacity,filter}
+.val{display:flex;align-items:baseline;gap:16px;line-height:1;margin-top:4px}
+.num{font-family:"Lat";font-size:128px;direction:ltr;background:linear-gradient(180deg,#fff 10%,var(--gold) 70%,var(--or));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 5px 12px rgba(0,0,0,.6))}
+.unit{font-size:62px}
+.bar{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--or),var(--gold));width:0;margin-top:8px;box-shadow:0 0 14px rgba(255,106,19,.8)}
+/* readable on any footage without a background box */
+.ttl,.unit{color:#fff;-webkit-text-stroke:7px rgba(0,0,0,.55);paint-order:stroke fill;text-shadow:0 6px 22px rgba(0,0,0,.55)}
+
+/* ---------- product name ---------- */
+#name{position:absolute;left:0;right:0;top:0;height:1920px;display:none}
+#nameDim{position:absolute;left:50%;top:50%;width:1500px;height:900px;margin:-450px 0 0 -750px;background:radial-gradient(ellipse at center,rgba(0,0,0,.62),rgba(0,0,0,.35) 45%,rgba(0,0,0,0) 72%);opacity:0}
+#nameBox{position:absolute;left:0;right:0;top:760px;display:flex;flex-direction:column;align-items:center;direction:ltr}
+.l1,.l2{display:flex;justify-content:center;white-space:nowrap}
+.l1{font-size:250px;line-height:1;letter-spacing:14px}
+.l2{font-size:92px;line-height:1.1;letter-spacing:7px;margin-top:6px}
+.ch{display:inline-block;background:linear-gradient(100deg,#fff 0%,#fff 38%,#ffe2c4 50%,#fff 62%,#fff 100%);background-size:320% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 8px 24px rgba(0,0,0,.6)) drop-shadow(0 0 3px rgba(0,0,0,.5));will-change:transform,opacity}
+.sp{display:inline-block;width:.28em}
+#nline{height:7px;border-radius:7px;background:linear-gradient(90deg,rgba(255,106,19,0),var(--or) 20%,var(--gold) 50%,var(--or) 80%,rgba(255,106,19,0));width:0;margin:26px 0 22px;box-shadow:0 0 22px rgba(255,106,19,.9)}
+#nameAr{font-size:78px;direction:rtl;color:#fff;-webkit-text-stroke:8px rgba(0,0,0,.5);paint-order:stroke fill;text-shadow:0 6px 24px rgba(0,0,0,.6);display:flex;gap:18px}
+#nflash{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.75),rgba(255,160,90,.25) 40%,rgba(0,0,0,0) 70%);mix-blend-mode:screen;opacity:0}
+
+/* ---------- English translation: small, black, no background ---------- */
+#sub{position:absolute;left:90px;right:90px;top:1705px;height:130px;display:none;align-items:flex-start;justify-content:center;text-align:center;direction:ltr;
+  font-family:"Lat";font-size:40px;line-height:1.28;color:#000;
+  -webkit-text-stroke:5px rgba(255,255,255,.85);paint-order:stroke fill;text-shadow:0 0 10px rgba(255,255,255,.9)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <linearGradient id="gI" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#ffd9a8"/><stop offset="1" stop-color="#ff7a1f"/></linearGradient>
+</defs></svg>
+<div id="stage">
+  <div id="name"><div id="nameDim"></div><div id="nflash"></div>
+    <div id="nameBox"><div class="l1" id="l1"></div><div id="nline"></div><div class="l2" id="l2"></div><div id="nameAr"></div></div>
+  </div>
+  <div id="evs"></div>
+  <div id="sub"></div>
+</div>
+<script>
+const FPS = 30, DURATION = 75.1, NFRAMES = Math.round(DURATION * FPS);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const eOut = x => 1 - Math.pow(1 - x, 3);
+const eBack = x => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const eIO = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+
+/* ---- icons (24x24 line art; every shape uses pathLength=1 so it can "draw on") ---- */
+const P = d => `<path d="${d}" pathLength="1"/>`;
+const C = (cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r}" pathLength="1"/>`;
+const ICONS = {
+  box: P('M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z') + P('M3 7.5l9 4.5 9-4.5') + P('M12 12v9'),
+  bolt: P('M13 2 4 14h7l-1 8 9-12h-7z'),
+  cable: P('M8 2.5v5M16 2.5v5') + P('M6 7.5h12v3a6 6 0 0 1-12 0z') + P('M12 16.5v5'),
+  shield: P('M12 3 4 6v6c0 4.5 3.2 8 8 9 4.8-1 8-4.5 8-9V6z') + P('M9 12l2 2 4-4'),
+  film: P('M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z') + P('M9.5 8.5l5 5M9.5 12.5l2 2'),
+  power: P('M12 3v8') + P('M6.3 6.8a8 8 0 1 0 11.4 0'),
+  layers: P('M12 3 3 8l9 5 9-5z') + P('M3 12.5l9 5 9-5') + P('M3 16.5l9 5 9-5'),
+  spark: P('M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z'),
+  badge: P('M12 2.5l2.6 1.8 3.1-.2 1 3 2.6 1.8-1 3 1 3-2.6 1.8-1 3-3.1-.2L12 21.5l-2.6-1.8-3.1.2-1-3L2.7 15l1-3-1-3 2.6-1.8 1-3 3.1.2z') + P('M8.5 12l2.5 2.5 4.5-5'),
+  camera: P('M3 8a2 2 0 0 1 2-2h2.5l1.5-2h6l1.5 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z') + C(12, 13, 4),
+  gem: P('M6 3h12l4 6-10 12L2 9z') + P('M2 9h20') + P('M8.5 3 7 9l5 12 5-12-1.5-6'),
+  scale: P('M12 4v16M6 20h12M4 7h16') + P('M4 7l-3 7h6z') + P('M20 7l-3 7h6z'),
+  thick: P('M3 9h14v6H3z') + P('M20 9v6M17.5 9h4M17.5 15h4M18.7 10.6 20 9l1.3 1.6M18.7 13.4 20 15l1.3-1.6'),
+  diag: P('M4 4h16v16H4z') + P('M7 17 17 7M7 17h4M7 17v-4M17 7h-4M17 7v4'),
+  wide: P('M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5') + P('M8 8h8v8H8z'),
+  clock: C(12, 12, 10) + P('M12 6v6l4 2'),
+  review: P('M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13z') + P('M15.5 15.5 21 21') + P('M8 10.5l1.8 1.8L13 9'),
+  ask: C(12, 12, 10) + P('M9.3 9.2a2.7 2.7 0 1 1 3.9 2.4c-.8.5-1.2 1-1.2 1.9') + P('M12 17.3v.4'),
+  play: P('M6 3.5l14 8.5-14 8.5z'),
+};
+
+/* ---- events: lockups with icon + Arabic text ---- */
+const EVENTS = [
+  { t0: 5.8,  t1: 9.4,  icon: 'box',    title: 'فتح الصندوق' },
+  { t0: 14.4, t1: 16.3, icon: 'bolt',   title: 'الشاحن', num: 100, dec: 0, unit: 'واط' },
+  { t0: 16.4, t1: 17.6, icon: 'cable',  title: 'كابل الشحن' },
+  { t0: 17.8, t1: 20.5, icon: 'shield', title: 'غلاف حماية' },
+  { t0: 20.8, t1: 22.6, icon: 'film',   title: 'واقي الشاشة' },
+  { t0: 24.0, t1: 25.9, icon: 'power',  title: 'تشغيل الجهاز' },
+  { t0: 28.3, t1: 30.4, icon: 'layers', title: 'إطار ألمنيوم' },
+  { t0: 30.5, t1: 32.4, icon: 'spark',  title: 'ظهر ألياف زجاجية' },
+  { t0: 32.5, t1: 35.7, icon: 'badge',  title: 'جودة تصنيع وتشطيب' },
+  { t0: 35.9, t1: 39.7, icon: 'camera', title: 'الكاميرات والحواف' },
+  { t0: 39.9, t1: 41.8, icon: 'gem',    title: 'مظهر أنيق وفخم' },
+  { t0: 41.9, t1: 46.2, icon: 'scale',  title: 'الوزن',  num: 229.5, dec: 1, unit: 'جرام' },
+  { t0: 46.4, t1: 49.7, icon: 'thick',  title: 'السمك',  num: 8.65,  dec: 2, unit: 'ملم' },
+  { t0: 49.9, t1: 53.6, icon: 'diag',   title: 'الشاشة', num: 6.83,  dec: 2, unit: 'بوصة' },
+  { t0: 53.8, t1: 58.2, icon: 'wide',   title: 'تجربة شاشة واسعة' },
+  { t0: 65.2, t1: 67.0, icon: 'clock',  title: 'استخدام يومي' },
+  { t0: 67.4, t1: 69.8, icon: 'review', title: 'مراجعة تفصيلية' },
+  { t0: 70.7, t1: 73.3, icon: 'ask',    title: 'هل يستحق الشراء؟' },
+  { t0: 73.5, t1: 74.9, icon: 'play',   title: 'نشوفكم في المراجعة' },
+];
+const NAMES = [{ t0: 1.95, t1: 5.3 }, { t0: 60.1, t1: 63.1 }];
+
+/* ---- English translation (small black text, no background) ---- */
+const SUBS = [
+  [0.0, 5.1, "Today we're reviewing the Redmi Note 17 Pro Max from Xiaomi"],
+  [5.2, 10.0, "Let's open the box and see what details Xiaomi offers in this edition"],
+  [25.5, 28.3, "The first thing that caught my attention is the design and materials"],
+  [28.3, 32.4, "The phone has an aluminum frame and a glass-fiber back"],
+  [32.4, 35.8, "It gives you a different feel in build quality and finish"],
+  [35.8, 39.9, "The camera and edge details, with the way light reflects off the back,"],
+  [39.9, 41.8, "give the phone an elegant, premium look"],
+  [41.8, 46.3, "As for size, the phone weighs 229.5 grams"],
+  [46.3, 49.8, "with a thickness of about 8.65 mm"],
+  [49.8, 53.7, "And with the large 6.83-inch display,"],
+  [53.7, 58.4, "it's clear this device is built for a wide-screen experience"],
+  [58.4, 63.0, "That was my first look at the Redmi Note 17 Pro Max and the unboxing"],
+  [63.0, 66.9, "But this is just the beginning, since I'll use it daily in the coming period"],
+  [66.9, 69.9, "and come back with a detailed review and my personal experience"],
+  [69.9, 73.4, "to see whether it truly deserves the attention and the purchase or not"],
+  [73.4, 74.9, "See you in the review"],
+];
+
+/* ---- build DOM ---- */
+const evRoot = document.getElementById('evs');
+EVENTS.forEach((e, i) => {
+  const el = document.createElement('div'); el.className = 'ev';
+  const words = e.title.split(' ').map(w => `<span class="w">${w}</span>`).join('');
+  const val = e.num !== undefined ? `<div class="val"><span class="num">0</span><span class="unit w">${e.unit}</span></div>` : '';
+  const rays = [...Array(8)].map(() => '<i class="ray"></i>').join('');
+  el.innerHTML = `<div class="ico"><div class="ring"></div>${rays}<svg class="main" viewBox="0 0 24 24">${ICONS[e.icon]}</svg></div>
+    <div class="txt"><div class="ttl ${val ? '' : 'big'}">${words}</div>${val}<div class="bar"></div></div>`;
+  evRoot.appendChild(el); e.el = el;
+  e.shapes = [...el.querySelectorAll('svg.main > *')];
+  e.words = [...el.querySelectorAll('.ttl .w')];
+  e.rays = [...el.querySelectorAll('.ray')];
+  e.ring = el.querySelector('.ring'); e.ico = el.querySelector('.ico svg.main');
+  e.numEl = el.querySelector('.num'); e.unitEl = el.querySelector('.unit'); e.bar = el.querySelector('.bar');
+  e.shapes.forEach(s => { s.style.strokeDasharray = 1; });
+});
+const l1 = document.getElementById('l1'), l2 = document.getElementById('l2'), nameAr = document.getElementById('nameAr');
+const mk = (host, str) => str.split('').map(c => { const s = document.createElement('span'); if (c === ' ') { s.className = 'sp'; } else { s.className = 'ch'; s.textContent = c; } host.appendChild(s); return s; });
+const chars1 = mk(l1, 'REDMI'), chars2 = mk(l2, 'NOTE 17 PRO MAX');
+const arWords = 'ريدمي نوت 17 برو ماكس'.split(' ').map(w => { const s = document.createElement('span'); s.className = 'w'; s.textContent = w; nameAr.appendChild(s); return s; });
+const nameEl = document.getElementById('name'), nameDim = document.getElementById('nameDim'), nline = document.getElementById('nline'), nflash = document.getElementById('nflash');
+const subEl = document.getElementById('sub');
+
+/* ---- sound cues (synced with the animation) ---- */
+window.CUES = [];
+NAMES.forEach(n => {
+  CUES.push({ type: 'whoosh', t: n.t0 - 0.05, dur: 0.8, vol: 0.9 });
+  CUES.push({ type: 'boom', t: n.t0 + 0.28, vol: 0.85 });
+  CUES.push({ type: 'impact', t: n.t0 + 0.3, vol: 0.7 });
+  CUES.push({ type: 'sparkle', t: n.t0 + 0.65, vol: 0.8 });
+  CUES.push({ type: 'swoosh', t: n.t1 - 0.3, vol: 0.5 });
+});
+EVENTS.forEach(e => {
+  CUES.push({ type: 'swoosh', t: e.t0 - 0.02, vol: 0.55 });
+  CUES.push({ type: 'pop', t: e.t0 + 0.14, vol: 0.9, pitch: 1.0 + (e.num !== undefined ? 0.15 : 0) });
+  CUES.push({ type: 'tick', t: e.t0 + 0.35, vol: 0.45 });
+  if (e.num !== undefined) {
+    for (let k = 0; k < 11; k++) CUES.push({ type: 'tick', t: e.t0 + 0.35 + k * 0.075, vol: 0.5 });
+    CUES.push({ type: 'ding', t: e.t0 + 1.22, vol: 0.8 });
+  }
+  CUES.push({ type: 'swoosh', t: e.t1 - 0.3, vol: 0.3 });
+});
+window.DURATION = DURATION; window.NFRAMES = NFRAMES;
+
+/* ---- renderers ---- */
+function renderName(n, t) {
+  const u = t - n.t0, D = n.t1 - n.t0;
+  if (u < -0.02 || u > D + 0.05) return false;
+  nameEl.style.display = 'block';
+  const outP = clamp((u - (D - 0.4)) / 0.4);
+  const inA = clamp(u / 0.5);
+  nameDim.style.opacity = eOut(clamp(u / 0.6)) * (1 - outP);
+  nflash.style.opacity = u < 0.7 ? Math.max(0, 1 - Math.abs(u - 0.3) / 0.4) * 0.9 : 0;
+  chars1.forEach((c, i) => {
+    const p = clamp((u - 0.08 - i * 0.07) / 0.5);
+    c.style.opacity = eOut(p) * (1 - outP);
+    c.style.transform = `translateY(${(1 - eBack(p)) * 90}px) scale(${0.65 + 0.35 * eBack(p)})`;
+    c.style.filter = `blur(${(1 - eOut(p)) * 18}px) drop-shadow(0 8px 24px rgba(0,0,0,.6)) drop-shadow(0 0 3px rgba(0,0,0,.5))`;
+    c.style.backgroundPosition = `${100 - clamp((u - 0.5) / 1.4) * 100}% 0`;
+  });
+  nline.style.width = (eOut(clamp((u - 0.45) / 0.55)) * 760) + 'px';
+  nline.style.opacity = 1 - outP;
+  chars2.forEach((c, i) => {
+    const p = clamp((u - 0.55 - i * 0.035) / 0.45);
+    c.style.opacity = eOut(p) * (1 - outP);
+    c.style.transform = `translateY(${(1 - eOut(p)) * 40}px)`;
+    c.style.filter = `blur(${(1 - eOut(p)) * 10}px) drop-shadow(0 8px 24px rgba(0,0,0,.6)) drop-shadow(0 0 3px rgba(0,0,0,.5))`;
+    c.style.backgroundPosition = `${100 - clamp((u - 1.0) / 1.2) * 100}% 0`;
+  });
+  arWords.forEach((w, i) => {
+    const p = clamp((u - 1.0 - i * 0.09) / 0.45);
+    w.style.opacity = eOut(p) * (1 - outP);
+    w.style.transform = `translateY(${(1 - eOut(p)) * 30}px)`;
+    w.style.filter = `blur(${(1 - eOut(p)) * 8}px)`;
+  });
+  const box = document.getElementById('nameBox');
+  box.style.transform = `scale(${1 + 0.035 * clamp(u / D) + 0.05 * outP})`;
+  return true;
+}
+
+function renderEvent(e, t) {
+  const u = t - e.t0, D = e.t1 - e.t0;
+  if (u < -0.02 || u > D + 0.02) { e.el.style.display = 'none'; return false; }
+  e.el.style.display = 'flex';
+  const outP = clamp((u - (D - 0.35)) / 0.35);
+  const fade = 1 - outP;
+  // icon: pop + draw-on
+  const pi = clamp(u / 0.55);
+  e.ico.style.opacity = clamp(u / 0.12) * fade;
+  const s = (0.15 + 0.85 * eBack(pi)) * (1 - 0.06 * outP);
+  e.ico.style.transform = `translateY(${Math.sin(u * 3.2) * 4 - outP * 18}px) rotate(${(1 - eOut(pi)) * -16}deg) scale(${s})`;
+  e.shapes.forEach((sh, i) => { sh.style.strokeDashoffset = 1 - eOut(clamp((u - 0.04 * i) / 0.6)); });
+  // ring burst + rays
+  const rp = clamp((u - 0.08) / 0.7);
+  e.ring.style.opacity = rp > 0 && rp < 1 ? (1 - rp) * 0.9 : 0;
+  e.ring.style.transform = `scale(${0.6 + rp * 1.5})`;
+  e.rays.forEach((r, i) => {
+    const a = i * 45 + 22.5, p = clamp((u - 0.1) / 0.55), d = 80 + eOut(p) * 70;
+    r.style.opacity = p > 0 && p < 1 ? (1 - p) : 0;
+    r.style.transform = `rotate(${a}deg) translateY(${-d}px) scaleY(${1 - p * .5})`;
+  });
+  // words
+  e.words.forEach((w, i) => {
+    const p = clamp((u - 0.16 - i * 0.09) / 0.45);
+    w.style.opacity = eOut(p) * fade;
+    w.style.transform = `translateY(${(1 - eOut(p)) * 34 - outP * 14}px)`;
+    w.style.filter = `blur(${(1 - eOut(p)) * 10 + outP * 6}px)`;
+  });
+  if (e.numEl) {
+    const pn = clamp((u - 0.3) / 0.95);
+    e.numEl.textContent = (e.num * eOut(pn)).toFixed(e.dec);
+    const pp = clamp((u - 0.25) / 0.5);
+    e.numEl.style.opacity = eOut(pp) * fade;
+    e.numEl.style.transform = `scale(${1 + 0.12 * Math.max(0, 1 - Math.abs(pn - 1) * 8) })`;
+    e.numEl.style.display = 'inline-block';
+    const pu = clamp((u - 0.9) / 0.4);
+    e.unitEl.style.opacity = eOut(pu) * fade;
+    e.unitEl.style.transform = `translateX(${(1 - eOut(pu)) * 24}px)`;
+  }
+  e.bar.style.width = (eOut(clamp((u - 0.3) / 0.7)) * (e.num !== undefined ? 460 : 300)) + 'px';
+  e.bar.style.opacity = fade;
+  return true;
+}
+
+function renderSub(t) {
+  const s = SUBS.find(x => t >= x[0] && t <= x[1]);
+  if (!s) { subEl.style.display = 'none'; return false; }
+  subEl.style.display = 'flex';
+  if (subEl.dataset.k !== s[2]) { subEl.textContent = s[2]; subEl.dataset.k = s[2]; }
+  const a = clamp((t - s[0]) / 0.18), b = clamp((s[1] - t) / 0.18);
+  subEl.style.opacity = eOut(Math.min(a, b));
+  subEl.style.transform = `translateY(${(1 - eOut(a)) * 14}px)`;
+  return true;
+}
+
+window.render = function (t) {
+  let active = false;
+  nameEl.style.display = 'none';
+  for (const n of NAMES) if (renderName(n, t)) active = true;
+  for (const e of EVENTS) if (renderEvent(e, t)) active = true;
+  if (renderSub(t)) active = true;
+  return active;
+};
+document.fonts.ready.then(() => { window.READY = true; });
+</script>
+</body>
+</html>
