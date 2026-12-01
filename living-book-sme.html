@@ -39,6 +39,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* header */
 .bar{display:flex;align-items:center;gap:8px;padding:6px 12px;background:rgba(0,0,0,.35);color:#f6ead2;flex:none;flex-wrap:wrap}
 .bar h1{font-size:clamp(.9rem,2.2vw,1.15rem);margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.by{background:rgba(255,240,210,.16);border:1.5px solid rgba(255,240,210,.45);border-radius:99px;padding:3px 14px;font-size:.88rem;white-space:nowrap}.by b{font-weight:800;color:#ffe3a3}
 .tb{border:1.5px solid rgba(255,240,210,.5);background:rgba(255,255,255,.08);color:#f6ead2;border-radius:99px;padding:4px 12px;font-size:.85rem;font-weight:700;white-space:nowrap}
 .tb:hover,.tb[aria-pressed="true"]{background:#f6ead2;color:#3a2a14}
 
@@ -178,6 +179,7 @@ body.teacher .pg-head .hint{font-size:1.1rem}
 .hint{font-size:.88rem;color:var(--muted);font-weight:600}
 
 @media (max-width:700px){
+  .by{order:-1;flex:1 0 100%;text-align:center;border-radius:8px;padding:2px 8px;font-size:.82rem}
   .book{transform:rotateX(4deg);padding:6px}.desk{padding:8px 6px 12px}
   .tb{padding:3px 9px;font-size:.78rem}.bar h1{display:none}.bar{justify-content:center}
   .nb{width:42px;height:40px}.tab{font-size:0;padding:6px 0}.tab::before{content:attr(data-n);font-size:.95rem}.cnt{display:none}
@@ -201,6 +203,7 @@ body.teacher .pg-head .hint{font-size:1.1rem}
 <div class="app">
   <header class="bar">
     <h1>كتابي الحيّ · المؤسسات الصغيرة والمتوسطة · الصف السابع</h1>
+    <span class="by">مقدّم الدرس: <b>اليزن الشبلي</b></span>
     <button class="tb" id="bTeacher" aria-pressed="false">وضع المعلم</button>
     <button class="tb" id="bSound" aria-pressed="false">الصوت: يعمل</button>
     <button class="tb" id="bTheme">الوضع الداكن</button>
