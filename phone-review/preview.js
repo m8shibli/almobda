@@ -7,7 +7,7 @@ const path = require('path');
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   p.on('pageerror', e => console.log('ERR', e.message));
   await p.goto('file://' + path.resolve(__dirname, 'edit.html') + '?frames=' + encodeURIComponent('file://' + path.resolve(frames)) + '&n=' + (process.env.NFR||1939));
-  await p.evaluate(() => document.fonts.ready);
+  await p.evaluate(() => window.READY);
   for (const t of times) {
     await p.evaluate(t => window.render(t), +t);
     await p.screenshot({ path: `${out}/e_${t}.png` });

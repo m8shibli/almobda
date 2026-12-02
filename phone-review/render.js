@@ -16,7 +16,7 @@ async function openPage(browser) {
   const p = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
   p.on('pageerror', e => console.error('page error:', e.message));
   await p.goto(url);
-  await p.evaluate(() => document.fonts.ready);
+  await p.evaluate(() => window.READY);
   return p;
 }
 

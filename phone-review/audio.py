@@ -126,7 +126,7 @@ def main(voice_p, cue_p, out_p):
     env_ = env_ / (env_.max() + 1e-9)
     duck = 1 - 0.65 * np.clip(env_ * 6, 0, 1)
 
-    mix = voice * 1.0 + fx * 0.5 + music * (0.30 * duck)[:, None]
+    mix = voice * 1.0 + fx * 0.5 + music * (0.20 * duck)[:, None]
     mix = np.tanh(mix * 1.1) / np.tanh(1.1)
     mix = mix / (np.max(np.abs(mix)) + 1e-9) * 0.93
     with wave.open(out_p, 'wb') as w:
