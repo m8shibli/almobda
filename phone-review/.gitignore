@@ -1,0 +1,4 @@
+build/
+prev/
+qa/
+__pycache__/
