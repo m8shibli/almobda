@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a73e8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>مركز خدمات جوجل</title>
+<style>
+:root{--bg:#f8fafd;--card:#fff;--text:#1f1f1f;--sub:#5f6368;--line:#e3e8ef;--accent:#1a73e8}
+@media(prefers-color-scheme:dark){:root{--bg:#131314;--card:#1e1f20;--text:#e3e3e3;--sub:#9aa0a6;--line:#333537;--accent:#8ab4f8}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:env(safe-area-inset-top) 16px 40px}
+header{max-width:720px;margin:0 auto;padding:22px 0 8px}
+h1{font-size:22px;margin:0 0 14px}
+.search{display:flex;gap:8px}
+.search input{flex:1;min-width:0;padding:13px 16px;border-radius:28px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:16px}
+.search button{padding:0 18px;border:0;border-radius:28px;background:var(--accent);color:#fff;font-size:15px;cursor:pointer}
+.filter{width:100%;margin-top:10px}
+main{max-width:720px;margin:0 auto}
+h2{font-size:14px;color:var(--sub);margin:22px 4px 10px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+a.tile{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 6px;background:var(--card);border:1px solid var(--line);border-radius:18px;color:var(--text);text-decoration:none;font-size:13.5px;text-align:center;position:relative}
+a.tile:active{transform:scale(.96)}
+.ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:20px}
+.fav{position:absolute;top:4px;left:6px;font-size:18px;background:none;border:0;color:var(--sub);cursor:pointer;padding:4px}
+.fav.on{color:#f9ab00}
+.hidden{display:none!important}
+.install{display:none;margin:16px auto 0;max-width:720px;padding:12px 16px;border-radius:14px;background:var(--accent);color:#fff;border:0;width:100%;font-size:15px;cursor:pointer}
+.note{max-width:720px;margin:26px auto 0;font-size:12.5px;color:var(--sub);line-height:1.8;padding:0 4px}
+</style>
+</head>
+<body>
+<header>
+  <h1>مركز خدمات جوجل</h1>
+  <form class="search" id="gform" action="https://www.google.com/search" method="get" target="_blank">
+    <input type="search" name="q" id="q" placeholder="ابحث في جوجل أو صفّ الخدمات…" autocomplete="off">
+    <button type="submit">بحث</button>
+  </form>
+  <button class="install" id="installBtn">تثبيت التطبيق على الشاشة الرئيسية</button>
+</header>
+<main id="main"></main>
+<p class="note">تفتح هذه الخدمات في المتصفح عبر مواقع جوجل الرسمية، وتحتاج تسجيل دخول بحساب جوجل. لا يتم تخزين أي بيانات سوى قائمة مفضلتك على جهازك فقط.</p>
+
+<script>
+const SERVICES = [
+ ["التواصل", [
+  ["Gmail","https://mail.google.com/","#ea4335","M"],
+  ["Meet","https://meet.google.com/","#00897b","Me"],
+  ["Chat","https://chat.google.com/","#00ac47","C"],
+  ["Calendar","https://calendar.google.com/","#4285f4","31"],
+  ["Contacts","https://contacts.google.com/","#4285f4","👤"]]],
+ ["الملفات والمكتب", [
+  ["Drive","https://drive.google.com/","#fbbc04","▲"],
+  ["Docs","https://docs.google.com/document/","#4285f4","D"],
+  ["Sheets","https://docs.google.com/spreadsheets/","#0f9d58","S"],
+  ["Slides","https://docs.google.com/presentation/","#f4b400","P"],
+  ["Forms","https://docs.google.com/forms/","#673ab7","F"],
+  ["Keep","https://keep.google.com/","#fbbc04","K"],
+  ["Photos","https://photos.google.com/","#ea4335","✿"]]],
+ ["الخرائط والتنقل", [
+  ["Maps","https://www.google.com/maps","#34a853","📍"],
+  ["Earth","https://earth.google.com/web/","#1a73e8","🌍"],
+  ["Translate","https://translate.google.com/","#4285f4","文"],
+  ["Flights","https://www.google.com/travel/flights","#1a73e8","✈"]]],
+ ["الترفيه والتعلم", [
+  ["YouTube","https://www.youtube.com/","#ff0000","▶"],
+  ["YouTube Music","https://music.youtube.com/","#ff0000","♪"],
+  ["Play Books","https://play.google.com/books","#4285f4","📖"],
+  ["Classroom","https://classroom.google.com/","#0f9d58","🎓"],
+  ["Scholar","https://scholar.google.com/","#4285f4","🎓"]]],
+ ["أدوات", [
+  ["Search","https://www.google.com/","#4285f4","G"],
+  ["News","https://news.google.com/","#4285f4","N"],
+  ["Gemini","https://gemini.google.com/","#8e75f0","✦"],
+  ["الحساب","https://myaccount.google.com/","#5f6368","⚙"],
+  ["Pay","https://pay.google.com/","#1a73e8","₪"],
+  ["Trends","https://trends.google.com/","#1a73e8","↗"]]]
+];
+const KEY='gh-favs';
+let favs=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'));
+const main=document.getElementById('main');
+
+function tile(s){
+  const [name,url,color,glyph]=s;
+  const a=document.createElement('a');
+  a.className='tile';a.href=url;a.target='_blank';a.rel='noopener';a.dataset.name=name.toLowerCase();
+  a.innerHTML=`<span class="ic" style="background:${color}">${glyph}</span><span>${name}</span>`;
+  const f=document.createElement('button');
+  f.className='fav'+(favs.has(name)?' on':'');f.textContent='★';f.setAttribute('aria-label','مفضلة');
+  f.onclick=e=>{e.preventDefault();e.stopPropagation();favs.has(name)?favs.delete(name):favs.add(name);localStorage.setItem(KEY,JSON.stringify([...favs]));render()};
+  a.appendChild(f);return a;
+}
+function section(title,items){
+  const wrap=document.createElement('section');
+  wrap.innerHTML=`<h2>${title}</h2>`;
+  const g=document.createElement('div');g.className='grid';
+  items.forEach(s=>g.appendChild(tile(s)));
+  wrap.appendChild(g);return wrap;
+}
+function render(){
+  main.innerHTML='';
+  const all=SERVICES.flatMap(([,i])=>i);
+  const fl=all.filter(s=>favs.has(s[0]));
+  if(fl.length) main.appendChild(section('★ المفضلة',fl));
+  SERVICES.forEach(([t,i])=>main.appendChild(section(t,i)));
+  applyFilter();
+}
+function applyFilter(){
+  const q=document.getElementById('q').value.trim().toLowerCase();
+  main.querySelectorAll('.tile').forEach(t=>t.classList.toggle('hidden',q&&!t.dataset.name.includes(q)));
+  main.querySelectorAll('section').forEach(s=>s.classList.toggle('hidden',!s.querySelector('.tile:not(.hidden)')));
+}
+document.getElementById('q').addEventListener('input',applyFilter);
+render();
+
+// تثبيت PWA
+let dp;const btn=document.getElementById('installBtn');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;btn.style.display='block'});
+btn.onclick=async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;btn.style.display='none'};
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
