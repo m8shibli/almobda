@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>دليل إسطنبول التفاعلي</title>
-<meta name="claude:search" content="خريطة تفاعلية لمدينة إسطنبول باللغة العربية. اضغط على أي معلم أو مطعم أو إطلالة لترى الصور والتفاصيل وأقرب المطاعم والإطلالات، وتصفّح جدول سياحي لمدة 3 أيام يظهر مساره على الخريطة. يشبه دليل سفر مع خريطة مرسومة للبوسفور والقرن الذهبي.">
+<meta name="claude:search" content="خريطة تفاعلية لإسطنبول باللغة العربية بمعالمها ومطاعمها وإطلالاتها وتلفريكاتها وملاهيها وأماكنها الرومانسية للأزواج. عند الضغط على أي نقطة تظهر بطاقة وصور متحركة وتفاصيل وأقرب الأماكن، مع جدول سياحي لثلاثة أيام ويوم رابع رومانسي يظهر مساره على الخريطة. يشبه دليل سفر مع خريطة مرسومة للبوسفور والقرن الذهبي.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* Layout idea: full-height drawn map on one side, a scrolling guide panel (places / 3-day plan / detail) on the other. */
+/* Layout idea: full-height drawn map beside a scrolling guide panel (places / plan / animated detail). */
 :root{
   --ink:#14283a; --ink-2:#4a5d6e; --paper:#f7f8f6; --card:#ffffff; --line:#d9dfdc;
-  --water:#bcdbe8; --water-2:#a6cfe0; --land:#eceee8; --land-line:#cfd6cc;
+  --water:#b6d8e6; --shallow:#d3eaf2; --land:#eef0e8; --land-line:#c9d1c3; --urban:#e2e4da; --park:#c9e1bf; --wall:#9a7a54;
   --accent:#0e6f7a; --accent-ink:#ffffff;
-  --c-landmark:#0e6f7a; --c-food:#c2402a; --c-view:#b4690e; --c-shop:#6b4fa3;
-  --d1:#1d4ed8; --d2:#d9480f; --d3:#0b7a4b;
+  --c-landmark:#0e6f7a; --c-food:#c2402a; --c-view:#b4690e; --c-shop:#6b4fa3; --c-fun:#b83280; --c-area:#3d7a2a; --heart:#e11d48;
+  --d1:#1d4ed8; --d2:#d9480f; --d3:#0b7a4b; --d4:#c0265c;
   --shadow:0 6px 24px rgba(20,40,58,.14);
   --display:'Reem Kufi','Tajawal',system-ui,sans-serif; --body:'Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;
   color-scheme:light;
@@ -23,19 +23,19 @@
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --ink:#e8eef2; --ink-2:#a2b2bf; --paper:#0f1a24; --card:#16242f; --line:#273a49;
-    --water:#14384d; --water-2:#10304280; --land:#1d2c36; --land-line:#2c4150;
+    --water:#12354a; --shallow:#1a4a63; --land:#203039; --land-line:#33495a; --urban:#27384a; --park:#24402f; --wall:#b79368;
     --accent:#4cc2cf; --accent-ink:#062a30;
-    --c-landmark:#2fa6b4; --c-food:#e0654d; --c-view:#e0a040; --c-shop:#9b82d6;
-    --d1:#6c93ff; --d2:#ff8a4d; --d3:#3fcf8e; --shadow:0 6px 24px rgba(0,0,0,.45);
+    --c-landmark:#2fa6b4; --c-food:#e0654d; --c-view:#e0a040; --c-shop:#9b82d6; --c-fun:#e86aa8; --c-area:#6fbf55; --heart:#fb4d74;
+    --d1:#6c93ff; --d2:#ff8a4d; --d3:#3fcf8e; --d4:#ff6f9f; --shadow:0 6px 24px rgba(0,0,0,.45);
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --ink:#e8eef2; --ink-2:#a2b2bf; --paper:#0f1a24; --card:#16242f; --line:#273a49;
-  --water:#14384d; --water-2:#10304280; --land:#1d2c36; --land-line:#2c4150;
+  --water:#12354a; --shallow:#1a4a63; --land:#203039; --land-line:#33495a; --urban:#27384a; --park:#24402f; --wall:#b79368;
   --accent:#4cc2cf; --accent-ink:#062a30;
-  --c-landmark:#2fa6b4; --c-food:#e0654d; --c-view:#e0a040; --c-shop:#9b82d6;
-  --d1:#6c93ff; --d2:#ff8a4d; --d3:#3fcf8e; --shadow:0 6px 24px rgba(0,0,0,.45);
+  --c-landmark:#2fa6b4; --c-food:#e0654d; --c-view:#e0a040; --c-shop:#9b82d6; --c-fun:#e86aa8; --c-area:#6fbf55; --heart:#fb4d74;
+  --d1:#6c93ff; --d2:#ff8a4d; --d3:#3fcf8e; --d4:#ff6f9f; --shadow:0 6px 24px rgba(0,0,0,.45);
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -45,35 +45,63 @@ button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .app{height:100%;display:grid;grid-template-columns:minmax(0,1fr) 440px;grid-template-rows:auto minmax(0,1fr)}
 .top{grid-column:1/-1;display:flex;align-items:center;gap:16px;padding:10px 20px;border-bottom:1px solid var(--line);background:var(--card)}
-.top h1{margin:0;font-family:var(--display);font-weight:700;font-size:1.35rem;letter-spacing:.2px;text-wrap:balance}
+.top h1{margin:0;font-family:var(--display);font-weight:700;font-size:1.35rem;text-wrap:balance}
 .top p{margin:0;color:var(--ink-2);font-size:.9rem}
-.top .sp{flex:1}
 .mapwrap{position:relative;min-width:0;min-height:0;background:var(--water);overflow:hidden}
 #map{width:100%;height:100%;display:block;touch-action:none;cursor:grab;user-select:none}
 #map.drag{cursor:grabbing}
-.sea{fill:var(--water)} .land{fill:var(--land);stroke:var(--land-line);stroke-width:1.5}
-.bridge{stroke:var(--ink-2);stroke-width:3;opacity:.7;fill:none;vector-effect:non-scaling-stroke}
+.sea{fill:var(--water)} .wave{fill:url(#waves);opacity:.5}
+.glow{fill:none;stroke:var(--shallow);stroke-width:46;stroke-linejoin:round;opacity:.85}
+.land{fill:var(--land);stroke:var(--land-line);stroke-width:1.6}
+.urban{fill:var(--urban);filter:url(#soft)} .park{fill:var(--park);filter:url(#soft2)}
+.wall{fill:none;stroke:var(--wall);stroke-width:3;stroke-dasharray:6 4;opacity:.8;vector-effect:non-scaling-stroke}
+.bridge{stroke:var(--ink-2);stroke-width:4;opacity:.8;fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.road{stroke:var(--card);stroke-width:5;opacity:.85;fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.ferry{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:2 7;stroke-linecap:round;opacity:.9;vector-effect:non-scaling-stroke}
+.rail{fill:none;stroke:var(--ink-2);stroke-width:2.2;stroke-dasharray:7 3;opacity:.65;vector-effect:non-scaling-stroke}
+.cable{fill:none;stroke:var(--c-fun);stroke-width:3;stroke-dasharray:1 5;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .geo{font-family:var(--body);fill:var(--ink-2);paint-order:stroke;stroke:var(--land);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
-.geo.sea-l{fill:var(--accent);stroke:var(--water);font-weight:700;letter-spacing:2px}
+.geo.sea-l{fill:var(--accent);stroke:var(--water);font-weight:700;letter-spacing:2px;font-size:15px}
 .geo.dist{font-size:13px;font-weight:500}
-.geo.sea-l{font-size:15px}
+.geo.small{font-size:11px;font-weight:400;fill:var(--wall)}
 .pin{cursor:pointer}
 .pin .halo{fill:var(--card);opacity:.95}
 .pin .dot{stroke:#fff;stroke-width:2.5}
 .pin .gl{fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
-.pin .lbl{font-size:13px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round;pointer-events:none;opacity:0}
+.pin .lbl{font-size:13px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round;pointer-events:none;opacity:0;transition:opacity .2s}
 .pin:hover .lbl,.pin:focus-visible .lbl,.pin.sel .lbl,.showall .pin .lbl{opacity:1}
 .pin.sel .dot{stroke:var(--ink);stroke-width:3.5}
 .pin.dim{opacity:.3}
 .pin .num{font-size:11px;font-weight:700;fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.pin .heart{fill:#fff}
 .pin:hover,.pin:focus-visible{filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
-.route{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 9;vector-effect:non-scaling-stroke}
+.pi{animation:drop .7s cubic-bezier(.3,1.5,.5,1) both;animation-delay:var(--d,0s)}
+.pulse{fill:none;stroke:var(--accent);stroke-width:3;opacity:0;pointer-events:none}
+.pin.sel .pulse{animation:ring 1.8s ease-out infinite}
+.route{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 9;vector-effect:non-scaling-stroke;animation:flow 1.2s linear infinite}
+@keyframes drop{from{opacity:0;transform:translateY(-26px) scale(.3)}to{opacity:1;transform:none}}
+@keyframes ring{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(2.4)}}
+@keyframes flow{to{stroke-dashoffset:-20}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes slidein{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+@keyframes popin{from{opacity:0;transform:translate(-50%,-92%) scale(.6)}to{opacity:1;transform:translate(-50%,-100%) scale(1)}}
+@keyframes kb1{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.16) translate(-2.5%,-2%)}}
+@keyframes kb2{from{transform:scale(1.16) translate(2.5%,2%)}to{transform:scale(1.02) translate(0,0)}}
+@keyframes zoomin{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
 .ctrl{position:absolute;inset-inline-start:12px;top:12px;display:flex;flex-direction:column;gap:6px}
 .ctrl button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);font-size:1.3rem;line-height:1;display:grid;place-items:center}
-.legend{position:absolute;inset-inline-start:12px;bottom:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;box-shadow:var(--shadow);max-width:calc(100% - 24px)}
+.legend{position:absolute;inset-inline-start:12px;bottom:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.82rem;box-shadow:var(--shadow);max-width:calc(100% - 24px)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.legend i.h{background:var(--heart);width:12px;height:12px;clip-path:path('M6 11C-3 5 1 -1 4 1 5 1.6 6 2.6 6 3.4 6 2.6 7 1.6 8 1 11 -1 15 5 6 11Z')}
+.legend i.l{height:0;border-top:2px dashed var(--ink-2);border-radius:0;width:16px}
 .hint{position:absolute;inset-inline-end:12px;bottom:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 10px;font-size:.78rem;color:var(--ink-2)}
+.callout{position:absolute;z-index:4;width:210px;background:var(--card);border-radius:14px;box-shadow:var(--shadow);border:1px solid var(--line);overflow:hidden;pointer-events:none;transform:translate(-50%,-100%);animation:popin .45s cubic-bezier(.2,1.3,.4,1) both}
+.callout[hidden]{display:none}
+.callout .ci{height:100px;background-size:cover;background-position:center}
+.callout b{display:block;padding:8px 12px 0;font-size:.95rem;line-height:1.35}
+.callout small{display:block;padding:0 12px 10px;color:var(--ink-2);font-size:.78rem}
+.callout::after{content:"";position:absolute;left:50%;bottom:-8px;width:14px;height:14px;background:var(--card);border-inline-end:1px solid var(--line);border-bottom:1px solid var(--line);transform:translateX(-50%) rotate(45deg)}
 .panel{position:relative;min-height:0;display:flex;flex-direction:column;background:var(--paper);border-inline-start:1px solid var(--line)}
 .tabs{display:flex;gap:4px;padding:10px 12px 0;background:var(--card);border-bottom:1px solid var(--line)}
 .tab{flex:1;border:0;background:none;padding:10px 8px;font-weight:700;border-bottom:3px solid transparent;color:var(--ink-2)}
@@ -81,34 +109,44 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pbody{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
 .scroll{flex:1;min-height:0;overflow-y:auto;padding:14px 14px 28px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 14px;font-size:.9rem}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 13px;font-size:.88rem;transition:background .2s,color .2s}
 .chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.chip.love[aria-pressed="true"]{background:var(--heart);border-color:var(--heart);color:#fff}
 .search{width:100%;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;margin-bottom:12px}
 .list{display:grid;gap:10px}
-.item{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;text-align:start;width:100%;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:8px}
-.item:hover{border-color:var(--accent)}
-.thumb{width:72px;height:60px;border-radius:10px;background-size:cover;background-position:center;background-color:var(--land);display:grid;place-items:center;color:#fff}
+.item{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;text-align:start;width:100%;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:8px;animation:rise .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*35ms);transition:transform .2s,border-color .2s,box-shadow .2s}
+.item:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:var(--shadow)}
+.thumb{width:72px;height:60px;border-radius:10px;background-size:cover;background-position:center;background-color:var(--land);display:grid;place-items:center;color:#fff;overflow:hidden}
+.thumb svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .item b{display:block;font-size:1rem;line-height:1.35}
 .item small{color:var(--ink-2);display:block;line-height:1.4}
 .tag{display:inline-block;font-size:.75rem;font-weight:700;color:#fff;border-radius:6px;padding:0 7px;margin-inline-end:6px}
+.tag.love{background:var(--heart)}
 .detail{position:absolute;inset:0;background:var(--paper);display:none;flex-direction:column;z-index:5}
-.detail.open{display:flex}
+.detail.open{display:flex;animation:slidein .5s cubic-bezier(.2,.9,.2,1)}
 .back{display:flex;align-items:center;gap:8px;padding:10px 14px;border:0;border-bottom:1px solid var(--line);background:var(--card);font-weight:700;text-align:start}
-.gal{position:relative}
-.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;direction:ltr}
-.slides::-webkit-scrollbar{display:none}
-.slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;position:relative;aspect-ratio:16/10;background:var(--land)}
-.slide img{width:100%;height:100%;object-fit:cover;display:block}
-.slide figcaption{position:absolute;inset-inline:0;bottom:0;direction:rtl;padding:18px 12px 6px;background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff;font-size:.78rem}
-.slide figure{margin:0;height:100%}
-.gbtn{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:1.2rem;display:grid;place-items:center}
+.gal{position:relative;border-radius:16px;overflow:hidden;background:var(--land);box-shadow:var(--shadow)}
+.stage{position:relative;aspect-ratio:16/10;overflow:hidden;cursor:zoom-in}
+.gs{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .9s ease}
+.gs.on{opacity:1}
+.gs img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:50% 50%}
+.gs.on img{animation:kb1 8s ease-out both}
+.gs.on:nth-child(even) img{animation-name:kb2}
+.gs figcaption{position:absolute;inset-inline:0;bottom:0;padding:26px 14px 8px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff;font-size:.78rem}
+.dots{position:absolute;top:10px;inset-inline:0;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.dots i{width:22px;height:4px;border-radius:2px;background:rgba(255,255,255,.5);overflow:hidden;position:relative}
+.dots i.on::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:right;animation:fillbar 4.5s linear both}
+@keyframes fillbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.gbtn{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:1.2rem;display:grid;place-items:center;z-index:2}
 .gbtn.l{left:8px}.gbtn.r{right:8px}
-.fallback{height:100%;display:grid;place-items:center;text-align:center;padding:20px;color:#fff;font-family:var(--display);font-size:1.5rem}
+.fallback{aspect-ratio:16/10;display:grid;place-items:center;text-align:center;padding:20px;color:#fff;font-family:var(--display);font-size:1.5rem;gap:8px;align-content:center}
+.fallback svg{width:54px;height:54px;fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;animation:rise .8s both}
 .dbody{overflow-y:auto;padding:16px 16px 32px;flex:1;min-height:0}
+.dbody>*{animation:rise .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*70ms + 120ms)}
 .dbody h2{font-family:var(--display);margin:6px 0 0;font-size:1.6rem;line-height:1.25;text-wrap:balance}
 .sub{color:var(--ink-2);margin:0 0 10px;direction:ltr;text-align:start;unicode-bidi:plaintext}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
-.fact{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;animation:rise .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--j,0)*70ms + 500ms)}
 .fact span{display:block;font-size:.78rem;color:var(--ink-2)}
 .fact b{font-weight:500;font-size:.92rem}
 .fact.wide{grid-column:1/-1}
@@ -120,19 +158,19 @@ button{font:inherit;color:inherit;cursor:pointer}
 .near .item{grid-template-columns:44px minmax(0,1fr);padding:6px 8px}
 .near .thumb{width:44px;height:44px}
 .dist{font-size:.78rem;color:var(--ink-2)}
-.days{display:flex;gap:8px;margin-bottom:12px}
-.day{flex:1;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:8px 6px;text-align:center;font-weight:700;line-height:1.3}
-.day small{display:block;font-weight:400;color:var(--ink-2);font-size:.78rem}
+.days{display:flex;gap:6px;margin-bottom:12px}
+.day{flex:1;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:6px 4px;text-align:center;font-weight:700;line-height:1.3;font-size:.88rem;transition:border-color .2s,background .2s}
+.day small{display:block;font-weight:400;color:var(--ink-2);font-size:.72rem}
 .day[aria-pressed="true"]{border-color:var(--dc);background:color-mix(in srgb,var(--dc) 10%,var(--card))}
 .dtitle{font-family:var(--display);font-size:1.15rem;margin:4px 0 2px}
 .dsum{color:var(--ink-2);margin:0 0 14px;font-size:.92rem}
 .tl{list-style:none;margin:0;padding:0;position:relative}
-.stop{position:relative;padding-inline-start:46px;padding-bottom:14px}
+.stop{position:relative;padding-inline-start:46px;padding-bottom:14px;animation:rise .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*80ms)}
 .stop::before{content:"";position:absolute;inset-inline-start:15px;top:30px;bottom:-2px;border-inline-start:2px dashed var(--dc)}
 .stop:last-child::before{display:none}
 .stop .n{position:absolute;inset-inline-start:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--dc);color:#fff;font-weight:700;display:grid;place-items:center}
-.stop button.card{width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.stop button.card:hover{border-color:var(--dc)}
+.stop button.card{width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;transition:transform .2s,border-color .2s}
+.stop button.card:hover{border-color:var(--dc);transform:translateX(-3px)}
 .time{font-size:.8rem;font-weight:700;color:var(--dc)}
 .stop b{display:block;line-height:1.35}
 .stop span.note{display:block;font-size:.86rem;color:var(--ink-2)}
@@ -140,36 +178,53 @@ button{font:inherit;color:inherit;cursor:pointer}
 .gen{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
 .gen h3{margin:0 0 6px;font-family:var(--display);font-size:1.05rem}
 .credit{font-size:.75rem;color:var(--ink-2);margin-top:20px}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(5,12,18,.92);display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:20px}
+.lb.on{display:flex;animation:zoomin .35s cubic-bezier(.2,.9,.2,1)}
+.lb img{max-width:100%;max-height:80%;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.lb p{color:#fff;margin:0;text-align:center;font-size:.9rem}
+.lb button{position:absolute;top:16px;inset-inline-end:16px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:1.4rem}
 @media (max-width:860px){
   .app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 46% minmax(0,1fr)}
   .top{padding:8px 14px} .top p{display:none} .top h1{font-size:1.1rem}
   .panel{border-inline-start:0;border-top:1px solid var(--line)}
-  .hint{display:none}
-  .legend{font-size:.76rem;padding:6px 10px;gap:4px 10px}
+  .hint,.callout,.legend{display:none}
 }
-@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .dbody>*,.item,.fact,.stop,.pi{opacity:1!important;transform:none!important}
+  .gs{transition:none}
+}
 </style>
 </head>
 <body>
 <div class="app">
   <header class="top">
     <h1>دليل إسطنبول التفاعلي</h1>
-    <p>اضغط على أي نقطة في الخريطة لترى صورها وتفاصيلها وأقرب المطاعم والإطلالات</p>
-    <span class="sp"></span>
+    <p>اضغط على أي نقطة لترى صورها وتفاصيلها، وجرّب فلتر «رومانسي لشخصين»</p>
   </header>
 
   <div class="mapwrap" id="mapwrap">
     <svg id="map" role="application" aria-label="خريطة إسطنبول التفاعلية" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="waves" width="46" height="24" patternUnits="userSpaceOnUse">
+          <path d="M0 12 Q11.5 4 23 12 T46 12" fill="none" stroke="#fff" stroke-width="1.2" opacity=".55"/>
+        </pattern>
+        <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="45"/></filter><filter id="soft2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+        <clipPath id="landclip"><path id="clipE"/><path id="clipA"/></clipPath>
+      </defs>
       <g id="world">
-        <rect id="sea" class="sea" x="-100000" y="-100000" width="200000" height="200000"/>
-        <path id="europe" class="land"/>
-        <path id="asia" class="land"/>
-        <path id="bridgeL" class="bridge"/>
+        <rect class="sea" x="-100000" y="-100000" width="200000" height="200000"/>
+        <rect class="wave" x="-100000" y="-100000" width="200000" height="200000"/>
+        <path id="glowE" class="glow"/><path id="glowA" class="glow"/><g id="glowI"></g>
+        <path id="europe" class="land"/><path id="asia" class="land"/><g id="isles"></g>
+        <g clip-path="url(#landclip)" id="landfx"></g>
+        <g id="infra"></g>
       </g>
       <g id="routes"></g>
       <g id="geo"></g>
       <g id="pins"></g>
     </svg>
+    <div class="callout" id="callout" hidden></div>
     <div class="ctrl">
       <button type="button" id="zin" aria-label="تكبير">+</button>
       <button type="button" id="zout" aria-label="تصغير">−</button>
@@ -177,9 +232,13 @@ button{font:inherit;color:inherit;cursor:pointer}
     </div>
     <div class="legend" aria-label="دليل الرموز">
       <span><i style="background:var(--c-landmark)"></i>معالم</span>
-      <span><i style="background:var(--c-shop)"></i>أسواق وتسوق</span>
+      <span><i style="background:var(--c-shop)"></i>أسواق</span>
       <span><i style="background:var(--c-view)"></i>إطلالات</span>
       <span><i style="background:var(--c-food)"></i>مطاعم</span>
+      <span><i style="background:var(--c-fun)"></i>ترفيه وتلفريك</span>
+      <span><i style="background:var(--c-area)"></i>تنزه</span>
+      <span><i class="h"></i>رومانسي</span>
+      <span><i class="l"></i>عبّارات</span>
     </div>
     <div class="hint">الخريطة مرسومة تقريبياً</div>
   </div>
@@ -187,47 +246,55 @@ button{font:inherit;color:inherit;cursor:pointer}
   <aside class="panel">
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" id="tabPlaces" aria-selected="true" aria-controls="viewPlaces">الأماكن</button>
-      <button class="tab" role="tab" id="tabPlan" aria-selected="false" aria-controls="viewPlan">جدول 3 أيام</button>
+      <button class="tab" role="tab" id="tabPlan" aria-selected="false" aria-controls="viewPlan">الجدول السياحي</button>
     </div>
     <div class="pbody">
-    <div class="scroll" id="viewPlaces" role="tabpanel">
-      <input class="search" id="q" type="search" placeholder="ابحث عن مكان أو مطعم" aria-label="بحث">
-      <div class="chips" id="chips"></div>
-      <div class="list" id="list"></div>
-    </div>
-    <div class="scroll" id="viewPlan" role="tabpanel" hidden></div>
-    <div class="detail" id="detail" aria-live="polite"></div>
+      <div class="scroll" id="viewPlaces" role="tabpanel">
+        <input class="search" id="q" type="search" placeholder="ابحث عن مكان أو مطعم" aria-label="بحث">
+        <div class="chips" id="chips"></div>
+        <div class="list" id="list"></div>
+      </div>
+      <div class="scroll" id="viewPlan" role="tabpanel" hidden></div>
+      <div class="detail" id="detail" aria-live="polite"></div>
     </div>
   </aside>
 </div>
+<div class="lb" id="lb" role="dialog" aria-label="عرض الصورة"><button type="button" id="lbx" aria-label="إغلاق">×</button><img id="lbimg" alt=""><p id="lbcap"></p></div>
 
 <script>
-/* ---------- بيانات الصور ---------- */
-const CREDITS={"hagia1.jpg": ["Arild Vågen", "CC BY-SA 3.0"], "hagia2.jpg": ["Alvesgaspar", "CC BY-SA 4.0"], "blue1.jpg": ["Moonik", "CC BY-SA 3.0"], "blue2.jpg": ["Moonik", "CC BY-SA 3.0"], "topkapi1.jpg": ["Moonik", "CC BY-SA 3.0"], "topkapi2.jpg": ["Moonik", "CC BY-SA 3.0"], "suleymaniye1.jpg": ["Moonik", "CC BY-SA 3.0"], "suleymaniye2.jpg": ["Arild Vågen", "CC BY-SA 3.0"], "galata1.jpg": ["Julian Lupyan", "CC0"], "galata2.jpg": ["Alexxx1979", "CC BY-SA 3.0"], "dolmabahce1.jpg": ["This Photo was taken by Wolfgang Moroder.  \n\nFeel free to us", "CC BY-SA 3.0"], "dolmabahce2.jpg": ["Matti Blume", "CC BY-SA 4.0"], "maiden1.jpg": ["Arild Vågen", "CC BY-SA 3.0"], "maiden2.jpg": ["Arild Vågen", "CC BY-SA 3.0"], "spice1.jpg": ["Miomir Magdevski", "CC BY-SA 4.0"], "spice2.jpg": ["Miomir Magdevski", "CC BY-SA 4.0"], "istiklal1.jpg": ["Janderk1968", "CC BY-SA 3.0"], "istiklal2.jpg": ["CeeGee", "CC BY-SA 4.0"], "galatabridge1.jpg": ["Martin Falbisoner", "CC BY-SA 4.0"], "galatabridge2.jpg": ["Jwslubbock", "CC BY-SA 3.0"], "camlica1.jpg": ["Julia Sumangil", "CC BY-SA 4.0"], "camlica2.jpg": ["Julia Sumangil", "CC BY-SA 4.0"], "pierreloti1.jpg": ["Joseolgon", "CC BY 4.0"], "pierreloti2.jpg": ["Joseolgon", "CC BY 4.0"], "kofte1.jpg": ["E4024", "CC BY-SA 4.0"], "hamdi1.jpg": ["Scott Dexter", "CC BY-SA 2.0"], "baklava1.jpg": ["H. Y. Karaahmet", "Public domain"], "ciya1.jpg": ["E4024", "CC BY-SA 4.0"], "hafiz1.jpg": ["Chris Brown", "CC BY 2.0"], "kumpir1.jpg": ["Atilim Gunes Baydin", "CC BY-SA 3.0"]};
-const CAT={landmark:{n:'معلم',c:'var(--c-landmark)'},food:{n:'مطعم',c:'var(--c-food)'},view:{n:'إطلالة',c:'var(--c-view)'},shop:{n:'سوق',c:'var(--c-shop)'}};
-
-/* ---------- الأماكن ---------- */
+const CREDITS={"hagia1.jpg": ["Arild Vågen", "CC BY-SA 3.0"], "blue1.jpg": ["Moonik", "CC BY-SA 3.0"], "blue2.jpg": ["Moonik", "CC BY-SA 3.0"], "topkapi1.jpg": ["Moonik", "CC BY-SA 3.0"], "topkapi2.jpg": ["Moonik", "CC BY-SA 3.0"], "cistern2.jpg": ["Moise Nicu", "CC BY 3.0"], "suleymaniye1.jpg": ["Moonik", "CC BY-SA 3.0"], "suleymaniye2.jpg": ["Arild Vågen", "CC BY-SA 3.0"], "galata2.jpg": ["Alexxx1979", "CC BY-SA 3.0"], "dolmabahce1.jpg": ["This Photo was taken by Wolfgang Moroder.  \n\nFeel free to us", "CC BY-SA 3.0"], "maiden1.jpg": ["Arild Vågen", "CC BY-SA 3.0"], "maiden2.jpg": ["Arild Vågen", "CC BY-SA 3.0"], "ortakoy1.jpg": ["A.Savin", "FAL"], "ortakoy2.jpg": ["Ank Kumar", "CC BY-SA 4.0"], "grand2.jpg": ["Mickey Mystique", "CC BY-SA 4.0"], "spice1.jpg": ["Miomir Magdevski", "CC BY-SA 4.0"], "spice2.jpg": ["Miomir Magdevski", "CC BY-SA 4.0"], "istiklal1.jpg": ["Janderk1968", "CC BY-SA 3.0"], "istiklal2.jpg": ["CeeGee", "CC BY-SA 4.0"], "galatabridge1.jpg": ["Martin Falbisoner", "CC BY-SA 4.0"], "galatabridge2.jpg": ["Jwslubbock", "CC BY-SA 3.0"], "camlica1.jpg": ["Julia Sumangil", "CC BY-SA 4.0"], "pierreloti1.jpg": ["Joseolgon", "CC BY 4.0"], "pierreloti2.jpg": ["Joseolgon", "CC BY 4.0"], "kofte1.jpg": ["E4024", "CC BY-SA 4.0"], "hamdi1.jpg": ["Scott Dexter", "CC BY-SA 2.0"], "baklava1.jpg": ["H. Y. Karaahmet", "Public domain"], "ciya1.jpg": ["E4024", "CC BY-SA 4.0"], "hafiz1.jpg": ["Chris Brown", "CC BY 2.0"], "kumpir1.jpg": ["Atilim Gunes Baydin", "CC BY-SA 3.0"], "funicular1.jpg": ["A.Savin", "FAL"], "tunel1.jpg": ["HaberSiteleri", "CC BY 4.0"], "tunel2.jpg": ["Josef Moser", "CC BY-SA 4.0"], "cruise2.jpg": ["Guilhem Vellut from Annecy, France", "CC BY 2.0"], "vialand1.jpg": ["Jelican9", "CC BY-SA 4.0"], "vialand2.jpg": ["VikiPicture", "CC BY-SA 3.0"], "miniaturk1.jpg": ["Alexxx1979", "CC BY-SA 4.0"], "miniaturk2.jpg": ["Boris  Dzhingarov", "CC BY 2.0"], "sapphire2.jpg": ["Dosseman", "CC BY-SA 4.0"], "rahmi1.jpg": ["heineken14", "CC BY-SA 2.0"], "rahmi2.jpg": ["A.Savin", "FAL"], "princes1.jpg": ["Marina Sydorenko", "CC BY-SA 4.0"], "rumeli1.jpg": ["Roger W from Sarasota, Florida, U.S.A.", "CC BY-SA 2.0"], "rumeli2.jpg": ["Jorge Láscar from Australia", "CC BY 2.0"], "beylerbeyi1.jpg": ["Eusebius", "CC BY 3.0"], "beylerbeyi2.jpg": ["José Luiz", "CC BY-SA 3.0"], "kuzguncuk2.jpg": ["İhsan Deniz Kılıçoğlu", "CC BY-SA 3.0"], "arnavutkoy1.jpg": ["Moonik", "CC BY-SA 3.0"], "arnavutkoy2.jpg": ["Moonik", "CC BY-SA 3.0"], "bebek1.jpg": ["Furkan Akkurt", "CC BY-SA 4.0"], "bebek2.jpg": ["Original uploader was Mirada at tr.wikipedia", "Public domain"], "ciragan1.jpg": ["This Photo was taken by Wolfgang Moroder.  \n\nFeel free to us", "CC BY-SA 3.0"], "ciragan2.jpg": ["Diego Delso", "CC BY-SA 4.0"], "lacivert1.jpg": ["Alexxx1979", "CC BY-SA 4.0"], "lacivert2.jpg": ["Alexxx1979", "CC BY-SA 4.0"], "sunset1.jpg": ["Husain007", "CC BY-SA 4.0"], "sunset2.jpg": ["Thomas Woodtli from Zürich, Switzerland", "CC BY-SA 2.0"], "yildiz1.jpg": ["Chapultepec", "Public domain"], "emirgan1.jpg": ["Husain007", "CC BY-SA 4.0"], "emirgan2.jpg": ["Antonio Cristofaro", "CC BY 3.0"], "cemberlitas1.jpg": ["Maksym Kozlenko", "CC BY-SA 4.0"], "cemberlitas2.jpg": ["Enrique Freire", "CC BY 2.0"], "haydarpasa1.jpg": ["edit:Alborzagros owner:Far-gh", "CC BY-SA 4.0"], "haydarpasa2.jpg": ["Matti Blume", "CC BY-SA 4.0"]};
+const CAT={landmark:{n:'معلم',c:'var(--c-landmark)'},food:{n:'مطعم',c:'var(--c-food)'},view:{n:'إطلالة',c:'var(--c-view)'},shop:{n:'سوق',c:'var(--c-shop)'},fun:{n:'ترفيه',c:'var(--c-fun)'},area:{n:'تنزه',c:'var(--c-area)'}};
+const GLYPH={
+ landmark:'M-5.5 4.5V-.5A5.5 5.5 0 0 1 5.5 -.5V4.5M-7 4.5H7M0 -6.5V-8',
+ food:'M-3 -6V1M-5 -6V-1A2 2 0 0 0 -1 -1V-6M-3 1V6.5M3.5 6.5V-6C1 -4 1 0 1 1.5H3.5',
+ view:'M-7 0Q0 -6.5 7 0Q0 6.5 -7 0ZM0 -1.5a1.5 1.5 0 1 0 .01 0',
+ shop:'M-5 -2H5L4 6H-4ZM-2.5 -2V-4a2.5 2.5 0 0 1 5 0V-2',
+ fun:'M-6.5 0a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M0 -6.5V6.5M-6.5 0H6.5M-4.6 -4.6L4.6 4.6M4.6 -4.6L-4.6 4.6',
+ area:'M0 7V1.5M0 -7L-5 1.5H5Z'
+};
 const P=[
+
+
 {id:'hagia',cat:'landmark',ar:'آيا صوفيا',en:'Ayasofya · Hagia Sophia',lat:41.0086,lng:28.9802,area:'السلطان أحمد',
  imgs:[['hagia1.jpg','آيا صوفيا من الجهة الشمالية']],
  short:'كاتدرائية بيزنطية صارت مسجداً، وقبتها من أشهر قباب العالم.',
  desc:'بناها الإمبراطور جستنيان عام 537م وبقيت أكبر كنيسة في العالم نحو ألف سنة. تحولت إلى مسجد بعد فتح القسطنطينية عام 1453، ثم متحفاً عام 1934، ومسجداً من جديد عام 2020. تحت القبة الضخمة تجتمع الفسيفساء البيزنطية مع الخط العربي الكبير.',
  facts:{h:'يومياً، وتُغلق للزوار وقت الصلوات',p:'الطابق العلوي للزوار الأجانب بتذكرة، والتحقق من السعر قبل الزيارة',t:'ساعة إلى ساعة ونصف',b:'أول الصباح قبل الزحام'},
  tips:['غطاء الرأس للنساء ولباس محتشم للجميع.','احجز التذكرة من الموقع الرسمي لتتجنب الطوابير.','المسجد الأزرق على بُعد 5 دقائق مشياً، فاجمعهما في صباح واحد.']},
-{id:'blue',cat:'landmark',ar:'المسجد الأزرق (السلطان أحمد)',en:'Sultanahmet Camii · Blue Mosque',lat:41.0054,lng:28.9768,area:'السلطان أحمد',
+{id:'blue',couple:true,cat:'landmark',ar:'المسجد الأزرق (السلطان أحمد)',en:'Sultanahmet Camii · Blue Mosque',lat:41.0054,lng:28.9768,area:'السلطان أحمد',
  imgs:[['blue1.jpg','المسجد الأزرق وقت الغروب'],['blue2.jpg','القباب والمآذن الست']],
  short:'ست مآذن وآلاف من بلاطات إزنيق الزرقاء.',
  desc:'شُيّد بين 1609 و1616 في عهد السلطان أحمد الأول على يد المعماري صدفكار محمد آغا. يشتهر بمآذنه الست وبلاطات إزنيق الزرقاء التي تكسو داخله، ويستقبل المصلين والزوار مجاناً.',
  facts:{h:'يومياً، ويُغلق للزوار 30 دقيقة تقريباً عند كل صلاة',p:'مجاني',t:'45 دقيقة',b:'الصباح الباكر أو بعد العصر'},
  tips:['ادخل من باب الزوار في الجهة الجنوبية.','تُحمل الأحذية في كيس يُعطى لك عند الباب.','المناظر الأجمل للمسجد من حدائق السلطان أحمد ليلاً.']},
-{id:'topkapi',cat:'landmark',ar:'قصر توبكابي',en:'Topkapı Sarayı · Topkapı Palace',lat:41.0115,lng:28.9833,area:'سراي بورنو',
+{id:'topkapi',couple:true,cat:'landmark',ar:'قصر توبكابي',en:'Topkapı Sarayı · Topkapı Palace',lat:41.0115,lng:28.9833,area:'سراي بورنو',
  imgs:[['topkapi1.jpg','الجناح الكبير (إفطارية) في القصر'],['topkapi2.jpg','جناح بغداد']],
  short:'مقر السلاطين العثمانيين لأربعة قرون تقريباً.',
  desc:'حكم منه سلاطين الدولة العثمانية منذ ستينيات القرن الخامس عشر حتى منتصف القرن التاسع عشر. يضم أجنحة وحدائق وخزانة المجوهرات وقسم الأمانات المقدسة، وقسم الحريم يحتاج إلى تذكرة إضافية. من شرفاته إطلالة مباشرة على البوسفور وبحر مرمرة.',
  facts:{h:'يُغلق يوم الثلاثاء',p:'تذكرة للأجانب، وللحريم تذكرة منفصلة',t:'3 ساعات',b:'عند الفتح أو بعد الظهر'},
  tips:['خصص وقتاً لشرفة الجناح بغداد وتراس الإفطارية للتصوير.','فكّر في الدليل الصوتي لأن اللوحات التعريفية قليلة.','إن صادف يومك الثلاثاء فبدّل الجدول مع يوم آخر.']},
 {id:'cistern',cat:'landmark',ar:'الصهريج البازيليكي',en:'Yerebatan Sarnıcı · Basilica Cistern',lat:41.0084,lng:28.9784,area:'السلطان أحمد',
- imgs:[],
+ imgs:[['cistern2.jpg','قاعة الصهريج وأعمدتها المضاءة']],
  short:'قاعة تحت الأرض بـ336 عموداً ورأسَي ميدوسا.',
  desc:'خزان مياه بناه جستنيان عام 532م تقريباً تحت المدينة. تحمل سقفه 336 عموداً من الرخام، وفي زاويته رأسان لميدوسا يقعان قاعدةً لعمودين. إضاءة خافتة وهدوء ورطوبة تجعل الزيارة قصيرة ولا تُنسى.',
  facts:{h:'يومياً، وتتغير الساعات بحسب الموسم',p:'تذكرة للأجانب، والحجز المسبق متاح',t:'30–45 دقيقة',b:'أول الفتح أو آخر الليل'},
@@ -238,32 +305,32 @@ const P=[
  desc:'بُني بين 1550 و1557 للسلطان سليمان القانوني على يد المعماري سنان، وهو أكبر جوامع إسطنبول العثمانية. يشرف على القرن الذهبي، وفي ساحته الخارجية مقهى ومدرجات للمطلات، وبجواره ضريح السلطان وضريح سنان.',
  facts:{h:'يومياً، وتُغلق أوقات الصلاة للزوار',p:'مجاني',t:'ساعة',b:'الصباح أو قبيل الغروب'},
  tips:['من الساحة الخلفية تُرى مآذن المدينة وجسر غلطة.','النزول مشياً نحو السوق المصري يستغرق 15 دقيقة.','قهوة الشارع المجاور شعبية وأرخص من المقاهي السياحية.']},
-{id:'galata',cat:'landmark',view:true,ar:'برج غلطة',en:'Galata Kulesi · Galata Tower',lat:41.0256,lng:28.9744,area:'بيوغلو',
+{id:'galata',couple:true,cat:'landmark',view:true,ar:'برج غلطة',en:'Galata Kulesi · Galata Tower',lat:41.0256,lng:28.9744,area:'بيوغلو',
  imgs:[['galata2.jpg','برج غلطة ليلاً']],
  short:'برج جنوي من القرن الرابع عشر بإطلالة 360 درجة.',
  desc:'بناه الجنوة عام 1348 ضمن أسوار حيّ غلطة، ويبلغ ارتفاعه نحو 67 متراً. يصعد الزائر بمصعد ثم درج قصير إلى شرفة دائرية ترى منها الجانبين الأوروبي والآسيوي والقرن الذهبي كاملاً.',
  facts:{h:'يومياً حتى المساء',p:'تذكرة للأجانب',t:'45 دقيقة مع الانتظار',b:'قبل الغروب بساعة'},
  tips:['الطابور يطول عند الغروب فاحجز موعداً إن أمكن.','انزل بعدها عبر شارع غلطة إلى كاراكوي.','السلالم المحيطة بالبرج مليئة بالمقاهي للانتظار.']},
-{id:'dolmabahce',cat:'landmark',ar:'قصر دولمة بهتشة',en:'Dolmabahçe Sarayı',lat:41.0392,lng:28.9998,area:'بشيكتاش',
+{id:'dolmabahce',couple:true,cat:'landmark',ar:'قصر دولمة بهتشة',en:'Dolmabahçe Sarayı',lat:41.0392,lng:28.9998,area:'بشيكتاش',
  imgs:[['dolmabahce1.jpg','واجهة القصر على البوسفور']],
  short:'قصر القرن التاسع عشر الفخم على ضفة البوسفور.',
  desc:'شُيّد بين 1843 و1856 في عهد عبد المجيد الأول ليكون مقراً بديلاً عن توبكابي. يضم نحو 285 غرفة و46 قاعة، وثرياته الكريستالية الضخمة وقاعة العرش الكبرى. توفي فيه مؤسس الجمهورية مصطفى كمال أتاتورك عام 1938.',
  facts:{h:'يُغلق يوم الاثنين',p:'تذكرة للأجانب، وجولة مرشدة إجبارية في الأقسام الرئيسية',t:'ساعتان',b:'الصباح'},
  tips:['التصوير داخل القصر ممنوع.','تقع بجوار محطة ترام كاباتاش.','الحديقة والمقهى على الواجهة البحرية مناسبان للراحة بعد الجولة.']},
-{id:'maiden',cat:'landmark',view:true,ar:'برج الفتاة',en:'Kız Kulesi · Maiden\'s Tower',lat:41.0211,lng:29.0041,area:'أسكودار',
+{id:'maiden',couple:true,cat:'landmark',view:true,ar:'برج الفتاة',en:'Kız Kulesi · Maiden\'s Tower',lat:41.0211,lng:29.0041,area:'أسكودار',
  imgs:[['maiden1.jpg','البرج وسط البوسفور'],['maiden2.jpg','البرج مع أفق المدينة القديمة']],
  short:'برج صغير على جزيرة صخرية وسط المضيق.',
  desc:'قائم على جزيرة صغيرة قرب شاطئ أسكودار منذ العهد البيزنطي، وأُعيد بناؤه أكثر من مرة. ترتبط به أسطورة الأميرة التي حُذّرت من أفعى فبنى لها والدها البرج. فيه مقهى ومطعم، وتصلك إليه قوارب صغيرة من سالاجاك ومن كاباتاش.',
  facts:{h:'يومياً، والقوارب تعمل حتى المساء',p:'أجرة القارب مع تذكرة الدخول',t:'ساعة ونصف',b:'قبيل الغروب'},
  tips:['من شاطئ سالاجاك ترى البرج مع أفق السلطان أحمد بلا حاجة إلى ركوب القارب.','تحقق من مواعيد القوارب قبل الذهاب.','حجز طاولة المطعم ضروري عند الغروب.']},
-{id:'ortakoy',cat:'landmark',view:true,ar:'أورتاكوي',en:'Ortaköy',lat:41.0476,lng:29.0268,area:'بشيكتاش',
- imgs:[['kumpir1.jpg','الكمبير، طبق أورتاكوي الأشهر']],
+{id:'ortakoy',couple:true,cat:'landmark',view:true,ar:'أورتاكوي',en:'Ortaköy',lat:41.0476,lng:29.0268,area:'بشيكتاش',
+ imgs:[['ortakoy2.jpg','أورتاكوي على البوسفور'],['ortakoy1.jpg','قبة جامع أورتاكوي من الداخل'],['kumpir1.jpg','الكمبير، طبق أورتاكوي الأشهر']],
  short:'جامع على الماء تحت جسر البوسفور وشارع للمأكولات.',
  desc:'حي ساحلي يشتهر بجامع المجيدية الباروكي (1856) الذي يظهر خلفه جسر البوسفور. الأزقة المحيطة مليئة بمحلات الكمبير (بطاطا مشوية محشوة) والوافل والحرف اليدوية، والمقاهي على الرصيف تمنحك مقعداً على الماء.',
  facts:{h:'الحي مفتوح طوال اليوم',p:'مجاني، والمأكولات مدفوعة',t:'ساعتان',b:'بعد الظهر حتى المساء'},
  tips:['اطلب الكمبير بالمكونات التي تحبها ولا تكتفِ بالمعروض.','رحلات البوسفور الخاصة تنطلق من الرصيف المجاور.','يزدحم عطلة نهاية الأسبوع، وأيام الأسبوع أهدأ.']},
 {id:'grand',cat:'shop',ar:'البازار الكبير',en:'Kapalıçarşı · Grand Bazaar',lat:41.0107,lng:28.9680,area:'فاتح',
- imgs:[],
+ imgs:[['grand2.jpg','محلات البازار الكبير']],
  short:'من أقدم الأسواق المغطاة في العالم بنحو 4000 محل.',
  desc:'بدأ العمل فيه بعد فتح القسطنطينية عام 1461، ويضم عشرات الأزقة المسقوفة والخانات. يبيع الذهب والسجاد والخزف والجلود والمصابيح والهدايا. تضيع فيه أول مرة، وهذا جزء من المتعة.',
  facts:{h:'من الاثنين إلى السبت، ويُغلق الأحد والأعياد',p:'مجاني',t:'ساعتان',b:'قبل الظهر'},
@@ -280,19 +347,19 @@ const P=[
  desc:'شارع الحياة في بيوغلو، يمتد من ميدان تقسيم إلى ساحة تونل، ويمر به الترام التراثي الأحمر. على جانبيه واجهات من القرن التاسع عشر ومحلات كتب ومقاهٍ وحلويات، وفي أزقته الجانبية مطاعم وبارات شعبية.',
  facts:{h:'مفتوح طوال اليوم',p:'مجاني',t:'ساعتان',b:'المساء'},
  tips:['انتبه لمن يعرض عليك مرافقة إلى مقهى في ساعة متأخرة، فهي حيلة شائعة.','الزحام شديد في العطلات، فاحفظ أغراضك.','اتجه إلى برج غلطة من نهايته الجنوبية مشياً.']},
-{id:'galatabridge',cat:'view',ar:'جسر غلطة',en:'Galata Köprüsü',lat:41.0200,lng:28.9725,area:'القرن الذهبي',
+{id:'galatabridge',couple:true,cat:'view',ar:'جسر غلطة',en:'Galata Köprüsü',lat:41.0200,lng:28.9725,area:'القرن الذهبي',
  imgs:[['galatabridge1.jpg','صيادو الجسر'],['galatabridge2.jpg','الجسر وخلفه السليمانية']],
  short:'جسر الصيادين بمطاعم على طابقه السفلي ومنظر الغروب.',
  desc:'جسر يربط أمينونو بكاراكوي فوق القرن الذهبي، وعلى حافته صفوف من الصيادين يومياً. من منتصفه تُرى مآذن السليمانية والجامع الجديد وبرج غلطة معاً، ويصبح الغروب هنا من أجمل مشاهد المدينة.',
  facts:{h:'مفتوح دائماً',p:'مجاني',t:'30–45 دقيقة',b:'قبل الغروب'},
  tips:['سندويش السمك من القوارب عند أمينونو تجربة معروفة.','مطاعم الطابق السفلي سياحية وأغلى من المتوسط.','تجنب الجلوس مبكراً في مطعم قبل مقارنة الأسعار.']},
-{id:'camlica',cat:'view',ar:'تلة تشاملجا',en:'Çamlıca Tepesi',lat:41.0272,lng:29.0700,area:'أسكودار',
+{id:'camlica',couple:true,cat:'view',ar:'تلة تشاملجا',en:'Çamlıca Tepesi',lat:41.0272,lng:29.0700,area:'أسكودار',
  imgs:[['camlica1.jpg','حدائق التلة ومقاعد الاستراحة']],
  short:'أعلى نقطة في إسطنبول، وإطلالة على القارتين.',
  desc:'تلة على الجانب الآسيوي ترتفع نحو 268 متراً عن سطح البحر. تحيط بها حدائق وبساتين شاي، ويطل منها الزائر على المدينة بأكملها حتى بحر مرمرة. بقربها جامع تشاملجا الكبير الذي افتُتح عام 2019.',
  facts:{h:'الحدائق مفتوحة طوال اليوم',p:'مجاني، والشاي مدفوع',t:'ساعة ونصف',b:'الغروب'},
  tips:['الوصول بسيارة أجرة أو حافلة من أسكودار، والمواصلات أقل من الجانب الأوروبي.','في الشتاء الجو أبرد وأعلى هواءً فأحضر سترة.','يمكن ترتيب الغروب هنا ثم العشاء في كاديكوي.']},
-{id:'pierreloti',cat:'view',ar:'تلة بيير لوتي',en:'Pierre Loti Tepesi',lat:41.0540,lng:28.9340,area:'أيوب',
+{id:'pierreloti',couple:true,cat:'view',ar:'تلة بيير لوتي',en:'Pierre Loti Tepesi',lat:41.0540,lng:28.9340,area:'أيوب',
  imgs:[['pierreloti1.jpg','القرن الذهبي من التلة'],['pierreloti2.jpg','الخليج وجزيرة العشب']],
  short:'مقهى على تلة بإطلالة على القرن الذهبي كله.',
  desc:'سميت باسم الكاتب الفرنسي بيير لوتي الذي أحب المكان. يصعد الزائر من ضريح أبي أيوب الأنصاري بتلفريك قصير أو يمشي بين المقابر العثمانية. على القمة مقهى شاي بإطلالة هادئة على القرن الذهبي.',
@@ -306,7 +373,7 @@ const P=[
  desc:'مطعم قديم في شارع ديوان يولو يقدم الكفتة المشوية مع سلطة البيَاز (الفاصولياء البيضاء) وخبز طازج. الأسعار معتدلة قياساً بالمنطقة، والخدمة سريعة ومناسبة لغداء بين زيارتي توبكابي والصهريج.',
  facts:{h:'من الظهر حتى المساء',p:'اقتصادي إلى متوسط',t:'45 دقيقة',b:'قبل الذروة (12:00)'},
  dish:'كفتة مشوية وسلطة بيَاز',tips:['الأسعار تُعلن على القائمة، وتحقق منها قبل الطلب.','الساعات تتغير في العطل.']},
-{id:'hamdi',cat:'food',view:true,ar:'مطعم حمدي',en:'Hamdi Restaurant',lat:41.0172,lng:28.9714,area:'أمينونو',
+{id:'hamdi',couple:true,cat:'food',view:true,ar:'مطعم حمدي',en:'Hamdi Restaurant',lat:41.0172,lng:28.9714,area:'أمينونو',
  imgs:[['hamdi1.jpg','إسكندر كباب']],
  short:'كباب جنوبي وشرفة تطل على القرن الذهبي.',
  desc:'مطعم عائلي قرب السوق المصري يقدم المطبخ الجنوب شرقي: كباب بالفستق والباذنجان وسلطات ومقبلات. شرفته العلوية تطل على القرن الذهبي وجسر غلطة، ويستحق الحجز وقت الغروب.',
@@ -318,13 +385,13 @@ const P=[
  desc:'محل حلويات عريق في كاراكوي، يقدم البقلاوة بالفستق والبورك المحشو والمعجنات بجودة عالية. كثيرون يجعلونه محطة قبل الصعود إلى غلطة أو بعد عبور الجسر، ويمكن أخذ علبة هدايا.',
  facts:{h:'يومياً من الصباح حتى المساء',p:'متوسط',t:'30 دقيقة',b:'بعد الغداء'},
  dish:'بقلاوة بالفستق والسو بورك',tips:['اشترِ بالوزن لتجربة أنواع متعددة.','اطلب مع الشاي التركي.']},
-{id:'mikla',cat:'food',view:true,ar:'ميكلا',en:'Mikla (The Marmara Pera)',lat:41.0316,lng:28.9745,area:'بيوغلو',
+{id:'mikla',couple:true,cat:'food',view:true,ar:'ميكلا',en:'Mikla (The Marmara Pera)',lat:41.0316,lng:28.9745,area:'بيوغلو',
  imgs:[],
  short:'عشاء راقٍ على سطح فندق بإطلالة على المدينة القديمة.',
  desc:'مطعم فاخر على سطح فندق ذا مرمرة بيرا، يقدّم مطبخاً تركياً معاصراً بنَفَس إسكندنافي. من النوافذ تظهر مآذن السلطان أحمد والقرن الذهبي، وهو الخيار المناسب لليلة خاصة.',
  facts:{h:'مساءً، والحجز المسبق ضروري',p:'مرتفع',t:'ساعتان',b:'الغروب'},
  dish:'قائمة تذوق بمكونات الأناضول',tips:['احجز قبل أسبوع على الأقل.','ثمة قواعد لباس غير رسمية، فارتدِ لباساً أنيقاً.']},
-{id:'balikci',cat:'food',ar:'بالكجي صباح الدين',en:'Balıkçı Sabahattin',lat:41.0048,lng:28.9814,area:'كنكُرتاران',
+{id:'balikci',couple:true,cat:'food',ar:'بالكجي صباح الدين',en:'Balıkçı Sabahattin',lat:41.0048,lng:28.9814,area:'كنكُرتاران',
  imgs:[],
  short:'مطعم سمك منذ 1927 في بيت خشبي عثماني.',
  desc:'مطعم سمك قديم في حي كنكُرتاران خلف السلطان أحمد، يقدم السمك الطازج والمقبلات الباردة في بيت خشبي وحديقة داخلية. مناسب لعشاء هادئ بعد يوم من الجولات.',
@@ -341,83 +408,216 @@ const P=[
  short:'حلويات ولوكوم وبقلاوة منذ 1864.',
  desc:'محل حلويات تاريخي قرب سيركجي والسوق المصري. يقدّم اللوكوم والبقلاوة والكنافة والمعجنات، ويصلح لاستراحة حلوة بين السوق والجسر.',
  facts:{h:'يومياً من الصباح حتى المساء',p:'متوسط',t:'30 دقيقة',b:'بعد الغداء'},
- dish:'لوكوم وبقلاوة وكنافة',tips:['علب الهدايا أرخص من علب الأسواق السياحية.']}
+ dish:'لوكوم وبقلاوة وكنافة',tips:['علب الهدايا أرخص من علب الأسواق السياحية.']},
+
+/* ---------- ترفيه وتلفريك ---------- */
+{id:'eyupcable',cat:'fun',couple:true,view:true,ar:'تلفريك أيوب – بيير لوتي',en:'Eyüp–Piyer Loti Teleferik',lat:41.0489,lng:28.9345,area:'أيوب',
+ imgs:[['pierreloti1.jpg','القرن الذهبي من أعلى التلة'],['pierreloti2.jpg','الخليج الداخلي من التلفريك']],
+ short:'تلفريك قصير من ضريح أيوب إلى مقهى الإطلالة.',
+ desc:'يصعدك من ساحة جامع أيوب سلطان إلى تلة بيير لوتي في دقائق قليلة، وتمر الكبائن فوق المقابر العثمانية والأشجار وصولاً إلى مقهى الشاي على القمة. رحلة قصيرة ولطيفة، وتناسب الغروب.',
+ facts:{h:'يومياً، وقد يتوقف للصيانة أو للطقس السيئ',p:'تذكرة ذهاب وإياب بسعر بسيط، وتقبل بطاقة إسطنبول كارت عادة',t:'ساعة مع الصعود والجلوس',b:'قبل الغروب بساعة'},
+ tips:['خذ كبينة وحدكما إن كان الطابور قصيراً.','انزل مشياً بين المقابر إن أحببتما المشي.','تحقق من تشغيله قبل الذهاب.']},
+{id:'macka',cat:'fun',view:true,ar:'تلفريك ماتشكا',en:'Maçka–Taşkışla Teleferik',lat:41.0449,lng:28.9965,area:'ماتشكا',
+ imgs:[],short:'تلفريك قصير فوق حدائق ماتشكا قرب تقسيم.',
+ desc:'خط قصير يربط حديقة ماتشكا بمنطقة تاشكشلا القريبة من تقسيم، يمر فوق الأشجار وتُرى منه المنطقة المحيطة. مناسب لمن يريد تجربة التلفريك داخل المدينة دون الابتعاد.',
+ facts:{h:'يتغير الدوام، فتحقق قبل الزيارة',p:'تذكرة بسيطة',t:'30 دقيقة',b:'نهار صافٍ'},
+ tips:['تحقق من التشغيل في الموقع الرسمي لبلدية إسطنبول.','حديقة ماتشكا قربها مناسبة لجلسة قهوة.']},
+{id:'funicular',cat:'fun',ar:'ترام الجبل F1 (كاباتاش – تقسيم)',en:'Kabataş–Taksim Füniküler',lat:41.0352,lng:28.9905,area:'كاباتاش',
+ imgs:[['funicular1.jpg','محطة الفونيكولار']],short:'قطار قصير يصعد التلة من البحر إلى ميدان تقسيم.',
+ desc:'خط فونيكولار تحت الأرض يربط محطة ترام كاباتاش على البحر بميدان تقسيم في دقيقتين تقريباً. اختصار عملي بعد قصر دولمة بهتشة لتصعد إلى شارع الاستقلال.',
+ facts:{h:'يومياً من الصباح الباكر حتى منتصف الليل تقريباً',p:'بتذكرة المواصلات العادية',t:'5 دقائق',b:'أي وقت'},
+ tips:['ادفع ببطاقة إسطنبول كارت أو بطاقة مواصلات.']},
+{id:'tunel',cat:'fun',ar:'نفق تونل (أقدم مترو في أوروبا)',en:'Tünel',lat:41.0282,lng:28.9750,area:'بيوغلو',
+ imgs:[['tunel1.jpg','داخل نفق تونل'],['tunel2.jpg','عربة قطار تونل']],short:'خط تحت الأرض افتُتح عام 1875.',
+ desc:'خط قصير بطول نحو 570 متراً يربط كاراكوي بساحة تونل في بيوغلو، افتُتح عام 1875 وهو من أقدم خطوط المترو في العالم. تجربة تاريخية قصيرة قبل شارع الاستقلال والترام الأحمر.',
+ facts:{h:'يومياً من الصباح حتى المساء',p:'بتذكرة المواصلات',t:'10 دقائق',b:'أي وقت'},
+ tips:['ابدأ شارع الاستقلال من ساحة تونل نزولاً نحو تقسيم.']},
+{id:'cruise',cat:'fun',couple:true,view:true,ar:'رحلة بوسفور بالقارب',en:'Boğaz Turu · Bosphorus Cruise',lat:41.0182,lng:28.9735,area:'أمينونو',
+ imgs:[['cruise2.jpg','غروب فوق جسر البوسفور']],short:'من أجمل ما تفعله في إسطنبول، نهاراً أو عند الغروب.',
+ desc:'تنطلق القوارب من أمينونو وكاباتاش وأورتاكوي. تمر بجانب القصور والقلاع والجسور على الضفتين. الرحلة العامة الطويلة تصل إلى أناضولو كوالي، والقصيرة تدور ساعة إلى ساعتين، وتوجد رحلات عشاء مع عرض ليلي.',
+ facts:{h:'من الصباح حتى المساء، وتتغير المواعيد بحسب الموسم',p:'تختلف الأسعار بين الرحلة العامة والخاصة والعشاء',t:'ساعة إلى 6 ساعات',b:'قبل الغروب'},
+ tips:['اجلسا في الجهة التي تضم القصور (الأوروبية عند الصعود من أمينونو).','احجزا رحلة العشاء مسبقاً في الصيف.','أحضرا سترة، فالهواء على الماء بارد.']},
+{id:'vialand',cat:'fun',ar:'ملاهي فياليند (إسفانبول)',en:'Vialand · İsfanbul',lat:41.0773,lng:28.9310,area:'أيوب',
+ imgs:[['vialand1.jpg','بوابات الملاهي'],['vialand2.jpg','قلاع الملاهي والقطار الدوار']],short:'ملاهٍ كبيرة بقطارات هابطة وعروض.',
+ desc:'مدينة ملاهٍ في أيوب فيها ألعاب متنوعة للكبار والصغار وقطارات سريعة وعروض ومطاعم، ويحيط بها مجمع تسوق. مناسبة لمن يريد نصف يوم من المرح.',
+ facts:{h:'يتغير الدوام بحسب اليوم والموسم',p:'تذكرة دخول مع حزم ألعاب مختلفة',t:'4–6 ساعات',b:'أيام الأسبوع، والمساء أخف حرارة'},
+ tips:['تحقق من إغلاق الألعاب في الشتاء.','أيام الأسبوع أقل ازدحاماً من العطل.']},
+{id:'miniaturk',cat:'fun',ar:'ميناتورك (حديقة المجسمات)',en:'Miniatürk',lat:41.0540,lng:28.9445,area:'سوتلوجة',
+ imgs:[['miniaturk1.jpg','نموذج مصغر'],['miniaturk2.jpg','معالم مصغرة بين الحدائق']],short:'نماذج مصغرة لأشهر معالم تركيا والعصر العثماني.',
+ desc:'حديقة على ضفة القرن الذهبي تعرض مجسمات مصغرة لمعالم تركيا وعصور الدولة العثمانية. نزهة هادئة وطريفة وفرصة للتصوير مع "العملاق".',
+ facts:{h:'يومياً، وتتغير الساعات',p:'تذكرة صغيرة نسبياً',t:'ساعتان',b:'نهار الأيام الجميلة'},
+ tips:['يصلح لنصف يوم مع زيارة أيوب وبيير لوتي.']},
+{id:'rahmi',cat:'fun',ar:'متحف رحمي كوج',en:'Rahmi M. Koç Müzesi',lat:41.0436,lng:28.9489,area:'هاسكوي',
+ imgs:[['rahmi1.jpg','القرن الذهبي من أمام المتحف'],['rahmi2.jpg','غواصة وسفن في الساحة']],short:'متحف الصناعة والنقل بغواصة وقطارات وسيارات.',
+ desc:'متحف على ضفة القرن الذهبي يعرض آلات ومحركات وسيارات قديمة وقطارات وسفناً، وفي ساحته غواصة يمكن زيارتها. ممتع للكبار والصغار.',
+ facts:{h:'يُغلق يوم الاثنين غالباً',p:'تذكرة بسيطة',t:'ساعتان',b:'ظهراً'},
+ tips:['يوجد مطعم مطل على الخليج داخل المتحف.']},
+{id:'cemberlitas',cat:'fun',couple:true,ar:'حمام جمبرليطاش',en:'Çemberlitaş Hamamı',lat:41.0087,lng:28.9712,area:'فاتح',
+ imgs:[['cemberlitas1.jpg','مبنى الحمام'],['cemberlitas2.jpg','الحمام من الخارج']],short:'حمام تركي تاريخي صممه المعماري سنان.',
+ desc:'أحد أشهر الحمامات التركية التاريخية في المدينة، بُني في القرن السادس عشر. تجربة تدليك وبخار وتقشير مفيدة بعد أيام المشي الطويلة، وفيه أقسام منفصلة للرجال والنساء.',
+ facts:{h:'يومياً، والأقسام منفصلة',p:'يختلف حسب الباقة',t:'ساعة ونصف',b:'بعد ظهر يوم مزدحم بالجولات'},
+ tips:['احجز مسبقاً عبر الموقع الرسمي.','اسأل عن الباقات قبل الدفع.']},
+{id:'princes',cat:'area',couple:true,ar:'جزر الأميرات (بيوك أدا)',en:'Adalar · Büyükada',lat:40.8765,lng:29.1255,area:'بحر مرمرة',
+ imgs:[['princes1.jpg','غابات الجزيرة والبحر']],short:'جزر بلا سيارات، تُزار بالدراجة أو العربة.',
+ desc:'مجموعة جزر في بحر مرمرة، أكبرها بيوك أدا. السيارات ممنوعة فيها، فتتنقلان بالدراجة أو بعربة الخيول أو مشياً بين البيوت الخشبية والغابات الصنوبرية. تصل العبّارة من كاباتاش أو أمينونو أو كاديكوي في نحو ساعة إلى ساعة وربع.',
+ facts:{h:'العبّارات من الصباح حتى المساء',p:'تذكرة العبّارة فقط، والباقي بحسب النشاط',t:'يوم كامل',b:'من الربيع إلى الخريف'},
+ tips:['اركبا من الصباح الباكر وعودا قبل الغروب.','استأجرا دراجتين من المرفأ.','تفقّدا آخر عبّارة عائدة قبل التوغل في الجزيرة.']},
+
+/* ---------- أحياء وتنزه ---------- */
+{id:'kuzguncuk',cat:'area',couple:true,ar:'كوزغونجوك',en:'Kuzguncuk',lat:41.0345,lng:29.0345,area:'أسكودار',
+ imgs:[['kuzguncuk2.jpg','بيوت خشبية ملونة']],short:'حي هادئ ببيوت خشبية ملونة ومقاهٍ على البوسفور.',
+ desc:'حي صغير على الجانب الآسيوي يضم مسجداً وكنيسة وكنيساً متجاورة وبيوتاً خشبية ملونة، وأزقته مناسبة للمشي بلا عجلة. فيه مقاهٍ ومحلات صغيرة وبساتين على المنحدر.',
+ facts:{h:'الحي مفتوح طوال اليوم',p:'مجاني',t:'ساعتان',b:'الصباح أو الغروب'},
+ tips:['ابدآ بإفطار بطيء في أحد مقاهي الشارع الرئيسي.','أحذية مريحة للمنحدرات.']},
+{id:'arnavutkoy',cat:'area',couple:true,ar:'أرناؤوط كوي',en:'Arnavutköy',lat:41.0665,lng:29.0425,area:'بشيكتاش',
+ imgs:[['arnavutkoy1.jpg','واجهة الحي على البوسفور'],['arnavutkoy2.jpg','القوارب أمام الحي']],short:'قصور خشبية قديمة على الماء ومطاعم سمك.',
+ desc:'حي ساحلي مشهور بيوته الخشبية القديمة على الماء ومطاعم السمك والمقاهي. نزهة رائقة مع الفريز الموسمي وبائعي الآيس كريم عند الرصيف.',
+ facts:{h:'الحي مفتوح طوال اليوم',p:'مجاني',t:'ساعة ونصف',b:'العصر'},
+ tips:['يمكنكما المشي إلى بيبك (20 دقيقة تقريباً) على الكورنيش.']},
+{id:'bebek',cat:'area',couple:true,ar:'بيبك',en:'Bebek',lat:41.0770,lng:29.0435,area:'بشيكتاش',
+ imgs:[['bebek1.jpg','كورنيش بيبك'],['bebek2.jpg','إطلالة على المضيق']],short:'كورنيش وحديقة ومقاهٍ وحلوى اللوز الشهيرة.',
+ desc:'حي راقٍ على البوسفور فيه كورنيش للمشي ومقاهٍ مفتوحة على الماء وحديقة صغيرة، ويُعرف بمحل مصنوعات اللوز (بادم إزمي) الشهير. مكان مناسب لمشي هادئ وقهوة عند الغروب.',
+ facts:{h:'الحي مفتوح طوال اليوم',p:'مجاني',t:'ساعتان',b:'قبل الغروب'},
+ tips:['اشتريا حلوى اللوز من المحل الشهير على الرصيف.','يقابله حصن روميلي حصار على بعد 10 دقائق بالسيارة.']},
+{id:'moda',cat:'area',couple:true,view:true,ar:'موضة (كاديكوي)',en:'Moda',lat:40.9810,lng:29.0275,area:'كاديكوي',
+ imgs:[],short:'ساحل هادئ وحدائق شاي وغروب على مرمرة.',
+ desc:'حي في كاديكوي على رأس يمتد في بحر مرمرة، فيه كورنيش للمشي وحدائق شاي ومقاهٍ وأزقة هادئة، ويُعد من أجمل أماكن الغروب على الجانب الآسيوي.',
+ facts:{h:'الحي مفتوح طوال اليوم',p:'مجاني',t:'ساعتان',b:'الغروب'},
+ tips:['اركبا عبّارة أمينونو – كاديكوي للوصول، فهي جزء من التجربة.']},
+{id:'yildiz',cat:'area',couple:true,ar:'حديقة يلدز',en:'Yıldız Parkı',lat:41.0490,lng:29.0140,area:'بشيكتاش',
+ imgs:[['yildiz1.jpg','ممشى الحديقة']],short:'حديقة عثمانية واسعة بأجنحة وبرك ومقاهٍ.',
+ desc:'حديقة كبيرة كانت جزءاً من قصر يلدز، فيها أجنحة صغيرة وبرك ومقاهٍ وممرات ظليلة. مناسبة لنزهة بطيئة وجلسة شاي بعيداً عن زحام المدينة.',
+ facts:{h:'مفتوحة طوال النهار',p:'مجانية',t:'ساعتان',b:'الربيع والخريف'},
+ tips:['حديقة ماتشكا المجاورة تتصل بها مشياً.']},
+{id:'emirgan',cat:'area',couple:true,ar:'حديقة إمرجان',en:'Emirgan Korusu',lat:41.1075,lng:29.0510,area:'سارييه',
+ imgs:[['emirgan1.jpg','مهرجان التوليب'],['emirgan2.jpg','البركة والأجنحة']],short:'حديقة التوليب وأجنحة ملونة على البوسفور.',
+ desc:'حديقة واسعة على أطراف البوسفور الأوروبي مشهورة بمهرجان التوليب في الربيع، وفيها بركة وأجنحة تاريخية ومقاهٍ. نزهة جميلة في أي فصل.',
+ facts:{h:'مفتوحة طوال النهار',p:'مجانية',t:'ساعتان',b:'أبريل للتوليب'},
+ tips:['خذا إفطاراً في الأجنحة الملونة.','بعيدة عن المركز، فاحسبا نصف يوم.']},
+{id:'rumeli',cat:'landmark',couple:true,view:true,ar:'قلعة روميلي حصار',en:'Rumeli Hisarı',lat:41.0845,lng:29.0550,area:'سارييه',
+ imgs:[['rumeli1.jpg','القلعة على المضيق'],['rumeli2.jpg','الأسوار والأبراج']],short:'قلعة بناها محمد الفاتح قبل فتح المدينة.',
+ desc:'بناها السلطان محمد الفاتح عام 1452 على أضيق نقطة من البوسفور لتتحكم في الملاحة قبل فتح القسطنطينية. تقابلها قلعة أناضولو حصار على الضفة الآسيوية، وفي القلعة أبراج ومدرجات وإطلالات رائعة.',
+ facts:{h:'تتغير أيام الإغلاق، فتحقق قبل الزيارة',p:'تذكرة بسيطة',t:'ساعة ونصف',b:'الصباح أو العصر'},
+ tips:['اصعدا إلى الأسوار للتصوير.','تحت القلعة مقاهٍ وإطلالة على جسر السلطان محمد الفاتح.']},
+{id:'beylerbeyi',cat:'landmark',couple:true,ar:'قصر بيلربي',en:'Beylerbeyi Sarayı',lat:41.0422,lng:29.0445,area:'أسكودار',
+ imgs:[['beylerbeyi1.jpg','واجهة القصر من البوسفور'],['beylerbeyi2.jpg','تمثال الأسد في الحديقة']],short:'قصر صيفي عثماني على الضفة الآسيوية تحت جسر البوسفور.',
+ desc:'بُني بين 1861 و1865 للسلطان عبد العزيز ليكون مقراً صيفياً، تستضيف فيه الدولة الضيوف الأجانب. قاعاته مزينة بالثريات والسجاد، وحدائقه المدرجة تطل على المضيق.',
+ facts:{h:'يُغلق في أيام محددة من الأسبوع',p:'تذكرة للأجانب، وجولة مرشدة',t:'ساعة ونصف',b:'الصباح'},
+ tips:['التصوير داخل القصر ممنوع.','الحديقة والمقهى المطل على المضيق مناسبان للراحة.']},
+{id:'haydarpasa',cat:'landmark',ar:'محطة حيدر باشا',en:'Haydarpaşa Garı',lat:41.0003,lng:29.0195,area:'كاديكوي',
+ imgs:[['haydarpasa1.jpg','المحطة على الساحل'],['haydarpasa2.jpg','واجهة المحطة التاريخية']],short:'محطة قطار تاريخية بطراز ألماني على ساحل آسيا.',
+ desc:'محطة قطار افتُتحت عام 1908 بطراز الباروك الألماني الجديد وتبدو كقلعة على الماء. من أجمل مناظر الجانب الآسيوي عند قدومك بالعبّارة.',
+ facts:{h:'المحيط مفتوح، وتتغير الزيارة الداخلية',p:'مجاني من الخارج',t:'30–45 دقيقة',b:'مع الغروب'},
+ tips:['العبّارة من أمينونو أو كاراكوي أجمل وسيلة للوصول.']},
+
+/* ---------- مطاعم رومانسية ---------- */
+{id:'ciragan',cat:'food',couple:true,view:true,ar:'عشاء في قصر جيراغان',en:'Çırağan Palace Kempinski',lat:41.0447,lng:29.0160,area:'بشيكتاش',
+ imgs:[['ciragan1.jpg','القصر على البوسفور'],['ciragan2.jpg','الواجهة البحرية']],short:'عشاء راقٍ في قصر عثماني على الماء.',
+ desc:'قصر عثماني من القرن التاسع عشر صار فندقاً، وتُقدَّم فيه وجبات راقية على شرفة مطلة على البوسفور. مناسب لعشاء احتفالي أو لمشروب عند الغروب.',
+ facts:{h:'مساءً وبحجز مسبق',p:'مرتفع',t:'ساعتان',b:'الغروب'},
+ dish:'قائمة تذوق أو مشروب على الشرفة',tips:['احجزا طاولة على الواجهة المائية.','الزي أنيق.']},
+{id:'lacivert',cat:'food',couple:true,view:true,ar:'لاجيفيرت',en:'Lacivert (Anadoluhisarı)',lat:41.0835,lng:29.0668,area:'أناضولو حصار',
+ imgs:[['lacivert1.jpg','قلعة أناضولو حصار والبيوت الخشبية'],['lacivert2.jpg','البيوت الخشبية على الماء']],short:'مطعم سمك على الماء بإطلالة على قلعة روميلي.',
+ desc:'مطعم سمك فاخر في أناضولو حصار على الضفة الآسيوية يقدم المأكولات البحرية ومقبلات متنوعة، وتجلس فيه فوق الماء مباشرة وتشاهد القلعة المقابلة. من الأماكن التي يحجز لها الأزواج.',
+ facts:{h:'من الظهر حتى المساء',p:'مرتفع',t:'ساعتان',b:'العشاء'},
+ dish:'سمك مشوي ومقبلات باردة',tips:['احجزا بأسبوع على الأقل.']},
+{id:'sunset',cat:'food',couple:true,view:true,ar:'صن ست غريل آند بار',en:'Sunset Grill & Bar',lat:41.0808,lng:29.0325,area:'أولوس',
+ imgs:[['sunset2.jpg','غروب على البوسفور']],short:'عشاء بإطلالة بانورامية على المضيق عند الغروب.',
+ desc:'مطعم على تلة أولوس يشتهر بإطلالته الواسعة على المضيق والجسر والمدينة، ويُنصح بالحجز قبل الغروب بساعة. من أنسب الأماكن لأمسية رومانسية لشخصين.',
+ facts:{h:'مساءً وبحجز مسبق',p:'مرتفع',t:'ساعتان',b:'قبل الغروب بساعة'},
+ dish:'مشاوي ومأكولات بحرية',tips:['اطلبا الطاولة بجانب النافذة عند الحجز.','سيارة أجرة أسهل من المواصلات للوصول.']}
+
+
 ];
 const BY=Object.fromEntries(P.map(p=>[p.id,p]));
 
 /* ---------- الجدول ---------- */
 const PLAN=[
- {d:1,color:'var(--d1)',title:'إسطنبول القديمة',sum:'السلطان أحمد وتوبكابي، وكلها قريبة بعضها من بعض ويمكن المشي بينها.',
-  stops:[
-   ['08:30','hagia','ادخل أول الفتح قبل الازدحام.'],
-   ['10:15','blue','مشياً 5 دقائق من آيا صوفيا.'],
-   ['11:30','cistern','زيارة قصيرة وهادئة.'],
-   ['13:00','selim','غداء كفتة في ديوان يولو.'],
-   ['14:30','topkapi','قصر السلاطين والخزانة والشرفات المطلة على البوسفور.'],
-   ['19:30','balikci','عشاء سمك هادئ في بيت عثماني.']]},
- {d:2,color:'var(--d2)',title:'الأسواق والقرن الذهبي وغلطة',sum:'تبدأ بجامع سنان وتنتهي بغروب فوق المدينة وشارع الاستقلال.',
-  stops:[
-   ['09:30','suleymaniye','ابدأ من الجامع قبل الزحام.'],
-   ['11:00','grand','نصف الأزقة تكفي، خذ وقتك. يُغلق الأحد، فبدّل اليوم إن لزم.'],
-   ['13:15','hamdi','غداء بإطلالة على القرن الذهبي.'],
-   ['14:45','spice','توابل ولوكوم وشاي.'],
-   ['15:45','hafiz','حلوى سريعة قبل عبور الجسر.'],
-   ['16:15','galatabridge','اعبر الجسر مشياً وراقب الصيادين.'],
-   ['16:45','gulluoglu','بقلاوة أو قهوة في كاراكوي.'],
-   ['17:15','galata','اصعد البرج قبل الغروب.'],
-   ['18:30','istiklal','امش في الشارع أو اركب الترام الأحمر.'],
-   ['20:15','mikla','عشاء راقٍ على السطح، بحجز مسبق.']]},
- {d:3,color:'var(--d3)',title:'البوسفور والجانب الآسيوي',sum:'قصر على الماء، ثم الجانب الآسيوي والغروب من أعلى تلة.',
-  stops:[
-   ['09:30','dolmabahce','أول جولة، ويُغلق الاثنين.'],
-   ['12:00','ortakoy','كمبير وجولة قصيرة، ورحلة بوسفور اختيارية من الرصيف.'],
-   ['15:30','maiden','عبّارة إلى أسكودار ثم قارب إلى البرج.'],
-   ['17:30','camlica','غروب من أعلى نقطة في المدينة.'],
-   ['19:30','ciya','عشاء أناضولي في كاديكوي.']]}
+ {d:1,color:'var(--d1)',tab:'إسطنبول القديمة',title:'إسطنبول القديمة',sum:'السلطان أحمد وتوبكابي، وكلها قريبة بعضها من بعض ويمكن المشي بينها.',
+  stops:[['08:30','hagia','ادخل أول الفتح قبل الازدحام.'],['10:15','blue','مشياً 5 دقائق من آيا صوفيا.'],['11:30','cistern','زيارة قصيرة وهادئة.'],['13:00','selim','غداء كفتة في ديوان يولو.'],['14:30','topkapi','قصر السلاطين والخزانة والشرفات المطلة على البوسفور.'],['19:30','balikci','عشاء سمك هادئ في بيت عثماني.']]},
+ {d:2,color:'var(--d2)',tab:'أسواق وغلطة',title:'الأسواق والقرن الذهبي وغلطة',sum:'تبدأ بجامع سنان وتنتهي بغروب فوق المدينة وشارع الاستقلال.',
+  stops:[['09:30','suleymaniye','ابدأ من الجامع قبل الزحام.'],['11:00','grand','نصف الأزقة تكفي، خذ وقتك. يُغلق الأحد، فبدّل اليوم إن لزم.'],['13:15','hamdi','غداء بإطلالة على القرن الذهبي.'],['14:45','spice','توابل ولوكوم وشاي.'],['15:45','hafiz','حلوى سريعة قبل عبور الجسر.'],['16:15','galatabridge','اعبر الجسر مشياً وراقب الصيادين.'],['16:45','gulluoglu','بقلاوة أو قهوة في كاراكوي.'],['17:15','galata','اصعد البرج قبل الغروب.'],['18:30','tunel','انزلا أو اصعدا بالقطار القديم إلى ساحة تونل.'],['19:00','istiklal','امشيا في الشارع أو اركبا الترام الأحمر.'],['20:30','mikla','عشاء راقٍ على السطح، بحجز مسبق.']]},
+ {d:3,color:'var(--d3)',tab:'البوسفور وآسيا',title:'البوسفور والجانب الآسيوي',sum:'قصر على الماء، ثم الجانب الآسيوي والغروب من أعلى تلة.',
+  stops:[['09:30','dolmabahce','أول جولة، ويُغلق الاثنين.'],['12:00','ortakoy','كمبير وجولة قصيرة، ورحلة بوسفور اختيارية من الرصيف.'],['15:30','maiden','عبّارة إلى أسكودار ثم قارب إلى البرج.'],['17:30','camlica','غروب من أعلى نقطة في المدينة.'],['19:30','ciya','عشاء أناضولي في كاديكوي.']]},
+ {d:4,color:'var(--d4)',tab:'رومانسي (اختياري)',title:'يوم رومانسي لشخصين',sum:'يوم هادئ على ضفتي البوسفور بين بيوت ملونة وقصر وقلعة وعشاء عند الغروب. يحتاج إلى سيارة أجرة أو سائق.',
+  stops:[['10:00','kuzguncuk','إفطار بطيء بين البيوت الملونة.'],['11:45','beylerbeyi','قصر صيفي عثماني عند الجسر.'],['13:30','lacivert','غداء سمك فوق الماء بإطلالة على القلعة.'],['15:30','rumeli','قلعة محمد الفاتح والأسوار.'],['16:45','bebek','مشي على الكورنيش وحلوى اللوز.'],['18:45','sunset','عشاء عند الغروب بإطلالة بانورامية.']]}
 ];
 const MOVES={
  'hagia-blue':'5 دقائق مشياً','blue-cistern':'8 دقائق مشياً','cistern-selim':'3 دقائق مشياً','selim-topkapi':'10 دقائق مشياً','topkapi-balikci':'15 دقيقة مشياً أو سيارة أجرة',
- 'suleymaniye-grand':'12 دقيقة مشياً','grand-hamdi':'15 دقيقة مشياً','hamdi-spice':'3 دقائق مشياً','spice-hafiz':'3 دقائق مشياً','hafiz-galatabridge':'4 دقائق مشياً','galatabridge-gulluoglu':'7 دقائق مشياً','gulluoglu-galata':'10 دقائق صعوداً','galata-istiklal':'10 دقائق مشياً','istiklal-mikla':'8 دقائق مشياً',
- 'dolmabahce-ortakoy':'حافلة أو 30 دقيقة مشياً','ortakoy-maiden':'عبّارة أو سيارة أجرة','maiden-camlica':'25 دقيقة بسيارة أجرة','camlica-ciya':'35 دقيقة بسيارة أجرة أو مترو'
+ 'suleymaniye-grand':'12 دقيقة مشياً','grand-hamdi':'15 دقيقة مشياً','hamdi-spice':'3 دقائق مشياً','spice-hafiz':'3 دقائق مشياً','hafiz-galatabridge':'4 دقائق مشياً','galatabridge-gulluoglu':'7 دقائق مشياً','gulluoglu-galata':'10 دقائق صعوداً','galata-tunel':'7 دقائق مشياً','tunel-istiklal':'مشياً على شارع الاستقلال','istiklal-mikla':'8 دقائق مشياً',
+ 'dolmabahce-ortakoy':'حافلة أو 30 دقيقة مشياً','ortakoy-maiden':'عبّارة أو سيارة أجرة','maiden-camlica':'25 دقيقة بسيارة أجرة','camlica-ciya':'35 دقيقة بسيارة أجرة أو مترو',
+ 'kuzguncuk-beylerbeyi':'10 دقائق بسيارة أجرة','beylerbeyi-lacivert':'15 دقيقة بسيارة أجرة','lacivert-rumeli':'10 دقائق بالسيارة عبر الجسر','rumeli-bebek':'10 دقائق بالسيارة','bebek-sunset':'12 دقيقة بسيارة أجرة'
 };
 
 /* ---------- الإسقاط الجغرافي ---------- */
-const K=10000, COS=Math.cos(41.02*Math.PI/180), LON0=28.80, LAT0=41.20;
-const px=(lng)=> (lng-LON0)*COS*K, py=(lat)=> (LAT0-lat)*K;
-const pt=(lng,lat)=>px(lng)+' '+py(lat);
-const path=(arr,close=true)=>'M'+arr.map(a=>pt(a[0],a[1])).join(' L')+(close?' Z':'');
-const EU1=[[28.78,41.20],[29.062,41.20],[29.0620,41.18],[29.0560,41.15],[29.0545,41.115],[29.0580,41.100],[29.0585,41.088],[29.0545,41.083],[29.0450,41.077],[29.0440,41.067],[29.0390,41.057],[29.0300,41.049],[29.0230,41.045],[29.0100,41.043],[29.0050,41.042],[29.0010,41.0398],[28.9965,41.034],[28.983,41.0272],[28.9775,41.0225]];
-const EU2=[[28.9790,41.0165],[28.9856,41.0137],[28.9855,41.0100],[28.9835,41.0065],[28.9840,41.0035],[28.9800,41.0000],[28.9690,40.9990],[28.9510,40.9985],[28.9230,40.9930],[28.88,40.985],[28.78,40.975]];
-/* القرن الذهبي: محور مع نصف عرض متناقص (بوحدات الخريطة) */
+const K=10000, COS=Math.cos(41.02*Math.PI/180), LON0=28.70, LAT0=41.22;
+const px=lng=>(lng-LON0)*COS*K, py=lat=>(LAT0-lat)*K;
+const U=a=>a.map(([lo,la])=>[px(lo),py(la)]);
+const pathU=(arr,close=true)=>'M'+arr.map(a=>a[0].toFixed(1)+' '+a[1].toFixed(1)).join(' L')+(close?' Z':'');
+const EU1=[[28.60,41.22],[29.062,41.22],[29.0620,41.18],[29.0560,41.15],[29.0545,41.115],[29.0580,41.100],[29.0585,41.088],[29.0545,41.083],[29.0450,41.077],[29.0440,41.067],[29.0390,41.057],[29.0300,41.049],[29.0230,41.045],[29.0100,41.043],[29.0050,41.042],[29.0010,41.0398],[28.9965,41.034],[28.983,41.0272],[28.9775,41.0225]];
+const EU2=[[28.9790,41.0165],[28.9856,41.0137],[28.9855,41.0100],[28.9835,41.0065],[28.9840,41.0035],[28.9800,41.0000],[28.9690,40.9990],[28.9510,40.9985],[28.9230,40.9930],[28.88,40.985],[28.78,40.975],[28.60,40.95]];
 const GHAX=[[28.9725,41.0197,24],[28.9640,41.0245,22],[28.9560,41.0290,19],[28.9500,41.0345,16],[28.9440,41.0415,14],[28.9385,41.0475,12],[28.9340,41.0535,11],[28.9300,41.0590,10]];
 const GHN=[],GHS=[];
 GHAX.forEach(([lo,la,h],i)=>{
   const a=GHAX[Math.max(0,i-1)],b=GHAX[Math.min(GHAX.length-1,i+1)];
   let dx=px(b[0])-px(a[0]),dy=py(b[1])-py(a[1]);const L=Math.hypot(dx,dy);dx/=L;dy/=L;
-  const nx=-dy,ny=dx; // عمودي
-  const x=px(lo),y=py(la);
-  GHN.push([x+nx*h*Math.sign(nx||1)*Math.sign(1),y+ny*h*Math.sign(nx||1)]);
-  GHS.push([x-nx*h*Math.sign(nx||1),y-ny*h*Math.sign(nx||1)]);
+  const nx=-dy,ny=dx,x=px(lo),y=py(la),s=Math.sign(nx||1);
+  GHN.push([x+nx*h*s,y+ny*h*s]);GHS.push([x-nx*h*s,y-ny*h*s]);
 });
-const U=a=>a.map(([lo,la])=>[px(lo),py(la)]);
 const EUU=[...U(EU1),...GHN,...[...GHS].reverse(),...U(EU2)];
-const pathU=(arr,close=true)=>'M'+arr.map(a=>a[0].toFixed(1)+' '+a[1].toFixed(1)).join(' L')+(close?' Z':'');
-const AS=[[29.22,41.20],[29.095,41.20],[29.092,41.18],[29.090,41.15],[29.083,41.115],[29.0745,41.098],[29.0660,41.085],[29.0585,41.070],[29.0525,41.058],[29.044,41.049],[29.0395,41.0425],[29.0315,41.0350],[29.0225,41.0295],[29.0125,41.0240],[29.0075,41.0185],[29.0105,41.0100],[29.0165,41.0035],[29.0190,40.9995],[29.0210,40.9915],[29.0225,40.9830],[29.0260,40.9770],[29.050,40.9710],[29.14,40.9650],[29.22,40.93]];
-document.getElementById('europe').setAttribute('d',pathU(EUU));
-document.getElementById('asia').setAttribute('d',path(AS));
-document.getElementById('bridgeL').setAttribute('d',pathU([GHS[0],GHN[0]],false));
-
-/* ---------- حالة الخريطة ---------- */
-const svg=document.getElementById('map'), wrap=document.getElementById('mapwrap');
-const gPins=document.getElementById('pins'), gGeo=document.getElementById('geo'), gRoutes=document.getElementById('routes');
+const AS=[[29.40,41.22],[29.105,41.22],[29.103,41.160],[29.100,41.136],[29.0780,41.1060],[29.0660,41.097],[29.0650,41.083],[29.0630,41.0690],[29.0585,41.0620],[29.0515,41.0520],[29.0430,41.0430],[29.0335,41.0360],[29.0240,41.0300],[29.0130,41.0250],[29.0075,41.0185],[29.0105,41.0100],[29.0165,41.0035],[29.0190,40.9995],[29.0210,40.9915],[29.0225,40.9830],[29.0260,40.9770],[29.0370,40.9660],[29.0600,40.9630],[29.0850,40.9560],[29.0980,40.9500],[29.1250,40.9260],[29.1550,40.9100],[29.1900,40.8950],[29.2300,40.8700],[29.3000,40.8400],[29.40,40.79]];
+const ASU=U(AS);
+function ell(lng,lat,rx,ry,ang,n=28){const c=[px(lng),py(lat)],a=ang*Math.PI/180,o=[];for(let i=0;i<n;i++){const t=i/n*Math.PI*2,x=Math.cos(t)*rx*90,y=Math.sin(t)*ry*90;o.push([c[0]+x*Math.cos(a)-y*Math.sin(a),c[1]+x*Math.sin(a)+y*Math.cos(a)])}return o}
+const ISLES=[ell(29.117,40.867,2.9,1.3,-35),ell(29.094,40.877,1.1,0.7,-20),ell(29.070,40.879,0.8,0.6,-15),ell(29.051,40.910,0.7,0.45,-25)];
+const $=s=>document.querySelector(s);
 const NS='http://www.w3.org/2000/svg';
 const mk=(n,a={},t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;return e};
+const dE=pathU(EUU),dA=pathU(ASU);
+['europe','clipE','glowE'].forEach(i=>$('#'+i).setAttribute('d',dE));
+['asia','clipA','glowA'].forEach(i=>$('#'+i).setAttribute('d',dA));
+ISLES.forEach(p=>{const d=pathU(p);$('#isles').appendChild(mk('path',{class:'land',d}));$('#glowI').appendChild(mk('path',{class:'glow',d}));$('#landclip').appendChild(mk('path',{d}))});
+
+/* طبقات الأرض: عمران، حدائق، غابات */
+const FX=$('#landfx');
+const poly=(cls,arr,extra={})=>FX.appendChild(mk('path',{class:cls,d:pathU(U(arr)),...extra}));
+poly('urban',[[28.80,40.99],[28.84,41.04],[28.90,41.075],[28.98,41.10],[29.045,41.115],[29.052,41.07],[28.99,41.04],[28.92,41.00]]);
+poly('urban',[[29.012,41.05],[29.05,41.065],[29.08,41.05],[29.10,41.0],[29.17,40.93],[29.10,40.955],[29.03,40.985],[29.012,41.00]]);
+[[[28.9795,41.0125],[28.9835,41.0140],[28.9850,41.0105],[28.9805,41.0100]],
+ [[29.0090,41.0500],[29.0200,41.0515],[29.0215,41.0465],[29.0110,41.0445]],
+ [[28.9925,41.0485],[29.0005,41.0495],[29.0000,41.0440],[28.9935,41.0438]],
+ [[29.0440,41.1120],[29.0545,41.1130],[29.0545,41.1040],[29.0450,41.1030]],
+ [[28.9290,41.0500],[28.9395,41.0560],[28.9420,41.0490],[28.9330,41.0455]],
+ [[29.0560,41.0200],[29.0740,41.0330],[29.0820,41.0250],[29.0680,41.0170]]
+].forEach(a=>poly('park',a));
+poly('park',ell(29.0000,41.1200,1.8,1.4,10).map(([x,y])=>[x/(COS*K)+LON0,LAT0-y/K]),{opacity:.55});
+poly('park',ell(29.0950,41.1000,1.9,1.5,-20).map(([x,y])=>[x/(COS*K)+LON0,LAT0-y/K]),{opacity:.55});
+FX.appendChild(mk('path',{class:'wall',d:pathU(U([[28.9395,41.0385],[28.9340,41.0270],[28.9290,41.0170],[28.9240,41.0060],[28.9233,40.9945]]),false)}));
+
+/* بنية تحتية: جسور، عبّارات، قطار، تلفريك */
+const INF=$('#infra');
+const line=(cls,arr)=>INF.appendChild(mk('path',{class:cls,d:pathU(U(arr),false)}));
+INF.appendChild(mk('path',{class:'bridge',d:pathU([GHS[0],GHN[0]],false)}));
+INF.appendChild(mk('path',{class:'bridge',d:pathU([GHS[1],GHN[1]],false)}));
+INF.appendChild(mk('path',{class:'bridge',d:pathU([GHS[2],GHN[2]],false)}));
+line('bridge',[[29.0300,41.0490],[29.0430,41.0430]]);
+line('bridge',[[29.0572,41.0905],[29.0655,41.0900]]);
+line('ferry',[[28.9738,41.0182],[29.0225,40.9915]]);
+line('ferry',[[28.9772,41.0222],[29.0190,41.0000]]);
+line('ferry',[[28.9950,41.0335],[29.0115,41.0240]]);
+line('ferry',[[28.9950,41.0335],[29.1290,40.8750]]);
+line('ferry',[[29.0225,40.9915],[29.1290,40.8750]]);
+line('rail',[[28.9947,41.0335],[28.9770,41.0235],[28.9715,41.0170],[28.9775,41.0070],[28.9650,41.0105],[28.9490,41.0060]]);
+line('cable',[[28.9345,41.0482],[28.9338,41.0540]]);
+line('cable',[[28.9968,41.0463],[28.9865,41.0422]]);
+line('cable',[[28.9947,41.0335],[28.9858,41.0370]]);
+
+/* ---------- حالة الخريطة ---------- */
+const svg=$('#map'), wrap=$('#mapwrap'), gPins=$('#pins'), gGeo=$('#geo'), gRoutes=$('#routes'), callout=$('#callout');
 const HOME={cx:px(29.0035),cy:py(41.0245),w:(29.105-28.915)*COS*K};
 let V={cx:HOME.cx,cy:HOME.cy,w:HOME.w}, size={w:800,h:600};
 let state={cat:'all',q:'',sel:null,day:null,tab:'places'};
-
-function vb(){const h=V.w*size.h/size.w;svg.setAttribute('viewBox',`${V.cx-V.w/2} ${V.cy-h/2} ${V.w} ${h}`);updScale()}
-function u(){return V.w/size.w}
+function vb(){const h=V.w*size.h/size.w;svg.setAttribute('viewBox',`${V.cx-V.w/2} ${V.cy-h/2} ${V.w} ${h}`);updScale();posCallout()}
+const u=()=>V.w/size.w;
 function updScale(){
   const s=u();
   gPins.querySelectorAll('.pin').forEach(g=>g.setAttribute('transform',`translate(${g.dataset.x} ${g.dataset.y}) scale(${s})`));
@@ -427,43 +627,40 @@ function updScale(){
 function resize(){size={w:wrap.clientWidth||800,h:wrap.clientHeight||600};vb()}
 new ResizeObserver(resize).observe(wrap);
 
-const GLYPH={
- landmark:'M-5.5 4.5V-.5A5.5 5.5 0 0 1 5.5 -.5V4.5M-7 4.5H7M0 -6.5V-8',
- food:'M-3 -6V1M-5 -6V-1A2 2 0 0 0 -1 -1V-6M-3 1V6.5M3.5 6.5V-6C1 -4 1 0 1 1.5H3.5',
- view:'M-7 0Q0 -6.5 7 0Q0 6.5 -7 0ZM0 -1.5a1.5 1.5 0 1 0 .01 0',
- shop:'M-5 -2H5L4 6H-4ZM-2.5 -2V-4a2.5 2.5 0 0 1 5 0V-2'
-};
-const catOf=p=>p.cat;
-function pinColor(p){return CAT[catOf(p)].c}
-P.forEach(p=>{
-  const g=mk('g',{class:'pin',tabindex:0,role:'button','aria-label':p.ar+' - '+CAT[p.cat].n,'data-id':p.id,'data-x':px(p.lng),'data-y':py(p.lat)});
-  g.appendChild(mk('circle',{class:'halo',r:16}));
-  g.appendChild(mk('circle',{class:'dot',r:12,fill:pinColor(p)}));
-  g.appendChild(mk('path',{class:'gl',d:GLYPH[p.cat]}));
-  g.appendChild(mk('text',{class:'lbl',x:0,y:-20,'text-anchor':'middle'},p.ar));
-  g.appendChild(mk('g',{class:'bdg'}));
+const pinColor=p=>CAT[p.cat].c;
+const HEART='M0 3.6C-4.6 .5-4.2-3.3-1.8-3.3-.8-3.3 0-2.6 0-1.8 0-2.6.8-3.3 1.8-3.3 4.2-3.3 4.6 .5 0 3.6Z';
+P.forEach((p,i)=>{
+  const g=mk('g',{class:'pin',tabindex:0,role:'button','aria-label':p.ar+' - '+CAT[p.cat].n+(p.couple?' - رومانسي':''),'data-id':p.id,'data-x':px(p.lng),'data-y':py(p.lat)});
+  const pi=mk('g',{class:'pi',style:`--d:${(i%12)*0.05+0.1}s`});
+  pi.appendChild(mk('circle',{class:'pulse',r:14}));
+  pi.appendChild(mk('circle',{class:'halo',r:16}));
+  pi.appendChild(mk('circle',{class:'dot',r:12,fill:pinColor(p)}));
+  pi.appendChild(mk('path',{class:'gl',d:GLYPH[p.cat]}));
+  if(p.couple){pi.appendChild(mk('circle',{cx:-11,cy:-11,r:8,fill:'var(--heart)',stroke:'#fff','stroke-width':2}));pi.appendChild(mk('path',{class:'heart',d:HEART,transform:'translate(-11 -11) scale(.9)'}))}
+  pi.appendChild(mk('text',{class:'lbl',x:0,y:-20,'text-anchor':'middle'},p.ar));
+  pi.appendChild(mk('g',{class:'bdg'}));
+  g.appendChild(pi);
   g.addEventListener('click',e=>{e.stopPropagation();select(p.id)});
   g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(p.id)}});
   gPins.appendChild(g);
 });
-[['مضيق البوسفور',29.0475,41.0735,'sea-l',68],['القرن الذهبي',28.9545,41.0335,'sea-l',-48],['بحر مرمرة',28.9890,40.9850,'sea-l',0],
- ['الجانب الأوروبي',28.925,41.0180,'dist',0],['الجانب الآسيوي',29.0620,41.0050,'dist',0],
- ['السلطان أحمد',28.9770,41.0035,'dist',0],['بيوغلو',28.9690,41.0360,'dist',0],['بشيكتاش',29.0040,41.0495,'dist',0],['أسكودار',29.0380,41.0210,'dist',0],['كاديكوي',29.0500,40.9890,'dist',0]
-].forEach(([t,lng,lat,cls,r])=>{
-  const e=mk('text',{class:'geo '+cls,'text-anchor':'middle','data-x':px(lng),'data-y':py(lat),'data-r':r},t);gGeo.appendChild(e);
-});
+[['مضيق البوسفور',29.0525,41.0730,'sea-l',72],['القرن الذهبي',28.9535,41.0335,'sea-l',-48],['بحر مرمرة',28.9890,40.9850,'sea-l',0],['جزر الأميرات',29.0800,40.8980,'sea-l',0],['البحر الأسود',29.0500,41.1950,'sea-l',0],
+ ['الجانب الأوروبي',28.925,41.0180,'dist',0],['الجانب الآسيوي',29.0900,41.0050,'dist',0],
+ ['السلطان أحمد',28.9770,41.0035,'dist',0],['بيوغلو',28.9690,41.0360,'dist',0],['بشيكتاش',29.0040,41.0495,'dist',0],['أسكودار',29.0300,41.0140,'dist',0],['كاديكوي',29.0500,40.9890,'dist',0],['أيوب',28.9250,41.0420,'dist',0],
+ ['أسوار القسطنطينية',28.9175,41.0200,'small',-80]
+].forEach(([t,lng,lat,cls,r])=>gGeo.appendChild(mk('text',{class:'geo '+cls,'text-anchor':'middle','data-x':px(lng),'data-y':py(lat),'data-r':r},t)));
 
 /* تحريك وتكبير */
-let drag=null, pts=new Map(), pinch=null;
+let drag=null, pts=new Map(), pinch=null, wasDrag=false;
 svg.addEventListener('pointerdown',e=>{
   pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
-  if(pts.size===1){drag={x:e.clientX,y:e.clientY,cx:V.cx,cy:V.cy,moved:false}}
+  if(pts.size===1)drag={x:e.clientX,y:e.clientY,cx:V.cx,cy:V.cy,moved:false};
   else if(pts.size===2){const a=[...pts.values()];pinch={d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),w:V.w};drag=null}
 });
 svg.addEventListener('pointermove',e=>{
   if(!pts.has(e.pointerId))return;
   pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
-  if(pinch&&pts.size===2){const a=[...pts.values()];const d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);V.w=clampW(pinch.w*pinch.d/d);vb();return}
+  if(pinch&&pts.size===2){const a=[...pts.values()];V.w=clampW(pinch.w*pinch.d/Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y));vb();return}
   if(drag){
     const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
     if(!drag.moved&&Math.hypot(dx,dy)<5)return;
@@ -471,54 +668,67 @@ svg.addEventListener('pointermove',e=>{
     V.cx=drag.cx-dx*u();V.cy=drag.cy-dy*u();clampC();vb();
   }
 });
-let wasDrag=false;
-const end=e=>{wasDrag=!!(drag&&drag.moved);setTimeout(()=>wasDrag=false,0);pts.delete(e.pointerId);if(pts.size<2)pinch=null;if(pts.size===0){drag=null;svg.classList.remove('drag')}};
-svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
-const clampW=w=>Math.min(HOME.w*1.5,Math.max(HOME.w*0.08,w));
-function clampC(){V.cx=Math.min(px(29.15),Math.max(px(28.85),V.cx));V.cy=Math.min(py(40.97),Math.max(py(41.12),V.cy))}
-function zoomAt(f,clientX,clientY){
-  const r=svg.getBoundingClientRect();const fx=(clientX-r.left)/r.width-.5, fy=(clientY-r.top)/r.height-.5;
-  const nw=clampW(V.w*f);const s=V.w-nw; // pan so point under cursor stays
-  V.cx+=fx*s;V.cy+=fy*s*size.h/size.w;V.w=nw;clampC();vb();
+const endP=e=>{wasDrag=!!(drag&&drag.moved);setTimeout(()=>wasDrag=false,0);pts.delete(e.pointerId);if(pts.size<2)pinch=null;if(pts.size===0){drag=null;svg.classList.remove('drag')}};
+svg.addEventListener('pointerup',endP);svg.addEventListener('pointercancel',endP);
+const clampW=w=>Math.min(HOME.w*3.2,Math.max(HOME.w*0.08,w));
+function clampC(){V.cx=Math.min(px(29.30),Math.max(px(28.80),V.cx));V.cy=Math.min(py(40.82),Math.max(py(41.16),V.cy))}
+function zoomAt(f,cx,cy){
+  const r=svg.getBoundingClientRect(),fx=(cx-r.left)/r.width-.5,fy=(cy-r.top)/r.height-.5;
+  const nw=clampW(V.w*f),s=V.w-nw;V.cx+=fx*s;V.cy+=fy*s*size.h/size.w;V.w=nw;clampC();vb();
 }
 svg.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.deltaY>0?1.2:1/1.2,e.clientX,e.clientY)},{passive:false});
 const mid=()=>{const r=svg.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]};
-document.getElementById('zin').onclick=()=>zoomAt(1/1.5,...mid());
-document.getElementById('zout').onclick=()=>zoomAt(1.5,...mid());
-document.getElementById('zreset').onclick=()=>fly(HOME.cx,HOME.cy,HOME.w);
+$('#zin').onclick=()=>zoomAt(1/1.5,...mid());$('#zout').onclick=()=>zoomAt(1.5,...mid());
+$('#zreset').onclick=()=>fly(HOME.cx,HOME.cy,HOME.w);
 svg.addEventListener('click',()=>{if(state.sel&&!wasDrag)closeDetail()});
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function fly(cx,cy,w){
   if(reduce){V={cx,cy,w};vb();return}
-  const a={...V},t0=performance.now(),D=550;
-  (function f(t){const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);V={cx:a.cx+(cx-a.cx)*e,cy:a.cy+(cy-a.cy)*e,w:a.w+(w-a.w)*e};vb();if(k<1)requestAnimationFrame(f)})(t0);
+  const a={...V},t0=performance.now(),D=700;
+  (function f(t){const k=Math.min(1,(t-t0)/D),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;V={cx:a.cx+(cx-a.cx)*e,cy:a.cy+(cy-a.cy)*e,w:a.w+(w-a.w)*e};vb();if(k<1)requestAnimationFrame(f)})(t0);
+}
+/* بطاقة الخريطة المنبثقة */
+function posCallout(){
+  if(!state.sel||callout.hidden)return;
+  const p=BY[state.sel],h=V.w*size.h/size.w;
+  const x=(px(p.lng)-(V.cx-V.w/2))/V.w*size.w, y=(py(p.lat)-(V.cy-h/2))/h*size.h;
+  callout.style.left=x+'px';callout.style.top=(y-26)+'px';
+}
+function showCallout(p){
+  callout.hidden=false;callout.style.animation='none';void callout.offsetWidth;callout.style.animation='';
+  callout.innerHTML=`<div class="ci" style="${thumbStyle(p)}"></div><b>${esc(p.ar)}</b><small>${CAT[p.cat].n} · ${esc(p.area)}</small>`;posCallout();
 }
 
 /* ---------- الواجهة ---------- */
-const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const svgIcon=k=>`<svg viewBox="-9 -9 18 18" aria-hidden="true"><path d="${GLYPH[k]}"/></svg>`;
 const thumbStyle=p=>p.imgs.length?`background-image:url(img/${p.imgs[0][0]})`:`background:${pinColor(p)}`;
-const catChips=[['all','الكل'],['landmark','معالم'],['food','مطاعم'],['view','إطلالات'],['shop','أسواق']];
+const thumbInner=p=>p.imgs.length?'':svgIcon(p.cat);
+const catChips=[['all','الكل'],['couple','رومانسي لشخصين'],['landmark','معالم'],['food','مطاعم'],['view','إطلالات'],['fun','ترفيه وتلفريك'],['area','تنزه وأحياء'],['shop','أسواق']];
 function renderChips(){
-  $('#chips').innerHTML=catChips.map(([k,n])=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${state.cat===k}">${n}</button>`).join('');
+  $('#chips').innerHTML=catChips.map(([k,n])=>`<button type="button" class="chip${k==='couple'?' love':''}" data-k="${k}" aria-pressed="${state.cat===k}">${k==='couple'?'♥ ':''}${n}</button>`).join('');
   $('#chips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{state.cat=b.dataset.k;renderChips();renderList();applyFilterToPins()});
 }
 function matches(p){
-  if(state.cat!=='all'){ if(state.cat==='view'){ if(!(p.cat==='view'||p.view)) return false } else if(p.cat!==state.cat) return false }
+  const c=state.cat;
+  if(c==='couple'){if(!p.couple)return false}
+  else if(c==='view'){if(!(p.cat==='view'||p.view))return false}
+  else if(c!=='all'&&p.cat!==c)return false;
   const q=state.q.trim().toLowerCase();
   return !q||(p.ar+' '+p.en+' '+p.area).toLowerCase().includes(q);
 }
+const tags=p=>`<span class="tag" style="background:${pinColor(p)}">${CAT[p.cat].n}</span>${p.couple?'<span class="tag love">رومانسي</span>':''}`;
 function renderList(){
   const L=P.filter(matches);
-  $('#list').innerHTML=L.length?L.map(p=>`<button type="button" class="item" data-id="${p.id}"><span class="thumb" style="${thumbStyle(p)}" aria-hidden="true"></span><span><b>${esc(p.ar)}</b><small><span class="tag" style="background:${pinColor(p)}">${CAT[p.cat].n}</span>${esc(p.area)}</small><small>${esc(p.short)}</small></span></button>`).join(''):'<p>لا توجد نتائج مطابقة.</p>';
+  $('#list').innerHTML=L.length?L.map((p,i)=>`<button type="button" class="item" style="--i:${Math.min(i,14)}" data-id="${p.id}"><span class="thumb" style="${thumbStyle(p)}" aria-hidden="true">${thumbInner(p)}</span><span><b>${esc(p.ar)}</b><small>${tags(p)}${esc(p.area)}</small><small>${esc(p.short)}</small></span></button>`).join(''):'<p>لا توجد نتائج مطابقة.</p>';
   $('#list').querySelectorAll('.item').forEach(b=>b.onclick=()=>select(b.dataset.id));
 }
 function applyFilterToPins(){
+  const dayIds=state.day!==null?PLAN[state.day].stops.map(s=>s[1]):null;
   gPins.querySelectorAll('.pin').forEach(g=>{
-    const p=BY[g.dataset.id];const dayIds=state.day!==null?PLAN[state.day].stops.map(s=>s[1]):null;
-    const show=dayIds?dayIds.includes(p.id):matches(p);
+    const p=BY[g.dataset.id];
     g.style.display=(state.day===null&&!matches(p))?'none':'';
-    g.classList.toggle('dim',!!dayIds&&!show);
+    g.classList.toggle('dim',!!dayIds&&!dayIds.includes(p.id));
   });
 }
 $('#q').addEventListener('input',e=>{state.q=e.target.value;renderList();applyFilterToPins()});
@@ -526,93 +736,104 @@ $('#q').addEventListener('input',e=>{state.q=e.target.value;renderList();applyFi
 function km(a,b){const R=6371,t=Math.PI/180,dLa=(b.lat-a.lat)*t,dLo=(b.lng-a.lng)*t;
   const h=Math.sin(dLa/2)**2+Math.cos(a.lat*t)*Math.cos(b.lat*t)*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
 const dtxt=d=>d<1?Math.round(d*1000/50)*50+' م':d.toFixed(1)+' كم';
-function nearby(p,f,n){return P.filter(x=>x.id!==p.id&&f(x)).map(x=>({x,d:km(p,x)})).sort((a,b)=>a.d-b.d).slice(0,n)}
-function nearHTML(list){return list.length?`<div class="near">${list.map(({x,d})=>`<button type="button" class="item" data-go="${x.id}"><span class="thumb" style="${thumbStyle(x)}" aria-hidden="true"></span><span><b>${esc(x.ar)}</b><small class="dist">${CAT[x.cat].n} · ${dtxt(d)}</small></span></button>`).join('')}</div>`:'<p>لا يوجد.</p>'}
+const nearby=(p,f,n)=>P.filter(x=>x.id!==p.id&&f(x)).map(x=>({x,d:km(p,x)})).sort((a,b)=>a.d-b.d).slice(0,n);
+const nearHTML=l=>l.length?`<div class="near">${l.map(({x,d},i)=>`<button type="button" class="item" style="--i:${i}" data-go="${x.id}"><span class="thumb" style="${thumbStyle(x)}" aria-hidden="true">${thumbInner(x)}</span><span><b>${esc(x.ar)}</b><small class="dist">${CAT[x.cat].n}${x.couple?' · رومانسي':''} · ${dtxt(d)}</small></span></button>`).join('')}</div>`:'<p>لا يوجد.</p>';
 
+/* معرض الصور المتحرك */
+let galTimer=null;
 function galleryHTML(p){
-  if(!p.imgs.length)return `<div class="gal"><div class="slide"><div class="fallback" style="background:linear-gradient(135deg,${pinColor(p)},#14283a)">${esc(p.ar)}</div></div></div>`;
-  const sl=p.imgs.map(([f,c])=>{const cr=CREDITS[f]||[];return `<div class="slide"><figure><img src="img/${f}" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)} · ويكيميديا كومنز: ${esc(cr[0]||'')} (${esc(cr[1]||'')})</figcaption></figure></div>`}).join('');
-  const btn=p.imgs.length>1?'<button type="button" class="gbtn l" aria-label="الصورة التالية" data-s="1">›</button><button type="button" class="gbtn r" aria-label="الصورة السابقة" data-s="-1">‹</button>':'';
-  return `<div class="gal"><div class="slides" id="slides">${sl}</div>${btn}</div>`;
+  if(!p.imgs.length)return `<div class="gal"><div class="fallback" style="background:linear-gradient(135deg,${pinColor(p)},#14283a)">${svgIcon(p.cat)}<span>${esc(p.ar)}</span></div></div>`;
+  const sl=p.imgs.map(([f,c],i)=>{const cr=CREDITS[f]||[];return `<figure class="gs${i?'':' on'}"><img src="img/${f}" alt="${esc(c)}"><figcaption>${esc(c)} · ويكيميديا كومنز: ${esc(cr[0]||'')} (${esc(cr[1]||'')})</figcaption></figure>`}).join('');
+  const n=p.imgs.length,btn=n>1?'<button type="button" class="gbtn l" aria-label="الصورة التالية" data-s="1">›</button><button type="button" class="gbtn r" aria-label="الصورة السابقة" data-s="-1">‹</button>':'';
+  const dots=n>1?`<div class="dots">${p.imgs.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:'';
+  return `<div class="gal" id="gal"><div class="stage" id="stage">${sl}</div>${dots}${btn}</div>`;
 }
+function initGallery(p){
+  clearInterval(galTimer);
+  const g=$('#gal');if(!g)return;
+  const sl=[...g.querySelectorAll('.gs')],dots=[...g.querySelectorAll('.dots i')];let i=0;
+  const show=k=>{i=(k+sl.length)%sl.length;sl.forEach((s,j)=>s.classList.toggle('on',j===i));dots.forEach((d,j)=>{d.classList.remove('on');if(j===i){void d.offsetWidth;d.classList.add('on')}})};
+  const auto=()=>{clearInterval(galTimer);if(sl.length>1&&!reduce)galTimer=setInterval(()=>show(i+1),4500)};
+  g.querySelectorAll('.gbtn').forEach(b=>b.onclick=e=>{e.stopPropagation();show(i+(+b.dataset.s));auto()});
+  $('#stage').onclick=()=>openLb(p,i);
+  let sx=null;$('#stage').addEventListener('pointerdown',e=>sx=e.clientX);
+  $('#stage').addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>40){show(i+(e.clientX<sx?1:-1));auto()}sx=null});
+  auto();
+}
+function openLb(p,i){const [f,c]=p.imgs[i];$('#lbimg').src='img/'+f;$('#lbimg').alt=c;$('#lbcap').textContent=c+' - '+p.ar;$('#lb').classList.add('on');$('#lbx').focus()}
+const closeLb=()=>$('#lb').classList.remove('on');
+$('#lbx').onclick=closeLb;$('#lb').onclick=e=>{if(e.target.id==='lb')closeLb()};
+
 function openDetail(p){
-  const f=p.facts, isFood=p.cat==='food';
-  const foods=nearby(p,x=>x.cat==='food',3), views=nearby(p,x=>x.cat==='view'||x.view,3), around=nearby(p,x=>x.cat!=='food'&&x.cat!=='view',3);
+  const f=p.facts,isFood=p.cat==='food';
+  const foods=nearby(p,x=>x.cat==='food',3),views=nearby(p,x=>x.cat==='view'||x.view,3),around=nearby(p,x=>x.cat!=='food'&&x.cat!=='view',3),love=p.couple?[]:nearby(p,x=>x.couple,3);
   $('#detail').innerHTML=`<button type="button" class="back" id="back">→ العودة إلى القائمة</button>
-  <div class="dbody"><div class="gal-wrap">${galleryHTML(p)}</div>
-  <div style="margin-top:12px"><span class="tag" style="background:${pinColor(p)}">${CAT[p.cat].n}</span>${p.view&&p.cat!=='view'?'<span class="tag" style="background:var(--c-view)">إطلالة</span>':''}<small>${esc(p.area)}</small></div>
-  <h2>${esc(p.ar)}</h2><p class="sub">${esc(p.en)}</p>
+  <div class="dbody"><div>${galleryHTML(p)}</div>
+  <div style="margin-top:12px">${tags(p)}${p.view&&p.cat!=='view'?'<span class="tag" style="background:var(--c-view)">إطلالة</span>':''}<small>${esc(p.area)}</small></div>
+  <div><h2>${esc(p.ar)}</h2><p class="sub">${esc(p.en)}</p></div>
   <p>${esc(p.desc)}</p>
   <div class="facts">
-    <div class="fact wide"><span>ساعات العمل</span><b>${esc(f.h)}</b></div>
-    <div class="fact"><span>${isFood?'مستوى الأسعار':'التذكرة'}</span><b>${esc(f.p)}</b></div>
-    <div class="fact"><span>المدة المقترحة</span><b>${esc(f.t)}</b></div>
-    <div class="fact wide"><span>أفضل وقت</span><b>${esc(f.b)}</b></div>
-    ${p.dish?`<div class="fact wide"><span>ما تطلبه</span><b>${esc(p.dish)}</b></div>`:''}
+    <div class="fact wide" style="--j:0"><span>ساعات العمل</span><b>${esc(f.h)}</b></div>
+    <div class="fact" style="--j:1"><span>${isFood?'مستوى الأسعار':'التذكرة'}</span><b>${esc(f.p)}</b></div>
+    <div class="fact" style="--j:2"><span>المدة المقترحة</span><b>${esc(f.t)}</b></div>
+    <div class="fact wide" style="--j:3"><span>أفضل وقت</span><b>${esc(f.b)}</b></div>
+    ${p.dish?`<div class="fact wide" style="--j:4"><span>ما تطلبه</span><b>${esc(p.dish)}</b></div>`:''}
   </div>
-  <h3>نصائح</h3><ul class="tips">${p.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
-  <h3>أفضل المطاعم القريبة</h3>${nearHTML(foods)}
-  <h3>أقرب الإطلالات</h3>${nearHTML(views)}
-  <h3>أماكن أخرى قريبة</h3>${nearHTML(around)}
-  <p class="credit">الأسعار والمواعيد تتغير، فتحقق منها من الموقع الرسمي قبل الزيارة. مواقع المطاعم تقريبية.</p>
+  <div><h3>نصائح</h3><ul class="tips">${p.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
+  <div><h3>أفضل المطاعم القريبة</h3>${nearHTML(foods)}</div>
+  <div><h3>أقرب الإطلالات</h3>${nearHTML(views)}</div>
+  ${love.length?`<div><h3>أماكن رومانسية قريبة</h3>${nearHTML(love)}</div>`:''}
+  <div><h3>أماكن أخرى قريبة</h3>${nearHTML(around)}</div>
+  <p class="credit">الأسعار والمواعيد تتغير، فتحقق منها من الموقع الرسمي قبل الزيارة. المواقع على الخريطة تقريبية.</p>
   </div>`;
-  $('#detail').classList.add('open');
+  $('#detail').classList.remove('open');void $('#detail').offsetWidth;$('#detail').classList.add('open');
+  [...$('#detail .dbody').children].forEach((c,i)=>c.style.setProperty('--i',i));
   $('#back').onclick=closeDetail;
   $('#detail').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>select(b.dataset.go));
-  const sl=$('#slides');
-  $('#detail').querySelectorAll('.gbtn').forEach(b=>b.onclick=()=>sl.scrollBy({left:(+b.dataset.s)*sl.clientWidth,behavior:'smooth'}));
-  $('#detail .dbody').scrollTop=0;
+  initGallery(p);$('#detail .dbody').scrollTop=0;
 }
 function select(id){
   const p=BY[id];if(!p)return;state.sel=id;
   gPins.querySelectorAll('.pin').forEach(g=>g.classList.toggle('sel',g.dataset.id===id));
-  const g=gPins.querySelector(`[data-id="${id}"]`);gPins.appendChild(g); // أمامي
-  g.style.display='';
-  openDetail(p);
-  fly(px(p.lng),py(p.lat),Math.min(V.w,HOME.w*0.45));
+  const g=gPins.querySelector(`[data-id="${id}"]`);gPins.appendChild(g);g.style.display='';
+  openDetail(p);showCallout(p);
+  const far=['princes'].includes(id);
+  fly(px(p.lng),py(p.lat)-(wrap.clientWidth>860?size.h*0.12*u():0),far?HOME.w*0.9:Math.min(V.w,HOME.w*0.45));
   try{history.replaceState(null,'','#'+id)}catch(_){location.hash=id}
 }
 function closeDetail(){
-  state.sel=null;$('#detail').classList.remove('open');
+  state.sel=null;clearInterval(galTimer);$('#detail').classList.remove('open');callout.hidden=true;
   gPins.querySelectorAll('.pin').forEach(g=>g.classList.remove('sel'));
   try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}
 }
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#lb').classList.contains('on'))closeLb();else if(state.sel)closeDetail()}});
 
-/* ---------- جدول 3 أيام ---------- */
+/* ---------- الجدول ---------- */
 function renderPlan(){
-  const d=state.day===null?0:state.day;
-  const days=PLAN.map((x,i)=>`<button type="button" class="day" style="--dc:${x.color}" data-i="${i}" aria-pressed="${i===d}">اليوم ${x.d}<small>${esc(x.title)}</small></button>`).join('');
-  const D=PLAN[d];
+  const d=state.day===null?0:state.day,D=PLAN[d];
+  const days=PLAN.map((x,i)=>`<button type="button" class="day" style="--dc:${x.color}" data-i="${i}" aria-pressed="${i===d}">${i<3?'اليوم '+x.d:'اليوم 4'}<small>${esc(x.tab)}</small></button>`).join('');
   const stops=D.stops.map(([t,id,note],i)=>{
-    const p=BY[id],nx=D.stops[i+1];
-    const mv=nx&&MOVES[id+'-'+nx[1]];
-    return `<li class="stop" style="--dc:${D.color}"><span class="n">${i+1}</span><button type="button" class="card" data-id="${id}"><span class="time">${t}</span><b>${esc(p.ar)}</b><span class="note">${esc(note)}</span></button></li>${mv?`<div class="move" style="--dc:${D.color}">↓ ${mv}</div>`:''}`;
+    const p=BY[id],nx=D.stops[i+1],mv=nx&&MOVES[id+'-'+nx[1]];
+    return `<li class="stop" style="--dc:${D.color};--i:${i}"><span class="n">${i+1}</span><button type="button" class="card" data-id="${id}"><span class="time">${t}</span><b>${esc(p.ar)}</b><span class="note">${esc(note)}</span></button></li>${mv?`<div class="move" style="--dc:${D.color}">↓ ${mv}</div>`:''}`;
   }).join('');
-  $('#viewPlan').innerHTML=`<div class="days">${days}</div><h2 class="dtitle">${esc(D.title)}</h2><p class="dsum">${esc(D.sum)}</p><ol class="tl">${stops}</ol>
-  <div class="gen"><h3>نصائح عامة</h3><ul class="tips">
-   <li>أسرع تنقل داخل المدينة: الترام T1 بين السلطان أحمد وكاباتاش، والعبّارات بين الضفتين، ومرمراي تحت المضيق.</li>
-   <li>أغلب المعالم الدينية تُغلق للزوار وقت الصلاة، فرتّب الزيارة قبلها أو بعدها.</li>
-   <li>إن صادف أحد الأيام إغلاقاً (توبكابي الثلاثاء، دولمة بهتشة الاثنين، البازار الأحد) فبدّل أيام الجدول.</li>
-   <li>لديك وقت إضافي؟ أضف تلة بيير لوتي في أيوب، فهي أهدأ من تشاملجا وإطلالتها على القرن الذهبي أجمل.</li>
-  </ul></div>`;
+  const extra=d===3?`<div class="gen"><h3>أفكار رومانسية إضافية</h3><ul class="tips"><li>تلفريك أيوب وبيير لوتي عند الغروب مع شاي على القمة.</li><li>رحلة بوسفور بالقارب مع عشاء، أو رحلة قصيرة عند الغروب.</li><li>حمام تركي لشخصين في جمبرليطاش بعد يوم المشي.</li><li>يوم كامل في جزر الأميرات بالدراجة، مع عبّارة الصباح.</li></ul></div>`:`<div class="gen"><h3>نصائح عامة</h3><ul class="tips"><li>أسرع تنقل: ترام T1 بين السلطان أحمد وكاباتاش، والعبّارات بين الضفتين، ومرمراي تحت المضيق.</li><li>أغلب المعالم الدينية تُغلق للزوار وقت الصلاة.</li><li>إن صادف أحد الأيام إغلاقاً (توبكابي الثلاثاء، دولمة بهتشة الاثنين، البازار الأحد) فبدّل الأيام.</li><li>أضف تلة بيير لوتي أو تلفريك أيوب إن اتسع الوقت.</li></ul></div>`;
+  $('#viewPlan').innerHTML=`<div class="days">${days}</div><h2 class="dtitle">${esc(D.title)}</h2><p class="dsum">${esc(D.sum)}</p><ol class="tl">${stops}</ol>${extra}`;
   $('#viewPlan').querySelectorAll('.day').forEach(b=>b.onclick=()=>setDay(+b.dataset.i));
   $('#viewPlan').querySelectorAll('.card').forEach(b=>b.onclick=()=>select(b.dataset.id));
 }
 function setDay(i){
   state.day=i;renderPlan();drawRoute();applyFilterToPins();
-  const ids=PLAN[i].stops.map(s=>s[1]).map(id=>BY[id]);
-  const xs=ids.map(p=>px(p.lng)),ys=ids.map(p=>py(p.lat));
-  const w=(Math.max(...xs)-Math.min(...xs)),h=(Math.max(...ys)-Math.min(...ys));
+  const ids=PLAN[i].stops.map(s=>BY[s[1]]),xs=ids.map(p=>px(p.lng)),ys=ids.map(p=>py(p.lat));
+  const w=Math.max(...xs)-Math.min(...xs),h=Math.max(...ys)-Math.min(...ys);
   const need=Math.max(w*1.35,h*1.35*size.w/size.h,HOME.w*0.25);
   if(state.sel)closeDetail();
-  fly((Math.max(...xs)+Math.min(...xs))/2,(Math.max(...ys)+Math.min(...ys))/2,Math.min(need,HOME.w*1.1));
+  fly((Math.max(...xs)+Math.min(...xs))/2,(Math.max(...ys)+Math.min(...ys))/2,Math.min(need,HOME.w*1.6));
 }
 function clearRoute(){gRoutes.innerHTML='';gPins.querySelectorAll('.bdg').forEach(b=>b.innerHTML='')}
 function drawRoute(){
   clearRoute();if(state.day===null)return;
   const D=PLAN[state.day];
-  const coords=D.stops.map(([,id])=>BY[id]).map(p=>px(p.lng)+','+py(p.lat)).join(' ');
-  gRoutes.appendChild(mk('polyline',{class:'route',points:coords,stroke:D.color}));
+  gRoutes.appendChild(mk('polyline',{class:'route',points:D.stops.map(([,id])=>px(BY[id].lng)+','+py(BY[id].lat)).join(' '),stroke:D.color}));
   D.stops.forEach(([,id],i)=>{
     const b=gPins.querySelector(`[data-id="${id}"] .bdg`);if(!b)return;
     b.appendChild(mk('circle',{cx:11,cy:-11,r:9,fill:D.color,stroke:'#fff','stroke-width':2}));
@@ -627,15 +848,14 @@ function setTab(t){
   $('#tabPlaces').setAttribute('aria-selected',t==='places');$('#tabPlan').setAttribute('aria-selected',t==='plan');
   $('#viewPlaces').hidden=t!=='places';$('#viewPlan').hidden=t!=='plan';
   closeDetail();
-  if(t==='plan'){setDay(state.day===null?0:state.day)}
+  if(t==='plan')setDay(state.day===null?0:state.day);
   else{state.day=null;clearRoute();applyFilterToPins();fly(HOME.cx,HOME.cy,HOME.w)}
 }
 $('#tabPlaces').onclick=()=>setTab('places');$('#tabPlan').onclick=()=>setTab('plan');
 
-/* ---------- بدء التشغيل ---------- */
 renderChips();renderList();renderPlan();resize();applyFilterToPins();
-function fromHash(){const id=location.hash.slice(1);if(BY[id])select(id)}
-window.addEventListener('hashchange',fromHash);fromHash();
+const fromHash=()=>{const id=location.hash.slice(1);if(BY[id])select(id)};
+addEventListener('hashchange',fromHash);fromHash();
 </script>
 </body>
 </html>
