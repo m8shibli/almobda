@@ -5,6 +5,7 @@ const { page, PAL, SIZES } = require('./build.js');
 
 const PRODUCTS = {
   'abs-yellow': { name: 'Hyper ABS Yellow', price: '9.35', photo: 'product-filament.png' },
+  'pla-silk-silver': { name: 'CR PLA-Silk Silver', price: '10.29', photo: 'product-pla-silk-silver.png' },
   'petg-black': { name: 'Hyper PETG Black', price: '8.58', photo: 'product-petg-black.png' },
 };
 const [size = 'story', pal = 'navy', prod = 'abs-yellow'] = process.argv.slice(2);

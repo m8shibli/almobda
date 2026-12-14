@@ -9,6 +9,7 @@ const SIZES = { story: [1080, 1920], post: [1080, 1350] };
 const PAL = {
   navy:   { bg: '#0F172A', ink: '#FFFFFF', icon: 0.13, n: ['#F1F5F9', '#CBD5E1', '#94A3B8'], a: ['#FF7B3D', '#E85A1A', '#C4450F'] },
   light:  { bg: '#F1F5F9', ink: '#0F172A', icon: 0.11, n: ['#1E293B', '#0F172A', '#0A1020'], a: ['#FF7B3D', '#E85A1A', '#C4450F'] },
+  white:  { bg: '#FFFFFF', ink: '#0F172A', icon: 0.10, n: ['#1E293B', '#0F172A', '#0A1020'], a: ['#FF7B3D', '#E85A1A', '#C4450F'] },
   orange: { bg: '#FF7B3D', ink: '#0F172A', icon: 0.16, n: ['#FFFFFF', '#E2E8F0', '#CBD5E1'], a: ['#0F172A', '#0B1222', '#070C18'] },
 };
 
