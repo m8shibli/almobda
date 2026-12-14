@@ -3,8 +3,13 @@ const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const { page, PAL, SIZES } = require('./build.js');
 
-const P = { badge: 'متوفر الآن', name: 'Hyper ABS Yellow', spec: '1.75mm  ·  1KG', brand: 'CREALITY', price: '9.35', cur: 'ر.ع.' };
-const [size = 'story', pal = 'navy', photo = 'product-filament.png'] = process.argv.slice(2);
+const PRODUCTS = {
+  'abs-yellow': { name: 'Hyper ABS Yellow', price: '9.35', photo: 'product-filament.png' },
+  'petg-black': { name: 'Hyper PETG Black', price: '8.58', photo: 'product-petg-black.png' },
+};
+const [size = 'story', pal = 'navy', prod = 'abs-yellow'] = process.argv.slice(2);
+const photo = PRODUCTS[prod].photo;
+const P = { badge: 'متوفر الآن', spec: '1.75mm  ·  1KG', brand: 'CREALITY', cur: 'ر.ع.', ...PRODUCTS[prod] };
 
 const html = (p, story) => {
   const k = story ? 1 : 0.86, orange = p.bg === '#FF7B3D';
@@ -36,6 +41,6 @@ const html = (p, story) => {
   await pg.setViewportSize({ width: SIZES[size][0], height: SIZES[size][1] });
   const dir = path.join(__dirname, 'out', 'filament-' + size); fs.mkdirSync(dir, { recursive: true });
   await pg.setContent(page(pal, size, { html: html(PAL[pal], size === 'story') }));
-  const f = path.join(dir, `hyper-abs-yellow-${pal}.png`);
+  const f = path.join(dir, `${prod}-${pal}.png`);
   await pg.screenshot({ path: f }); await b.close(); console.log(f);
 })();
