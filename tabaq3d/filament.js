@@ -6,6 +6,7 @@ const { page, PAL, SIZES } = require('./build.js');
 const PRODUCTS = {
   'abs-yellow': { name: 'Hyper ABS Yellow', price: '9.35', photo: 'product-filament.png' },
   'pla-silk-silver': { name: 'CR PLA-Silk Silver', price: '10.29', photo: 'product-pla-silk-silver.png' },
+  'pla-rfid-peri': { name: 'Hyper PLA RFID Very Peri', price: '9.30', spec: '', photo: 'product-pla-rfid-peri.png' },
   'petg-black': { name: 'Hyper PETG Black', price: '8.58', photo: 'product-petg-black.png' },
 };
 const [size = 'story', pal = 'navy', prod = 'abs-yellow'] = process.argv.slice(2);
@@ -31,7 +32,7 @@ const html = (p, story) => {
   </style>
   <div class="o">
    <div class="pill">${P.badge}</div>
-   <div class="nm"><small>${P.brand}</small><b>${P.name}</b><i>${P.spec}</i></div>
+   <div class="nm"><small>${P.brand}</small><b>${P.name}</b>${P.spec ? `<i>${P.spec}</i>` : ''}</div>
    <div class="ph"><img src="${img}"></div>
    <div class="now"><span class="n">${P.price}</span><span class="c">${P.cur}</span></div>
   </div>`;
