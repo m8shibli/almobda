@@ -4,13 +4,13 @@ const fs = require('fs'), path = require('path');
 const { page, PAL, SIZES } = require('./build.js');
 
 const P = { badge: 'متوفر الآن', name: 'Hyper ABS Yellow', spec: '1.75mm  ·  1KG', brand: 'CREALITY', price: '9.35', cur: 'ر.ع.' };
-const [size = 'story', pal = 'navy', photo = 'photo-filament-1.jpg'] = process.argv.slice(2);
+const [size = 'story', pal = 'navy', photo = 'product-filament.png'] = process.argv.slice(2);
 
 const html = (p, story) => {
   const k = story ? 1 : 0.86, orange = p.bg === '#FF7B3D';
   const accent = orange ? p.ink : p.a[0];
   const pill = orange ? `background:${p.ink};color:#fff` : `background:${p.a[0]};color:#fff`;
-  const img = 'data:image/jpeg;base64,' + fs.readFileSync(path.join(__dirname, photo)).toString('base64');
+  const img = 'data:image/png;base64,' + fs.readFileSync(path.join(__dirname, photo)).toString('base64');
   return `<style>
    .o>*{flex-shrink:0}.o{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:${16 * k}px;font-family:'Noto Kufi Arabic','Noto Sans Arabic',sans-serif}
    .pill{${pill};font-size:${42 * k}px;font-weight:700;padding:${14 * k}px ${46 * k}px;border-radius:999px}
@@ -18,8 +18,8 @@ const html = (p, story) => {
    .nm small{display:block;font-size:${34 * k}px;letter-spacing:10px;font-weight:600;opacity:.7;margin-bottom:12px}
    .nm b{display:block;font-size:${84 * k}px;font-weight:800}
    .nm i{display:block;font-style:normal;font-size:${44 * k}px;font-weight:600;color:${accent};margin-top:10px;letter-spacing:4px}
-   .o>.ph{width:100%;flex:1 1 0;min-height:0;border-radius:${40 * k}px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.35)}
-   .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 52%;display:block}
+   .o>.ph{width:100%;flex:1 1 0;min-height:0;display:flex;align-items:center;justify-content:center}
+   .ph img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 28px 34px rgba(0,0,0,.4))}
    .now{display:flex;align-items:baseline;gap:14px;font-weight:800;direction:rtl}.now .n{font-size:${160 * k}px;line-height:1;color:${accent};font-family:'DejaVu Sans',sans-serif}
    .now .c{font-size:${54 * k}px}
   </style>
