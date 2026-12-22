@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:"MadaLatin";src:url("assets/Inter-Bold.otf") format("opentype");unicode-range:U+0021-007E,U+00B0,U+2013}
+@font-face{font-family:"Mada";src:url("assets/sf-mada-bold.ttf") format("truetype")}
+:root{--gold:#f7bc2f;--gold2:#ffe08a;--green:#2e9a57;--green2:#8ff0b2;--red:#d8232f;--ink:rgba(8,18,13,.82)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"MadaLatin","Mada",sans-serif;color:#fff}
+#vid{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 700px}
+.full{position:absolute;inset:0}
+#shade{background:linear-gradient(180deg,rgba(3,10,6,.55),rgba(3,10,6,0) 17%,rgba(3,10,6,0) 64%,rgba(3,10,6,.72) 80%,rgba(3,10,6,.5))}
+#flash{background:radial-gradient(circle at 50% 50%,#fff,rgba(255,224,138,.6) 35%,transparent 75%);mix-blend-mode:screen;opacity:0}
+#prog{position:absolute;top:54px;left:60px;right:60px;height:8px;border-radius:8px;background:rgba(255,255,255,.22);overflow:hidden}
+#prog b{display:block;height:100%;margin-right:0;background:linear-gradient(270deg,var(--green2),var(--gold))}
+#brand{position:absolute;top:88px;right:60px;display:flex;align-items:center;gap:16px;background:var(--ink);border:2px solid rgba(143,240,178,.3);border-radius:999px;padding:10px 12px 10px 30px;font-size:34px}
+#brand img{width:66px;height:66px}
+#brand span{font-family:"MadaLatin";letter-spacing:5px;direction:ltr}
+.ov{position:absolute;opacity:0}
+.center{left:0;right:0;display:flex;flex-direction:column;align-items:center}
+.row{left:0;right:0;display:flex;justify-content:center;gap:42px}
+.glass{background:linear-gradient(155deg,rgba(22,48,34,.93),rgba(7,15,11,.92));border:2px solid rgba(255,255,255,.17);box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.16)}
+.tile{width:196px;height:196px;border-radius:52px;display:grid;place-items:center}
+.tile svg{width:60%;height:60%;overflow:visible}
+.ic{fill:none;stroke:url(#gG);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ic.g{stroke:url(#gE)}
+.stack{display:flex;flex-direction:column;align-items:center;gap:16px}
+.lbl{font-size:44px;padding:6px 28px 12px;border-radius:999px;background:var(--ink);white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:20px;font-size:54px;padding:16px 40px 22px;border-radius:999px;white-space:nowrap}
+.chip svg{width:58px;height:58px;flex:none}
+.big{font-size:128px;line-height:1.2;text-align:center;text-shadow:0 8px 34px rgba(0,0,0,.75),0 3px 6px rgba(0,0,0,.6)}
+.gold{color:var(--gold)}
+.url{direction:ltr;font-family:"MadaLatin";display:inline-flex;align-items:center;gap:20px;white-space:nowrap;font-size:48px;padding:28px 42px;border-radius:999px;background:linear-gradient(100deg,var(--gold2),var(--gold) 50%,#e99a12);color:#0c1a12;box-shadow:0 20px 60px rgba(247,188,47,.45)}
+.url svg{width:54px;height:54px;fill:none;stroke:#0c1a12;stroke-width:2;stroke-linecap:round}
+.flag{position:relative;width:96px;height:62px;border-radius:10px;overflow:hidden;background:var(--red);flex:none;display:inline-block}
+.flag:before,.flag:after{content:"";position:absolute;left:0;width:68%;height:33.4%}
+/* Oman flag: red hoist on the left, white top and green bottom on the fly */
+.flag:before{left:auto;right:0;top:0;background:#fff}
+.flag:after{left:auto;right:0;bottom:0;background:#0b8a3c}
+
+/* captions */
+#caps{position:absolute;left:60px;right:60px;top:1440px;height:220px}
+.cap{position:absolute;inset:0;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:0 22px;font-size:78px;line-height:1.3;text-align:center;text-shadow:0 5px 20px rgba(0,0,0,.85),0 2px 4px rgba(0,0,0,.9)}
+.cap .w{display:inline-block;opacity:0}
+.cap .w.on{color:var(--gold)}
+.cap .w.gr{color:var(--green2)}
+
+/* logo badge */
+.logo{left:0;right:0;top:900px;height:500px}
+.logo .c{position:absolute;left:310px;top:20px;width:460px;height:460px}
+.logo img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 30px 50px rgba(0,0,0,.5))}
+.logo svg{position:absolute;left:-90px;top:-90px;width:640px;height:640px;fill:none;overflow:visible}
+.logo .sh{position:absolute;inset:0;border-radius:50%;overflow:hidden}
+.logo .sh i{position:absolute;top:-20%;width:90px;height:140%;background:linear-gradient(90deg,transparent,rgba(255,224,138,.65),transparent);transform:rotate(18deg)}
+.plate{position:absolute;left:0;right:0;top:1350px;display:flex;justify-content:center;z-index:2}
+.plate>div{display:flex;align-items:center;gap:22px;padding:14px 40px 20px;border-radius:999px;font-size:52px}
+.plate b{font-family:"MadaLatin";letter-spacing:7px;direction:ltr;color:var(--gold)}
+
+/* hidden-camera scene */
+#card{position:absolute;inset:0;overflow:hidden;background:radial-gradient(1200px 1100px at 50% 55%,#173c29 0%,#08160f 58%,#030806 100%)}
+#card svg.bg{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#grid{position:absolute;left:-300px;right:-300px;bottom:0;height:620px;transform:perspective(620px) rotateX(63deg);transform-origin:50% 100%;background-image:linear-gradient(rgba(143,240,178,.22) 2px,transparent 2px),linear-gradient(90deg,rgba(143,240,178,.22) 2px,transparent 2px);background-size:100px 100px;-webkit-mask:linear-gradient(0deg,#000,transparent)}
+.dot{position:absolute;border-radius:50%;background:var(--gold2)}
+.head{position:absolute;left:60px;right:60px;top:220px;height:380px;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:0 24px;font-size:90px;line-height:1.3;text-align:center}
+.head .w{display:inline-block;opacity:0}
+.photo{position:absolute;border-radius:36px;overflow:hidden;border:7px solid #fff;box-shadow:0 30px 60px rgba(0,0,0,.55);background:#222}
+.photo img{width:100%;height:100%;object-fit:cover}
+#browser{left:90px;width:900px;top:640px;height:680px;border-radius:40px;overflow:hidden;background:#f4f1e9;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+#bbar{height:112px;background:#e2ded3;display:flex;align-items:center;gap:14px;padding:0 30px;direction:ltr}
+#bbar i{width:24px;height:24px;border-radius:50%;background:#e06a5f}
+#bbar i:nth-child(2){background:#e8b64a}#bbar i:nth-child(3){background:#57a868}
+#addr{flex:1;margin-left:14px;background:#fff;border-radius:40px;height:72px;display:flex;align-items:center;padding:0 30px;font-family:"MadaLatin";font-size:36px;color:#14251b}
+#addr u{display:inline-block;width:4px;height:40px;background:#14251b;margin-left:4px}
+#page{position:relative;height:568px;color:#10231a}
+#buy{position:absolute;left:250px;width:400px;top:430px;height:96px;border-radius:30px;background:#1f6b3d;color:#fff;font-size:48px;display:grid;place-items:center;padding-bottom:8px}
+.opt{width:420px;height:460px;border-radius:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;font-size:52px;text-align:center}
+.opt svg{width:200px;height:200px}
+#or{position:absolute;left:480px;top:885px;width:120px;height:120px;border-radius:50%;background:var(--gold);color:#0c1a12;display:grid;place-items:center;font-size:60px;padding-bottom:12px;z-index:3}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+ <linearGradient id="gG" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22"><stop offset="0" stop-color="#fff0b8"/><stop offset=".5" stop-color="#f7bc2f"/><stop offset="1" stop-color="#ee8a1c"/></linearGradient>
+ <linearGradient id="gE" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22"><stop offset="0" stop-color="#c9ffdd"/><stop offset="1" stop-color="#2eb866"/></linearGradient>
+ <symbol id="s-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 3.2 3 15.800 0 19M12 2.500c-3 3.2-3 15.8 0 19"/></symbol>
+ <symbol id="s-factory" viewBox="0 0 24 24"><path d="M2.5 21.5V11l5.500 3.200V11l5.5 3.200V11l4 2.3V3.500h3v18z"/><path d="M6 18h2M11 18h2M16 18h2"/></symbol>
+ <symbol id="s-printer" viewBox="0 0 24 24"><path d="M2.500 21.500h19M4.500 21.500v-19h15v19M4.500 7h15M9.500 7v3.200L12 13l2.500-2.800V7"/><path d="M8 21.500V17h8v4.500"/></symbol>
+ <symbol id="s-cube" viewBox="0 0 24 24"><path d="M12 2.500l8.500 4.800v9.400L12 21.500l-8.500-4.800V7.300zM3.500 7.300L12 12l8.500-4.700M12 12v9.500"/></symbol>
+ <symbol id="s-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.200"/><path d="M10.3 2.5h3.4l.5 2.6 1.6.700 2.2-1.5 2.4 2.400-1.5 2.200.7 1.600 2.600.5v3.400l-2.6.5-.7 1.600 1.500 2.2-2.4 2.400-2.2-1.500-1.6.7-.5 2.600h-3.400l-.5-2.6-1.600-.7-2.2 1.500-2.400-2.4 1.500-2.200-.7-1.6-2.6-.5v-3.4l2.600-.5.7-1.6L4 6.700l2.400-2.400 2.2 1.500 1.6-.7z"/></symbol>
+ <symbol id="s-shapes" viewBox="0 0 24 24"><path d="M12 2.500l5 8.5H7z"/><circle cx="6.500" cy="17.500" r="4"/><rect x="13.500" y="13.500" width="8" height="8" rx="1.5"/></symbol>
+ <symbol id="s-spool" viewBox="0 0 24 24"><ellipse cx="7" cy="12" rx="4" ry="9.500"/><path d="M7 2.500h10c2.200 0 4 4.300 4 9.500s-1.800 9.500-4 9.500H7M11.500 4v16M15 4v16"/><circle cx="7" cy="12" r="1.500"/></symbol>
+ <symbol id="s-gauge" viewBox="0 0 24 24"><path d="M3 18a9.500 9.500 0 1 1 18 0M12 15l4.500-6"/><circle cx="12" cy="15.500" r="1.500"/></symbol>
+ <symbol id="s-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.500"/><path d="M7.500 12.500l3 3 6-6.5"/></symbol>
+ <symbol id="s-shield" viewBox="0 0 24 24"><path d="M12 2.500l8 3v6c0 5-3.400 8.400-8 10-4.600-1.600-8-5-8-10v-6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></symbol>
+ <symbol id="s-star" viewBox="0 0 24 24"><path d="M12 2.500l2.900 6 6.600.9-4.8 4.600 1.200 6.500L12 17.400l-5.9 3.100 1.200-6.5-4.8-4.6 6.600-.9z"/></symbol>
+ <symbol id="s-heart" viewBox="0 0 24 24"><path d="M12 20.500S3 15.300 3 9a4.700 4.700 0 0 1 9-2 4.700 4.700 0 0 1 9 2c0 6.300-9 11.500-9 11.5z"/></symbol>
+ <symbol id="s-list" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18.500" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+</defs></svg>
+
+<div id="stage">
+ <img id="vid" alt="">
+ <div class="full" id="shade"></div>
+ <div id="card">
+  <div id="grid"></div>
+  <svg class="bg" viewBox="0 0 1080 1920"><path id="fil" fill="none" stroke="url(#fg)" stroke-width="12" stroke-linecap="round" d="M-60 1700 C 260 1520, 420 1840, 700 1660 S 1180 1500, 960 1300 S 1140 760, 990 560 S 1120 200, 760 190 S 250 90, -60 260"/><defs><linearGradient id="fg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f7bc2f" stop-opacity=".9"/><stop offset="1" stop-color="#ffe08a" stop-opacity=".35"/></linearGradient></defs></svg>
+  <div id="dots"></div>
+  <div id="heads"></div>
+
+  <!-- A: local product -->
+  <div class="photo ov" id="ph1" style="left:90px;top:640px;width:420px;height:400px" data-in="20.05" data-out="21.45" data-fx="right"><img src="assets/box.jpg" style="object-position:50% 62%"></div>
+  <div class="photo ov" id="ph2" style="right:90px;top:640px;width:420px;height:400px" data-in="20.25" data-out="21.45" data-fx="left"><img src="assets/spool.jpg" style="object-position:50% 48%"></div>
+
+  <!-- B: factory -->
+  <svg class="ov" id="factory" style="left:90px;top:690px;width:900px;height:620px;overflow:visible" viewBox="0 0 900 620" data-in="21.4" data-out="24.1" data-fx="up">
+   <g id="smoke" fill="#dfeee5"></g>
+   <rect x="640" y="150" width="70" height="330" rx="10" fill="#c9912a"/><rect x="740" y="210" width="62" height="270" rx="10" fill="#b37d1d"/>
+   <path d="M90 480V290l160 90v-90l160 90v-90l160 90h280v100z" fill="#f4f1e9"/>
+   <g fill="#1f6b3d"><rect x="140" y="410" width="66" height="70" rx="8"/><rect x="260" y="410" width="66" height="40" rx="8"/><rect x="380" y="410" width="66" height="40" rx="8"/><rect x="500" y="410" width="66" height="40" rx="8"/><rect x="620" y="410" width="66" height="70" rx="8"/><rect x="740" y="410" width="66" height="40" rx="8"/></g>
+   <image href="assets/logo.png" x="370" y="455" width="0" height="0"/>
+   <rect x="40" y="480" width="820" height="26" rx="13" fill="#8ff0b2"/>
+   <rect x="60" y="540" width="780" height="34" rx="17" fill="#223a2d"/>
+   <g id="belt"></g>
+  </svg>
+  <div class="ov" id="pin" style="left:440px;top:640px;width:200px;height:250px" data-in="22.4" data-out="24.1" data-fx="drop">
+   <svg viewBox="0 0 24 30" width="200" height="250"><path d="M12 1C6 1 1.500 5.500 1.500 11.300 1.500 19 12 29 12 29s10.500-10 10.500-17.700C22.500 5.500 18 1 12 1z" fill="#d8232f" stroke="#fff" stroke-width=".8"/><circle cx="12" cy="11.300" r="4.200" fill="#fff"/></svg>
+  </div>
+  <div class="ov center" style="top:1350px" data-in="22.96" data-out="24.1" data-fx="pop"><div class="chip glass"><span class="flag"></span>الرسيل الصناعية · سلطنة عُمان</div></div>
+
+  <!-- C: website -->
+  <div class="ov" id="browser" data-in="24.1" data-out="27.1" data-fx="up">
+   <div id="bbar"><i></i><i></i><i></i><div id="addr"><span id="typed"></span><u id="caret"></u></div></div>
+   <div id="page">
+    <img src="assets/logo.png" style="position:absolute;left:375px;top:22px;width:150px;height:150px">
+    <div style="position:absolute;left:0;right:0;top:172px;text-align:center;font-family:MadaLatin;font-size:40px;letter-spacing:8px;direction:ltr">PLAMORE</div>
+    <div class="photo" style="left:80px;top:240px;width:220px;height:170px;border-width:4px"><img src="assets/spool.jpg"></div>
+    <div class="photo" style="left:340px;top:240px;width:220px;height:170px;border-width:4px"><img src="assets/printer.jpg"></div>
+    <div class="photo" style="left:600px;top:240px;width:220px;height:170px;border-width:4px"><img src="assets/heart.jpg" style="object-position:50% 35%"></div>
+    <div id="buy">اطلب الآن</div>
+   </div>
+   <svg id="cursor" viewBox="0 0 24 24" style="position:absolute;width:90px;height:90px;left:0;top:0"><path d="M5 2l15 11-7 1 4 7-3 1.500-4-7-5 5z" fill="#fff" stroke="#0c1a12" stroke-width="1.400" stroke-linejoin="round"/></svg>
+  </div>
+
+  <!-- D: two ways -->
+  <div class="ov opt glass" id="o1" style="right:90px;top:715px" data-in="27.1" data-out="29.05" data-fx="right"><svg class="ic"><use href="#s-globe" width="200" height="200" viewBox="0 0 24 24"/></svg><div>الموقع<br>الإلكتروني</div></div>
+  <div class="ov opt glass" id="o2" style="left:90px;top:715px" data-in="27.3" data-out="29.05" data-fx="left"><svg class="ic g" style="stroke:#8ff0b2"><use href="#s-factory" width="200" height="200"/></svg><div>من المصنع<br>مباشرة</div></div>
+  <div class="ov" id="or" data-in="27.45" data-out="29.05" data-fx="pop">أو</div>
+
+  <div class="ov center" style="top:1390px;z-index:5" data-in="25.74" data-out="29.05" data-fx="pop" data-pulse="1"><div class="url"><svg viewBox="0 0 24 24"><use href="#s-globe"/></svg>http://www.plamore.om</div></div>
+ </div>
+
+ <!-- ===== overlays on the footage ===== -->
+ <div id="ovs">
+  <div class="ov center" style="top:1130px" data-in="0.66" data-out="2.35" data-fx="pop"><div class="big">تجربة <span class="gold">مختلفة</span></div></div>
+
+  <div class="ov center" style="top:235px" data-in="2.45" data-out="6.85" data-fx="down"><div class="chip glass"><svg class="ic" viewBox="0 0 24 24"><use href="#s-spool"/></svg>فيلمنت <span class="gold">PLA Plus</span></div></div>
+  <div class="ov row" style="top:1110px" data-in="5.12" data-out="6.85" data-fx="up">
+   <div class="stack"><div class="tile glass"><svg class="ic" viewBox="0 0 24 24"><use href="#s-gauge"/></svg></div><div class="lbl">الأداء</div></div>
+   <div class="stack"><div class="tile glass"><svg class="ic g" viewBox="0 0 24 24" style="stroke:#8ff0b2"><use href="#s-check"/></svg></div><div class="lbl">نتيجة الطباعة</div></div>
+  </div>
+
+  <div class="ov center" style="top:235px" data-in="8.1" data-out="11.9" data-fx="down"><div class="chip glass"><svg class="ic" viewBox="0 0 24 24"><use href="#s-star"/></svg>من أكثر الخيوط استخداماً</div></div>
+  <div class="ov center" style="top:235px" data-in="11.98" data-out="13.8" data-fx="down"><div class="chip glass"><svg class="ic" viewBox="0 0 24 24"><use href="#s-printer"/></svg>طباعة ثلاثية الأبعاد <span class="gold">3D</span></div></div>
+
+  <div class="ov stack" style="right:100px;top:215px" data-in="14.46" data-out="16.95" data-fx="pop"><div class="tile glass"><svg class="ic" viewBox="0 0 24 24"><use href="#s-cube"/></svg></div><div class="lbl">مجسمات</div></div>
+  <div class="ov stack" style="left:442px;top:215px" data-in="15.28" data-out="16.95" data-fx="pop"><div class="tile glass"><svg class="ic" viewBox="0 0 24 24"><use href="#s-gear"/></svg></div><div class="lbl">قطع</div></div>
+  <div class="ov stack" style="left:100px;top:215px" data-in="15.9" data-out="16.95" data-fx="pop"><div class="tile glass"><svg class="ic" viewBox="0 0 24 24"><use href="#s-shapes"/></svg></div><div class="lbl">أشكال</div></div>
+
+  <div class="ov center" style="top:235px" data-in="28.95" data-out="31.55" data-fx="down"><div class="chip glass"><svg class="ic" viewBox="0 0 24 24"><use href="#s-list"/></svg>مواصفات الفيلمنت</div></div>
+
+  <div class="ov center" style="top:205px" data-in="31.6" data-out="34.95" data-fx="down">
+   <div class="glass" style="width:900px;border-radius:48px;padding:26px 50px 34px;text-align:center">
+    <div style="font-size:46px">درجة حرارة الطباعة</div>
+    <div class="gold" style="direction:ltr;font-family:MadaLatin;font-size:104px;line-height:1.25">190 – 210 °C</div>
+    <div style="height:24px;border-radius:20px;background:rgba(255,255,255,.14);direction:ltr;overflow:hidden"><b id="heat" style="display:block;height:100%;width:0;background:linear-gradient(90deg,#f7bc2f,#ff6a2a,#e22a2a)"></b></div>
+   </div>
+  </div>
+
+  <div class="ov center" style="top:205px" data-in="35.1" data-out="37.2" data-fx="pop">
+   <div class="glass" style="width:900px;border-radius:48px;padding:14px 40px 34px;text-align:center">
+    <div style="font-size:110px;line-height:1.3">أكثر من <span class="gold" id="count" style="font-family:MadaLatin">0</span> لون</div>
+    <div id="swatches" style="display:flex;justify-content:center;gap:18px;direction:ltr"></div>
+   </div>
+  </div>
+
+  <div class="ov center" style="top:215px" data-in="37.3" data-out="40.55" data-fx="down">
+   <div class="stack"><div class="tile glass"><svg class="ic" viewBox="0 0 24 24" style="stroke:#8ff0b2"><use href="#s-heart"/></svg></div><div class="chip glass"><span class="flag"></span>ادعم الصناعة العُمانية</div></div>
+  </div>
+
+  <div class="ov center" style="top:235px" data-in="42.7" data-out="46.4" data-fx="down"><div class="chip glass"><svg class="ic" viewBox="0 0 24 24"><use href="#s-printer"/></svg>خيارات <span class="gold">تناسب شغلك</span></div></div>
+
+  <div class="ov center" style="top:235px" data-in="46.8" data-out="48.2" data-fx="pop"><div class="chip glass"><svg class="ic" viewBox="0 0 24 24"><use href="#s-cube"/></svg>شوفوا <span class="gold">النتيجة</span></div></div>
+  <div class="ov center" style="top:235px" data-in="49.2" data-out="50.35" data-fx="pop"><div class="chip glass" style="border-color:#8ff0b2"><svg class="ic" viewBox="0 0 24 24" style="stroke:#8ff0b2"><use href="#s-check"/></svg>اكتملت الطباعة</div></div>
+
+  <div class="ov row" style="top:1150px" data-in="55.42" data-out="58.2" data-fx="up">
+   <div class="stack"><div class="tile glass"><svg class="ic" viewBox="0 0 24 24"><use href="#s-shield"/></svg></div><div class="lbl">قوة الخامة</div></div>
+   <div class="stack" id="res"><div class="tile glass"><svg class="ic g" viewBox="0 0 24 24" style="stroke:#8ff0b2"><use href="#s-check"/></svg></div><div class="lbl">النتيجة النهائية</div></div>
+  </div>
+ </div>
+
+ <!-- logo: every time the Omani product is mentioned -->
+ <div id="logos"></div>
+
+ <!-- end card -->
+ <div class="full" id="end" style="opacity:0;background:radial-gradient(1100px 1100px at 50% 60%,#1b4630,#08160f 60%,#030806)">
+  <div class="ov center" style="top:380px" data-in="58.55" data-out="99" data-fx="down"><div class="big">فيلمنت <span class="gold">PLA Plus</span></div><div style="font-size:60px;margin-top:10px;color:#cfe8da">أكثر من 60 لون · من الرسيل الصناعية</div></div>
+  <div class="ov center" style="top:1520px" data-in="59.3" data-out="99" data-fx="pop" data-pulse="1"><div class="url"><svg viewBox="0 0 24 24"><use href="#s-globe"/></svg>http://www.plamore.om</div></div>
+ </div>
+ <div id="endlogo"></div>
+
+ <div id="caps"></div>
+ <div id="brand"><span>PLAMORE</span><img src="assets/logo.png"></div>
+ <div id="prog"><b></b></div>
+ <div class="full" id="flash"></div>
+</div>
+
+<script>
+const FPS=30, VIDEND=58.27, DURATION=62.4, NFRAMES=Math.round(DURATION*FPS), NSRC=1748;
+const FRAMES=new URLSearchParams(location.search).get('frames')||'frames';
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eOut=p=>1-Math.pow(1-p,3);
+const eInOut=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+const eBack=p=>1+2.7*Math.pow(p-1,3)+1.7*Math.pow(p-1,2);
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const el=(h)=>{const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild};
+
+// hard cuts in the source footage (frame difference)
+const CUTS=[0,2.37,3.7,4.93,9.83,17.07,20.2,28.63,31.67,35.1,42.03,46.5,47.47,48.83,50.3];
+const ZOOM=[1,1.09,1,1,1,1.05,1,1,1.04,1,1.04,1.02,1.07,1,1.09];
+
+// captions (speech recognition, spelling corrected); hidden while the camera is covered
+const C=s=>s.split('|').map(x=>x.split('@'));
+const CAPS=[
+ 'اليوم@0|لدينا@.38|تجربة@.66@on|مختلفة@1.1@on|قليلاً@1.8','سنجرب@2.26|فيلمنت@2.82|PLA Plus@3.42@on','ونرى@4.52|كيف@5.12|أداءه@5.32@on|ونتيجة@5.82|الطباعة@6.4',
+ 'الفيلمنت@6.92|من@7.54|نوع@7.68|PLA Plus@8.1@on','وهو@9.0|من@9.46|أكثر@9.64|أنواع@10.26|الخيوط@10.8','استخداماً@11.14@on|في@11.82|طباعة@11.98|ثلاثية@12.46|الأبعاد@12.88',
+ 'ومناسب@13.34|لطباعة@13.9|المجسمات@14.46@on','والقطع@15.28@on|والأشكال@15.76@on|المختلفة@16.3','والشيء@16.96|الجميل@17.32|في@17.66|هذا@17.82|المنتج@17.98','أنه@18.48|صناعة@18.76@on|عُمانية@19.32@gr',
+ 'وبالنسبة@28.96|لمواصفات@29.48|الفيلمنت@29.88','درجة@30.22|حرارة@30.52|الطباعة@30.84|المناسبة@31.32|له@31.5','تتراوح@31.75|بين@32.04|190@32.24@on|إلى@32.68|210@33.12@on|درجة مئوية@33.48',
+ 'وعندهم@34.88|أكثر@35.34|من@35.72|60@35.94@on|لون@36.2@on','والأجمل@36.82|أنك@37.26|لما@37.56|تستخدم@37.8','منتج@38.4|محلي@38.78@gr|بهذا@39.14|التنوع@39.42','فأنت@39.76|تدعم@40.3@on|الصناعة@40.7|العُمانية@41.22@gr',
+ 'وفي@41.82|نفس@42.08|الوقت@42.26|تحصل@42.68|على@43.04','خيارات@43.2@on|تناسب@43.72|شغلك@44.18','فيها@44.58|طابعة@44.84|ثلاثية@45.44|الأبعاد@45.96',
+ 'سنرى@46.38|النتيجة@46.8@on','هذا@47.78|هو@48.06|المجسم@48.26@on','بعدما@48.76|اكتملت@49.2@gr|طباعته@49.62',
+ 'وهذه@50.14|كانت@50.5|تجربتنا@50.76@on|مع@51.26','PLA Plus@51.56@on|المنتج@52.5|العُماني@53.48@gr','والذي@53.96|يهمنا@54.18|دائماً@54.44|هو@54.86','قوة@55.02@on|الخامة@55.42@on|ونتيجة@56.04','الطباعة@56.7|النهائية@57.2@on'
+].map(C);
+const capEls=CAPS.map(ws=>{const d=el('<div class="cap"></div>');ws.forEach(w=>{const s=document.createElement('span');s.className='w '+(w[2]||'');s.textContent=w[0];s.dataset.t=w[1];d.appendChild(s)});$('#caps').appendChild(d);return d});
+
+// headlines of the covered-camera scene
+const HEADS=[
+ ['يعني@19.94|منتج@20.3@gold|محلي@20.7@gold|من@21.18|مصنع@21.38|موجود@21.88',22.36],
+ ['في@22.36|منطقة@22.5|الرسيل@22.96@gold|الصناعية@23.38@gold',24.04],
+ ['وتقدر@24.04|تحصل@24.5|عليه@24.84|عن طريق@25.06|موقعهم@25.74@gold|الإلكتروني@26.26@gold',27.02],
+ ['أو@27.02|من@27.22|المصنع@27.4@gold|مباشرة@27.82@gold',29.05]];
+const headEls=HEADS.map(([s,end])=>{const d=el('<div class="head"></div>');C(s).forEach(w=>{const sp=document.createElement('span');sp.className='w '+(w[2]||'');sp.textContent=w[0];sp.dataset.t=w[1];d.appendChild(sp)});d.dataset.end=end;$('#heads').appendChild(d);return d});
+
+// logo badges [in, out, plate]
+function makeLogo(parent,a,b,plate){
+ const d=el(`<div><div class="ov logo"><div class="c">
+  <svg viewBox="0 0 640 640"><circle class="r1" cx="320" cy="320" r="256" stroke="#f7bc2f" stroke-width="10" stroke-linecap="round" transform="rotate(-90 320 320)"/><circle class="r2" cx="320" cy="320" r="290" stroke="#8ff0b2" stroke-width="4" stroke-dasharray="4 26" stroke-linecap="round"/><circle class="wave" cx="320" cy="320" r="240" stroke="#fff" stroke-width="6"/></svg>
+  <img src="assets/logo.png"><div class="sh"><i></i></div></div></div>
+  ${plate?'<div class="ov plate"><div class="glass"><span class="flag"></span>صناعة عُمانية<b>PLAMORE</b></div></div>':''}</div>`);
+ parent.appendChild(d);return {d,a,b};
+}
+const LOGOS=[makeLogo($('#logos'),17.0,20.05,true),makeLogo($('#logos'),40.7,42.75,true),makeLogo($('#logos'),52.5,54.75,true),makeLogo($('#endlogo'),58.35,99,true)];
+// inside the covered scene the logo sits just below the middle, under the two product photos
+const cardLogo=makeLogo($('#card'),20.45,21.45,false);
+cardLogo.d.firstElementChild.style.top='1040px';
+LOGOS.push(cardLogo);
+
+// decorations
+const rnd=i=>{const x=Math.sin(i*91.7)*43758.5453;return x-Math.floor(x)};
+const DOTS=[...Array(38)].map((_,i)=>{const d=document.createElement('div');d.className='dot';const s=4+rnd(i)*9;d.style.cssText=`width:${s}px;height:${s}px;left:${rnd(i+50)*1080}px;opacity:${.12+rnd(i+9)*.35}`;$('#dots').appendChild(d);return d});
+['#f7bc2f','#e8363f','#2e9a57','#2a6fdb','#8a4fd0','#f06a1c','#f5f5f0','#141414','#19b7c4'].forEach(c=>{const s=document.createElement('i');s.style.cssText=`width:64px;height:64px;border-radius:50%;background:${c};border:4px solid rgba(255,255,255,.7)`;$('#swatches').appendChild(s)});
+const filLen=$('#fil').getTotalLength();
+const smoke=$('#smoke'), belt=$('#belt');
+for(let i=0;i<10;i++){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');smoke.appendChild(c)}
+for(let i=0;i<6;i++){const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML='<circle r="42" fill="#f7bc2f"/><circle r="28" fill="none" stroke="#b37d1d" stroke-width="5"/><circle r="13" fill="#0d2015"/><path d="M0 -12V12" stroke="#f4f1e9" stroke-width="4"/>';belt.appendChild(g)}
+const URL_='http://www.plamore.om';
+
+function fxApply(e,t){
+ const a=+e.dataset.in,b=+e.dataset.out,fx=e.dataset.fx;
+ if(t<a||t>=b){e.style.opacity=0;e.style.visibility='hidden';return}
+ const p=clamp((t-a)/.5), q=clamp((b-t)/.22);
+ e.style.visibility='visible';
+ e.style.opacity=Math.min(clamp(p*2.2),q);
+ let x=0,y=0,s=1;
+ if(fx==='pop')s=.4+.6*eBack(p);
+ if(fx==='up')y=(1-eBack(p))*140;
+ if(fx==='down')y=-(1-eBack(p))*140;
+ if(fx==='left')x=-(1-eBack(p))*520;
+ if(fx==='right')x=(1-eBack(p))*520;
+ if(fx==='drop')y=-(1-eBack(p))*380;
+ y+=Math.sin((t-a)*2.6)*6*p;
+ if(e.dataset.pulse)s*=1+.028*Math.max(0,Math.sin((t-a)*7))*p;
+ s*=.94+.06*q;
+ e.style.transform=`translate(${x}px,${y}px) scale(${s})`;
+}
+
+function logoApply(L,t){
+ const [box,plate]=L.d.children;
+ const on=t>=L.a&&t<L.b; L.d.style.display=on?'block':'none'; if(!on)return;
+ const k=t-L.a, p=clamp(k/.6), q=clamp((L.b-t)/.25);
+ box.style.opacity=Math.min(clamp(k*6),q); box.style.transform=`scale(${(.2+.8*eBack(p))*(1+.012*Math.sin(k*3))})`;
+ box.querySelector('img').style.transform=`rotate(${(1-eOut(clamp(k/.8)))*-200}deg)`;
+ const C1=2*Math.PI*256, r1=box.querySelector('.r1'); r1.style.strokeDasharray=C1; r1.style.strokeDashoffset=C1*(1-eInOut(clamp((k-.1)/.9)));
+ const r2=box.querySelector('.r2'); r2.setAttribute('transform',`rotate(${k*35} 320 320)`); r2.style.opacity=clamp(k*2);
+ const w=box.querySelector('.wave'), wp=clamp((k-.35)/.8); w.setAttribute('r',240+wp*190); w.style.opacity=wp>0?(1-wp)*.8:0;
+ box.querySelector('.sh i').style.left=(-200+eInOut(clamp((k-.8)/.8))*800)+'px';
+ if(plate){const pp=clamp((k-.4)/.45);plate.style.opacity=Math.min(pp*1.6,q);plate.style.transform=`translateY(${(1-eBack(pp))*90}px) scale(${.7+.3*eBack(pp)})`;}
+}
+
+function words(box,t,start){
+ [...box.children].forEach(s=>{const k=t-+s.dataset.t, p=clamp(k/.22);
+  s.style.opacity=k<0?0:clamp(p*1.8); s.style.transform=`translateY(${(1-eBack(p))*46}px) scale(${.7+.3*eBack(p)})`;});
+}
+
+const vid=$('#vid'); let cur='';
+window.render=async function(t){
+ const n=Math.min(NSRC,Math.floor(t*FPS+1e-6)+1), src=`${FRAMES}/${String(n).padStart(5,'0')}.jpg`;
+ if(src!==cur){cur=src;vid.src=src;await vid.decode()}
+ // punch-in per cut with a slow drift
+ let i=0; while(i+1<CUTS.length&&t>=CUTS[i+1])i++;
+ const k=t-CUTS[i];
+ vid.style.transform=`scale(${ZOOM[i]+Math.min(k,6)*.006+(i?.03*(1-eOut(clamp(k/.25))):0)})`;
+
+ $$('.ov[data-in]').forEach(e=>fxApply(e,t));
+
+ // covered-camera scene: circular wipe in and out
+ const card=$('#card'), IN=19.9, OUT=29.05;
+ if(t>=IN&&t<OUT){
+  card.style.display='block';
+  const r=Math.min(eInOut(clamp((t-IN)/.3)),eInOut(clamp((OUT-t)/.25)));
+  card.style.clipPath=(t>20.2&&t<28.64)?'none':`circle(${r*1300}px at 540px 1100px)`;
+  // the face is on screen from 20.20 to 28.63: keep the card fully closed for that whole span
+  $('#fil').style.strokeDasharray=filLen; $('#fil').style.strokeDashoffset=filLen*(1-clamp((t-IN)/8));
+  $('#grid').style.backgroundPosition=`0 ${(t*60)%100}px`;
+  DOTS.forEach((d,j)=>d.style.top=(((rnd(j+3)*1920-(t-IN)*(30+rnd(j)*60))%1920+1920)%1920)+'px');
+  headEls.forEach((h,j)=>{const first=+h.firstElementChild.dataset.t, end=+h.dataset.end; const on=t>=first&&t<end; h.style.display=on?'flex':'none'; if(on){words(h,t);h.style.opacity=clamp((end-t)/.12)}});
+  [...smoke.children].forEach((c,j)=>{const ph=((t*.55+j/10)%1), x=j%2?675:771, y=j%2?140:200; c.setAttribute('cx',x+ph*70+Math.sin(ph*6+j)*14);c.setAttribute('cy',y-ph*190);c.setAttribute('r',18+ph*40);c.style.opacity=.55*(1-ph)});
+  [...belt.children].forEach((g,j)=>{const x=((t*150+j*150)%900); g.setAttribute('transform',`translate(${x} 556) rotate(${x*1.4})`);g.style.opacity=clamp(Math.min(x-40,860-x)/60)});
+  // browser: typing then click
+  const n2=Math.floor(clamp((t-24.4)/1.3)*URL_.length); $('#typed').textContent=URL_.slice(0,n2); $('#caret').style.opacity=(Math.floor(t*3)%2)?1:0;
+  const m=eInOut(clamp((t-25.5)/.8)), cx=760+(500-760)*m, cy=620+(585-620)*m, press=t>26.35&&t<26.55;
+  $('#cursor').style.transform=`translate(${cx}px,${cy}px) scale(${press?.8:1})`;
+  $('#buy').style.transform=`scale(${press?.93:1})`; $('#buy').style.background=t>26.35?'#2e9a57':'#1f6b3d';
+ } else card.style.display='none';
+
+ $('#heat').style.width=(eInOut(clamp((t-32.1)/1.4))*88)+'%';
+ $('#count').textContent=Math.round(eOut(clamp((t-35.2)/.9))*60);
+ [...$('#swatches').children].forEach((s,j)=>{const p=clamp((t-35.4-j*.07)/.35);s.style.transform=`scale(${p?eBack(p):0})`});
+ const res=$('#res'), rp=clamp((t-56.04)/.4); res.style.opacity=rp; res.style.transform=`scale(${.5+.5*eBack(rp)})`;
+
+ $('#end').style.opacity=clamp((t-58.15)/.3);
+ LOGOS.forEach(L=>logoApply(L,t));
+
+ capEls.forEach((c,j)=>{
+  const a=+c.firstElementChild.dataset.t;
+  let b=j+1<capEls.length?+capEls[j+1].firstElementChild.dataset.t:VIDEND;
+  if(a<19.9)b=Math.min(b,19.9);
+  const on=t>=a&&t<b; c.style.display=on?'flex':'none'; if(on)words(c,t);
+ });
+ // darken the lower area a little so captions read on the white desk
+ $('#shade').style.opacity=t<VIDEND?1:0;
+ $('#prog b').style.width=(t/DURATION*100)+'%';
+ const bp=clamp((t-.3)/.5); $('#brand').style.opacity=t<58.15?bp:0; $('#brand').style.transform=`translateX(${(1-eBack(bp))*300}px)`;
+ let f=0; for(const x of [17.0,19.95,29.0,40.7,52.5,58.3]){const d=t-x; if(d>=0&&d<.3)f=Math.max(f,(1-d/.3)*(x===19.95||x===29.0?.85:.45))}
+ $('#flash').style.opacity=f;
+};
+
+window.DURATION=DURATION; window.NFRAMES=NFRAMES;
+const q=(t,type,o={})=>({t,type,...o});
+window.CUES=[
+ q(.55,'whoosh',{vol:.7}),q(.66,'pop'),q(2.45,'swoosh'),q(5.12,'pop'),q(5.82,'pop',{pitch:1.25}),q(8.1,'swoosh'),q(8.2,'ding',{vol:.6}),q(11.98,'swoosh'),
+ q(14.46,'pop'),q(15.28,'pop',{pitch:1.2}),q(15.9,'pop',{pitch:1.4}),
+ q(16.6,'riser',{dur:.45,vol:.6}),q(17.0,'impact',{vol:.7}),q(17.4,'success',{vol:.7}),
+ q(19.75,'whoosh',{dur:.5}),q(20.05,'swoosh'),q(20.45,'pop'),q(21.4,'whoosh',{dur:.45,vol:.6}),q(22.55,'thud'),q(22.96,'ding',{vol:.6}),q(24.1,'whoosh',{dur:.45,vol:.6}),
+ ...[...Array(21)].map((_,j)=>q(24.4+j*1.3/21,'key',{seed:j})),
+ q(25.74,'success',{vol:.8}),q(26.35,'click',{vol:1.4}),q(27.1,'swoosh'),q(27.3,'swoosh'),q(27.45,'pop'),q(28.85,'whoosh',{dur:.45}),
+ q(31.6,'swoosh'),q(32.1,'riser',{dur:1.3,vol:.35}),q(35.1,'pop'),q(35.4,'sparkle'),q(37.3,'swoosh'),q(37.5,'heart',{vol:.5}),
+ q(40.7,'impact',{vol:.55}),q(41.1,'success',{vol:.6}),q(42.7,'swoosh'),q(46.8,'pop'),q(49.2,'success',{vol:.7}),
+ q(52.5,'impact',{vol:.55}),q(52.9,'ding',{vol:.6}),q(55.42,'pop'),q(56.04,'pop',{pitch:1.3}),
+ q(57.9,'riser',{dur:.45,vol:.6}),q(58.35,'boom',{vol:.55}),q(58.7,'sparkle'),q(59.3,'success',{vol:.8})
+];
+</script>
+</body>
+</html>
