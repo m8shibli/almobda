@@ -50,7 +50,7 @@ msg('صوت شخص تعرفه','أنا في ورطة، حوّل لي بسرعة!
 `<h2>قاعدة الأمان:</h2>`+[['1','وقّف','لا ترد ولا تضغط على طول'],['2','تأكد','راجع المعلومة من مصدرها'],['3','اتصل','كلّم الجهة على رقمها الرسمي']].map(([n,a,b])=>`<div class="card row" style="padding:40px"><span class="b" style="width:120px;height:120px;font-size:64px;background:var(--ink)">${n}</span><div><p style="font-size:86px;line-height:1.2">${a}</p><p class="sub" style="font-size:40px">${b}</p></div></div>`).join(''),
 `<h2><mark>حصّن</mark> حساباتك</h2>`+li(['فعّل التحقق بخطوتين','كلمة سر مختلفة لكل حساب','لا تشارك رمز التحقق مع أي أحد','لا تنزّل تطبيق تحكم عن بعد بطلب متصل','حدّث جوالك وتطبيقاتك أول بأول'],true),
 `<h2>طحت في الفخ؟<br><mark>تصرّف بسرعة</mark></h2>`+li(['اتصل بالبنك وأوقف البطاقة','غيّر كلمات السر','احتفظ بالرسائل ولقطات الشاشة'],true)+
-`<div class="card" style="background:var(--ink);color:#fff;text-align:center"><p style="font-size:40px">بلّغ شرطة عمان السلطانية</p><p class="big" style="color:var(--yellow)">80077444</p><p style="font-size:36px">للطوارئ: 9999</p></div>`
+`<div class="card" style="background:var(--ink);color:#fff;text-align:center"><p style="font-size:44px">الابتزاز والاحتيال الإلكتروني</p><p style="font-size:36px">الخط الساخن</p><p class="big" style="color:var(--yellow)">80077444</p><p style="font-size:36px">للطوارئ: 9999</p></div>`
 ];
 document.body.innerHTML=slides.map((c,i)=>`<section class="s ${[2,3,6].includes(i)?'dense':''}"><header><span class="brand">@AlshibliTech</span><span class="n">${i+1} / ${slides.length}</span></header><main>${c}</main><footer><span>بدر الشبلي | صانع محتوى تقني</span>${i<slides.length-1?'<span class="next">اسحب ←</span>':'<span class="next">احفظه وشاركه مع أهلك</span>'}</footer></section>`).join('');
 </script></html>
