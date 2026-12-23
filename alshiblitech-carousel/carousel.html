@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>
+@font-face{font-family:L;src:url(fonts/Inter-Bold.otf);unicode-range:U+0021-007E}
+@font-face{font-family:M;src:url(fonts/sf-mada-bold.ttf)}
+*{box-sizing:border-box;margin:0;padding:0;font-weight:normal}
+:root{--ink:#14171f;--paper:#f3efe6;--red:#e5383b;--yellow:#ffd23f;--green:#0f8a5f;--soft:#5b606b}
+body{font-family:L,M,sans-serif;color:var(--ink)}
+.s{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--paper) radial-gradient(rgba(20,23,31,.09) 2px,transparent 2.5px) 0 0/36px 36px;padding:64px 72px;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;font-size:32px}
+.brand{background:var(--ink);color:#fff;padding:12px 30px;border-radius:99px;direction:ltr}
+.n{direction:ltr;color:var(--soft)}
+main{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:34px}
+footer{display:flex;justify-content:space-between;align-items:center;font-size:32px;color:var(--soft)}
+.next{color:var(--ink);background:var(--yellow);padding:10px 30px;border-radius:99px}
+h1{font-size:150px;line-height:1.2}
+h2{font-size:82px;line-height:1.3}
+mark{background:linear-gradient(transparent 58%,var(--yellow) 58% 92%,transparent 92%);color:inherit;padding:0 10px}
+.sub{font-size:48px;line-height:1.5;color:var(--soft)}
+.card{background:#fff;border:4px solid var(--ink);border-radius:32px;box-shadow:-12px 12px 0 var(--ink);padding:26px 36px}
+.row{display:flex;gap:28px;align-items:center;font-size:44px;line-height:1.4}
+.b{flex:none;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff;font-size:40px}
+.g .b{background:var(--green)}
+.list{display:flex;flex-direction:column;gap:30px}
+.msg{background:#fff;border:4px solid var(--ink);border-radius:36px 36px 8px 36px;padding:22px 34px;font-size:40px;line-height:1.45}
+.msg small{display:flex;justify-content:space-between;font-size:30px;color:var(--soft)}
+.tag{display:inline-block;background:var(--red);color:#fff;border-radius:99px;padding:4px 24px;font-size:30px}
+.url{direction:ltr;text-align:left;font-size:44px;font-family:L;overflow-wrap:anywhere}
+.url b{font-weight:normal;color:var(--red);background:#ffe3e3}
+.big{font-size:150px;direction:ltr;text-align:center;line-height:1.15}
+.dense main{gap:20px}.dense h2{font-size:70px;line-height:1.25}.dense .list{gap:18px}.dense .row{padding-top:16px;padding-bottom:16px;font-size:40px}.dense .b{width:60px;height:60px;font-size:34px}.dense .msg{padding:14px 30px;font-size:36px}.dense .sub{font-size:36px}.dense .big{font-size:120px}.dense .url{font-size:40px}
+</style></head><body></body>
+<script>
+const li=(a,ok)=>`<div class="list">`+a.map((t,i)=>`<div class="card row ${ok?'g':''}"><span class="b">${ok?'✓':'!'}</span><span>${t}</span></div>`).join('')+`</div>`;
+const msg=(from,text,tag)=>`<div class="msg"><small><span>${from}</span><span class="tag">${tag}</span></small>${text}</div>`;
+const slides=[
+`<span class="tag" style="align-self:flex-start;font-size:40px;padding:10px 34px">انتبه</span>
+<h1>لا تطيح<br>في <mark>الفخ!</mark></h1>
+<p class="sub">كيف تكشف الاحتيال الإلكتروني<br>قبل لا يوصل لفلوسك</p>
+<div style="margin-top:30px">${msg('رقم غير معروف','مبروك! ربحت 5,000 ريال 🎉<br>اضغط الرابط خلال ساعة وإلا تروح عليك','فخ')}</div>`,
+`<h2><mark>5 علامات</mark> تكشف المحتال</h2>`+li(['يستعجلك أو يهددك: «حسابك بيتوقف»','يطلب رمز OTP أو الرقم السري أو CVV','يوعدك بجائزة أو ربح خيالي','يرسل لك رابط غريب أو مختصر','يطلب منك تدفع مبلغ مقدماً']),
+`<h2>رسائل لو وصلتك<br><mark>لا تصدقها</mark></h2>`+
+msg('شركة توصيل','شحنتك معلقة، ادفع رسوم بسيطة من الرابط','شحنة وهمية')+
+msg('«موظف البنك»','بطاقتك موقوفة، أرسل الرمز اللي وصلك','انتحال')+
+msg('مجموعة استثمار','أرباح مضمونة يومياً، حوّل وابدأ الحين','استثمار وهمي')+
+msg('إعلان وظيفة','راتب عالي مقابل مهام بسيطة من الجوال','وظيفة وهمية')+
+msg('صوت شخص تعرفه','أنا في ورطة، حوّل لي بسرعة!','تزييف بالذكاء الاصطناعي'),
+`<h2>افحص الرابط<br><mark>قبل لا تضغط</mark></h2>
+<div class="card"><p style="font-size:34px;color:var(--soft)">مثال لرابط مشبوه</p><p class="url">https://mybank.<b>secure-update.xyz</b>/login</p></div>
+<p class="sub">الموقع الحقيقي هو آخر جزء قبل أول «/»<br>هنا <span dir="ltr">secure-update.xyz</span> مو البنك</p>`+li(['اقرأ اسم الموقع حرف حرف','علامة القفل ما تعني إن الموقع آمن','ادخل من التطبيق الرسمي، مو من الرسالة']),
+`<h2>قاعدة الأمان:</h2>`+[['1','وقّف','لا ترد ولا تضغط على طول'],['2','تأكد','راجع المعلومة من مصدرها'],['3','اتصل','كلّم الجهة على رقمها الرسمي']].map(([n,a,b])=>`<div class="card row" style="padding:40px"><span class="b" style="width:120px;height:120px;font-size:64px;background:var(--ink)">${n}</span><div><p style="font-size:86px;line-height:1.2">${a}</p><p class="sub" style="font-size:40px">${b}</p></div></div>`).join(''),
+`<h2><mark>حصّن</mark> حساباتك</h2>`+li(['فعّل التحقق بخطوتين','كلمة سر مختلفة لكل حساب','لا تشارك رمز التحقق مع أي أحد','لا تنزّل تطبيق تحكم عن بعد بطلب متصل','حدّث جوالك وتطبيقاتك أول بأول'],true),
+`<h2>طحت في الفخ؟<br><mark>تصرّف بسرعة</mark></h2>`+li(['اتصل بالبنك وأوقف البطاقة','غيّر كلمات السر','احتفظ بالرسائل ولقطات الشاشة'],true)+
+`<div class="card" style="background:var(--ink);color:#fff;text-align:center"><p style="font-size:40px">بلّغ شرطة عمان السلطانية</p><p class="big" style="color:var(--yellow)">80077444</p><p style="font-size:36px">للطوارئ: 9999</p></div>`
+];
+document.body.innerHTML=slides.map((c,i)=>`<section class="s ${[2,3,6].includes(i)?'dense':''}"><header><span class="brand">@AlshibliTech</span><span class="n">${i+1} / ${slides.length}</span></header><main>${c}</main><footer><span>بدر الشبلي | صانع محتوى تقني</span>${i<slides.length-1?'<span class="next">اسحب ←</span>':'<span class="next">احفظه وشاركه مع أهلك</span>'}</footer></section>`).join('');
+</script></html>
